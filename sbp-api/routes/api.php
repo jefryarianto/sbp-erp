@@ -1,0 +1,107 @@
+<?php
+
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\AuditLogController;
+use App\Http\Controllers\Api\DailyReportController;
+use App\Http\Controllers\Api\DeprecationController;
+use App\Http\Controllers\Api\EquipmentController;
+use App\Http\Controllers\Api\EquipmentCategoryController;
+use App\Http\Controllers\Api\JournalController;
+use App\Http\Controllers\Api\LaborTypeController;
+use App\Http\Controllers\Api\MaterialController;
+use App\Http\Controllers\Api\MaterialCategoryController;
+use App\Http\Controllers\Api\ProjectController;
+use App\Http\Controllers\Api\ProjectDashboardController;
+use App\Http\Controllers\Api\RAPController;
+use App\Http\Controllers\Api\VersionController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| API Versioning Routes
+|--------------------------------------------------------------------------
+|
+| SBP ERP API v1 (current) and v2 (future) endpoints.
+| Version is detected from URL prefix via ResolveApiVersion middleware.
+|
+*/
+
+// API v1 - Current stable version (deprecated)
+Route::prefix('v1')->group(function (): void {
+    // Auth - public access
+    Route::post('/auth/login', [AuthController::class, 'store']);
+
+    // Public read-only endpoints (no auth required)
+    Route::get('/materials', [MaterialController::class, 'index']);
+    Route::get('/material-categories', [MaterialCategoryController::class, 'index']);
+    Route::get('/equipment', [EquipmentController::class, 'index']);
+    Route::get('/equipment-categories', [EquipmentCategoryController::class, 'index']);
+    Route::get('/labor-types', [LaborTypeController::class, 'index']);
+    Route::get('/rap/{rapHeader}', [RAPController::class, 'show']);
+    Route::get('/projects/{project}/daily-reports', [DailyReportController::class, 'index']);
+    Route::get('/dashboard/portfolio', [ProjectDashboardController::class, 'portfolio']);
+    Route::get('/projects/{project}/dashboard', [ProjectDashboardController::class, 'show']);
+    Route::get('/projects/{project}/dashboard/rap-items', [ProjectDashboardController::class, 'rapItems']);
+    Route::get('/projects/{project}/dashboard/progress-curve', [ProjectDashboardController::class, 'progressCurve']);
+    Route::get('/projects/{project}/risk-trend', [ProjectDashboardController::class, 'riskTrend']);
+    Route::get('/journals', [JournalController::class, 'index']);
+    Route::get('/journals/{journalEntry}', [JournalController::class, 'show']);
+
+    // Authenticated endpoints
+    Route::middleware('auth:sanctum')->group(function (): void {
+        // User info
+        Route::get('/user', function (Request $request) {
+            return $request->user();
+        });
+
+        // Audit log endpoints
+        Route::get('/audit-logs', [AuditLogController::class, 'index']);
+        Route::get('/audit-logs/{auditLog}', [AuditLogController::class, 'show']);
+        Route::get('/projects/{project}/audit-log', [AuditLogController::class, 'projectHistory']);
+
+        // Material management
+        Route::post('/materials', [MaterialController::class, 'store']);
+        Route::post('/material-categories', [MaterialCategoryController::class, 'store']);
+
+        // Equipment management
+        Route::post('/equipment', [EquipmentController::class, 'store']);
+        Route::post('/equipment-categories', [EquipmentCategoryController::class, 'store']);
+
+        // Labor types
+        Route::post('/labor-types', [LaborTypeController::class, 'store']);
+
+        // RAP management
+        Route::post('/rap', [RAPController::class, 'store']);
+        Route::post('/rap/{rapHeader}/items', [RAPController::class, 'storeItem']);
+        Route::post('/rap/{rapHeader}/calculate', [RAPController::class, 'calculate']);
+
+        // Project management
+        Route::post('/projects', [ProjectController::class, 'store']);
+
+        // Daily reports
+        Route::post('/projects/{project}/daily-reports', [DailyReportController::class, 'store']);
+        Route::post('/projects/{project}/daily-reports/{dailyReport}/work-items', [DailyReportController::class, 'storeWorkItem']);
+        Route::post('/projects/{project}/daily-reports/{dailyReport}/equipment', [DailyReportController::class, 'storeEquipment']);
+        Route::post('/projects/{project}/daily-reports/{dailyReport}/labor', [DailyReportController::class, 'storeLabor']);
+        Route::post('/projects/{project}/daily-reports/{dailyReport}/material-usage', [DailyReportController::class, 'storeMaterialUsage']);
+        Route::post('/projects/{project}/daily-reports/{dailyReport}/apply-stock', [DailyReportController::class, 'applyStock']);
+        Route::post('/projects/{project}/daily-reports/{dailyReport}/submit', [DailyReportController::class, 'submit']);
+        Route::post('/projects/{project}/daily-reports/{dailyReport}/auto-journal', [DailyReportController::class, 'autoJournal']);
+        Route::post('/projects/{project}/daily-reports/{dailyReport}/approve', [DailyReportController::class, 'approve']);
+        Route::post('/projects/{project}/daily-reports/{dailyReport}/reject', [DailyReportController::class, 'reject']);
+
+        // Deprecation info endpoint
+        Route::get('/deprecations', [DeprecationController::class, 'index']);
+    });
+});
+
+// API v2 - Next generation (future endpoints)
+Route::prefix('v2')->group(function (): void {
+    // Reserved for future endpoints
+    // TODO: Add v2-specific endpoints here
+
+    // Version info endpoints (available in both v1 and v2)
+    Route::get('/versions', [VersionController::class, 'index']);
+    Route::get('/versions/changelog', [VersionController::class, 'changelog']);
+});
