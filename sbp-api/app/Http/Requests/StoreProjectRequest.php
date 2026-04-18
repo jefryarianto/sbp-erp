@@ -1,0 +1,51 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreProjectRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:255'],
+            'code' => ['required', 'string', 'max:50', 'unique:projects,code'],
+            'location' => ['nullable', 'string', 'max:255'],
+            'city' => ['nullable', 'string', 'max:100'],
+            'province' => ['nullable', 'string', 'max:100'],
+            'start_date' => ['required', 'date'],
+            'end_date' => ['required', 'date', 'after:start_date'],
+            'contract_value' => ['nullable', 'numeric', 'min:0'],
+            'owner_name' => ['nullable', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'status' => ['nullable', 'string', 'max:50', 'in:draft,active,completed,archived'],
+            'risk_level' => ['nullable', 'string', 'max:50', 'in:low,medium,high,critical'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'name.required' => 'Nama proyek wajib diisi.',
+            'name.max' => 'Nama proyek maksimal 255 karakter.',
+            'code.required' => 'Kode proyek wajib diisi.',
+            'code.max' => 'Kode proyek maksimal 50 karakter.',
+            'code.unique' => 'Kode proyek sudah digunakan.',
+            'start_date.required' => 'Tanggal mulai wajib diisi.',
+            'start_date.date' => 'Format tanggal mulai tidak valid.',
+            'end_date.required' => 'Tanggal selesai wajib diisi.',
+            'end_date.date' => 'Format tanggal selesai tidak valid.',
+            'end_date.after' => 'Tanggal selesai harus setelah tanggal mulai.',
+            'contract_value.numeric' => 'Nilai kontrak harus berupa angka.',
+            'contract_value.min' => 'Nilai kontrak tidak boleh negatif.',
+            'status.in' => 'Status proyek tidak valid.',
+            'risk_level.in' => 'Tingkat risko tidak valid.',
+        ];
+    }
+}

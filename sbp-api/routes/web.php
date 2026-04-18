@@ -1,0 +1,135 @@
+<?php
+
+use App\Http\Controllers\Admin\AlertController;
+use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\ProjectDashboardPageController;
+use App\Http\Controllers\Admin\ProjectDashboardController;
+use App\Http\Controllers\Admin\WeeklyPortfolioReportController;
+use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
+use App\Http\Controllers\Auth\LoginController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    if (!auth()->check()) {
+        return redirect()->route('login');
+    }
+
+    // Cek permission sebelum redirect ke dashboard
+    if (auth()->user()->can('dashboard.view')) {
+        return redirect()->route('admin.dashboard');
+    }
+    
+    // Fallback untuk user yang tidak punya akses dashboard
+    if (auth()->user()->can('projects.view')) {
+        return redirect()->route('admin.projects.index');
+    }
+
+    if (auth()->user()->can('approvals.view')) {
+        return redirect()->route('admin.approvals.index');
+    }
+
+    // Default jika tidak ada permission satupun
+    Auth::logout();
+    return redirect()->route('login')->withErrors(['email' => 'User tidak memiliki akses apapun pada sistem. Silahkan hubungi Administrator.']);
+})->name('welcome');
+
+Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+Route::middleware(['auth'])->group(function () {
+    // Dashboard - requires dashboard.view permission
+    Route::get('/admin/dashboard', [ProjectDashboardPageController::class, 'index'])
+        ->middleware('permission:dashboard.view')
+        ->name('admin.dashboard');
+
+    Route::match(['get', 'post'], '/admin/dashboard/pdf', [ProjectDashboardPageController::class, 'exportPdf'])
+        ->middleware('permission:reports.export')
+        ->name('admin.dashboard.pdf');
+
+    // Reports - requires reports.view permission
+    Route::get('/admin/reports/weekly-portfolio', [WeeklyPortfolioReportController::class, 'index'])
+        ->middleware('permission:reports.view')
+        ->name('admin.reports.weekly-portfolio');
+
+    Route::get('/admin/reports/weekly-portfolio/pdf', [WeeklyPortfolioReportController::class, 'exportPdf'])
+        ->middleware('permission:reports.export')
+        ->name('admin.reports.weekly-portfolio.pdf');
+
+    // Projects - CRUD with authorization
+    Route::middleware('permission:projects.view')->group(function () {
+        Route::get('/admin/projects', [AdminProjectController::class, 'index'])
+            ->name('admin.projects.index');
+    });
+
+    Route::middleware('permission:projects.create')->group(function () {
+        Route::get('/admin/projects/create', [AdminProjectController::class, 'create'])
+            ->name('admin.projects.create');
+        Route::post('/admin/projects', [AdminProjectController::class, 'store'])
+            ->name('admin.projects.store');
+    });
+
+    Route::middleware('permission:projects.view')->group(function () {
+        Route::get('/admin/projects/{project}', [AdminProjectController::class, 'show'])
+            ->whereUuid('project')
+            ->name('admin.projects.show');
+    });
+
+    Route::middleware('permission:projects.update')->group(function () {
+        Route::get('/admin/projects/{project}/edit', [AdminProjectController::class, 'edit'])
+            ->whereUuid('project')
+            ->name('admin.projects.edit');
+        Route::put('/admin/projects/{project}', [AdminProjectController::class, 'update'])
+            ->whereUuid('project')
+            ->name('admin.projects.update');
+    });
+
+    Route::middleware('permission:projects.delete')->group(function () {
+        Route::delete('/admin/projects/{project}', [AdminProjectController::class, 'destroy'])
+            ->whereUuid('project')
+            ->name('admin.projects.destroy');
+    });
+
+    // Project Dashboard - requires projects.view permission
+    Route::middleware('permission:projects.view')->group(function () {
+        Route::get('/admin/projects/{project}/dashboard', [ProjectDashboardController::class, 'show'])
+            ->whereUuid('project')
+            ->name('admin.projects.dashboard');
+
+        Route::match(['get', 'post'], '/admin/projects/{project}/dashboard/pdf', [ProjectDashboardController::class, 'exportPdf'])
+            ->whereUuid('project')
+            ->name('admin.projects.dashboard.pdf');
+    });
+
+    // Approvals - requires approvals.view permission
+    Route::middleware('permission:approvals.view')->group(function () {
+        Route::get('/admin/approvals', [AdminProjectController::class, 'approvals'])
+            ->name('admin.approvals.index');
+    });
+
+    // Alerts - requires alerts.view permission
+    Route::middleware('permission:alerts.view')->group(function () {
+        Route::post('/admin/alerts/{alert}/mark-read', [AlertController::class, 'markAsRead'])
+            ->whereUuid('alert')
+            ->name('admin.alerts.mark-read');
+        Route::post('/admin/alerts/mark-all-read', [AlertController::class, 'markAllAsRead'])
+            ->name('admin.alerts.mark-all-read');
+        Route::get('/admin/alerts/unread-count', [AlertController::class, 'getUnreadCount'])
+            ->name('admin.alerts.unread-count');
+    });
+
+    // Audit Logs - requires admin role
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/admin/audit-logs', [AuditLogController::class, 'index'])
+            ->name('admin.audit-logs.index');
+        Route::get('/admin/audit-logs/{auditLog}', [AuditLogController::class, 'show'])
+            ->whereUuid('auditLog')
+            ->name('admin.audit-logs.show');
+    });
+
+    // Webhooks - requires admin role
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/admin/webhooks', [\App\Http\Controllers\Admin\WebhookController::class, 'index'])
+            ->name('admin.webhooks.index');
+    });
+});

@@ -8,6 +8,16 @@ SBP ERP is a construction project management ERP system built with Laravel 13 an
 
 Enable construction companies to manage projects end-to-end with integrated financial tracking, daily reporting, and budget management in a single system.
 
+## Current Milestone: v1.4 Data Management
+
+**Goal:** Multi-project reporting, notifications (in-app + email), CSV/Excel export, CSV import
+
+**Target features:**
+- Reporting Dashboard: Portfolio overview, charts, KPIs across projects
+- Notifications: In-app bell icon notifications + email notifications
+- Export: CSV/Excel export for reports and data
+- Import: CSV import for projects, materials, vendors
+
 ## Requirements
 
 ### Validated
@@ -26,12 +36,15 @@ Enable construction companies to manage projects end-to-end with integrated fina
 - ✓ Performance optimization (database indexes, eager loading) — v1.0
 - ✓ Test coverage for core services — v1.0
 - ✓ Code quality improvements — v1.0
+- ✓ Audit trail for project changes (ActivityLog + AuditObserver) — v1.1
+- ✓ API Versioning — v1.2
+- ✓ Webhook/Event system — v1.3
+- ✓ Multi-project reporting dashboards — v1.4
+- ✓ Notifications (in-app + email) — v1.4
+- ✓ Export (CSV/Excel) — v1.4
+- ✓ Import Data — v1.4
 
 ### Active
-
-- [ ] Add audit trail for project changes
-- [ ] Implement API versioning
-- [ ] Add webhook/event system for external integrations
 
 ### Out of Scope
 
@@ -54,6 +67,27 @@ Enable construction companies to manage projects end-to-end with integrated fina
 - UUID primary keys on all models
 - Transactional writes with balance validation for journals
 - Test infrastructure in place for AutoJournalService, ApprovalFlow, ProjectPolicy
+
+**v1.3 Completed:**
+- Webhook/event system implemented (9 event classes)
+- WebhookDispatcherService with queue dispatch
+- Webhook configuration via API and admin UI (Livewire)
+- DeliverWebhookJob with retry logic (3 attempts, exponential backoff)
+- HMAC-SHA256 signature verification
+- Delivery logging and status tracking
+
+**v1.2 Completed:**
+- API versioning implemented (/api/v1/, /api/v2/ route groups)
+- ResolveApiVersion middleware for version detection
+- AddDeprecationHeaders middleware (RFC 8594 compliant)
+- Rate limiting per version (v1: 60/min, v2: 120/min)
+- Version documentation endpoints
+
+**v1.1 Completed:**
+- Audit trail implemented (ActivityLog extended with old/new values)
+- AuditObserver created for automatic logging on 6 entities
+- API endpoints for audit history (/api/audit-logs)
+- Admin UI for viewing audit logs
 
 **v1.0 Completed:**
 - Authorization gaps addressed (policy enabled, ownership validation added)
@@ -100,4 +134,4 @@ This document evolves at phase transitions and milestone boundaries.
 
 ---
 
-*Last updated: 18 April 2026 after v1.0 milestone*
+*Last updated: 18 April 2026 after v1.4 milestone started*

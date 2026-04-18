@@ -1,5 +1,47 @@
 # Milestones
 
+## v1.3 Webhook/Events (Shipped: 18 April 2026)
+
+**Phases completed:** 1 phase, 4 plans
+
+**Key accomplishments:**
+
+- Phase 8: Webhook/Events implemented — 9 event classes for Project, DailyReport, JournalEntry
+- WebhookDispatcherService with queue dispatch
+- Webhook configuration via API and admin UI (Livewire)
+- DeliverWebhookJob with 3 retries + exponential backoff
+- HMAC-SHA256 signature verification
+- Delivery logging and status tracking
+- Test endpoint and documentation
+
+---
+
+## v1.2 API Versioning (Shipped: 18 April 2026)
+
+**Phases completed:** 1 phase, 2 plans
+
+**Key accomplishments:**
+
+- Phase 7: API Versioning implemented — /api/v1/ and /api/v2/ route groups with backward compatibility
+- ResolveApiVersion middleware for version detection
+- AddDeprecationHeaders middleware (RFC 8594 compliant)
+- Rate limiting per version (v1: 60/min, v2: 120/min)
+- Version documentation endpoints (/api/versions, /api/versions/changelog)
+
+---
+
+## v1.1 Audit Trail (Shipped: 18 April 2026)
+
+**Phases completed:** 1 phase, 3 plans
+
+**Key accomplishments:**
+
+- Phase 6: Audit Trail implemented — extends ActivityLog with old/new values, creates AuditObserver for automatic change tracking on 6 entities (Project, DailyReport, JournalEntry, Vendor, Material, RAPHeader)
+- API endpoints added: /api/audit-logs with filters, /api/projects/{id}/audit-log
+- Admin UI added: audit log list with filters and detail view
+
+---
+
 ## v1.0 MVP (Shipped: 18 April 2026)
 
 **Phases completed:** 5 phases, 5 plans
@@ -13,3 +55,5 @@
 - Phase 5: Code cleanup — hardcoded fallbacks removed, risk level filter implemented
 
 ---
+
+*Last updated: 18 April 2026 after v1.1 milestone*

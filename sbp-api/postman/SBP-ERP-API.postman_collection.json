@@ -1,0 +1,438 @@
+{
+  "info": {
+    "_postman_id": "e6d249df-b376-4a89-9ba8-eb3d3c92f6f4",
+    "name": "SBP ERP API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.token) pm.environment.set('token', json.token);",
+                  "  if (json.user && json.user.id) pm.environment.set('userId', json.user.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RAP",
+      "item": [
+        {
+          "name": "Create RAP Header",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": \"{{projectId}}\",\n  \"created_by\": \"{{userId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rap",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rap"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.id) pm.environment.set('rapHeaderId', json.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get RAP Header",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/rap/{{rapHeaderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rap",
+                "{{rapHeaderId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Parent RAP Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"A\",\n  \"description\": \"Pekerjaan Persiapan\",\n  \"unit\": \"ls\",\n  \"volume_planned\": 1,\n  \"sort_order\": 1,\n  \"level\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rap/{{rapHeaderId}}/items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rap",
+                "{{rapHeaderId}}",
+                "items"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.id) pm.environment.set('parentItemId', json.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add Child RAP Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"parent_id\": \"{{parentItemId}}\",\n  \"code\": \"A.1\",\n  \"description\": \"Mobilisasi\",\n  \"unit\": \"ls\",\n  \"volume_planned\": 2,\n  \"sort_order\": 2,\n  \"level\": 2\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rap/{{rapHeaderId}}/items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rap",
+                "{{rapHeaderId}}",
+                "items"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add RAP Item With Material",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"parent_id\": \"{{parentItemId}}\",\n  \"code\": \"C.1\",\n  \"description\": \"Beton K-300\",\n  \"unit\": \"m3\",\n  \"volume_planned\": 10,\n  \"sort_order\": 3,\n  \"level\": 3,\n  \"materials\": [\n    {\n      \"material_id\": \"{{materialId}}\",\n      \"quantity_per_unit\": 8,\n      \"unit_price\": 75000,\n      \"waste_factor\": 5\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rap/{{rapHeaderId}}/items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rap",
+                "{{rapHeaderId}}",
+                "items"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Full RAP Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"C.2\",\n  \"description\": \"Beton K-300 Full Cost\",\n  \"unit\": \"m3\",\n  \"volume_planned\": 10,\n  \"sort_order\": 4,\n  \"level\": 3,\n  \"materials\": [\n    {\n      \"material_id\": \"{{materialId}}\",\n      \"quantity_per_unit\": 8,\n      \"unit_price\": 75000,\n      \"waste_factor\": 5\n    }\n  ],\n  \"equipment\": [\n    {\n      \"equipment_id\": \"{{equipmentId}}\",\n      \"hours_per_unit\": 2,\n      \"hourly_rate\": 150000\n    }\n  ],\n  \"labor\": [\n    {\n      \"labor_type_id\": \"{{laborTypeId}}\",\n      \"rate_per_unit\": 350000\n    }\n  ],\n  \"overheads\": [\n    {\n      \"description\": \"Overhead proyek\",\n      \"type\": \"percentage\",\n      \"value\": 10,\n      \"apply_to\": \"subtotal\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rap/{{rapHeaderId}}/items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rap",
+                "{{rapHeaderId}}",
+                "items"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Calculate RAP Header",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/rap/{{rapHeaderId}}/calculate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rap",
+                "{{rapHeaderId}}",
+                "calculate"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Project Dashboard RAP Items",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/dashboard/rap-items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "{{projectId}}",
+                "dashboard",
+                "rap-items"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('response is array', function () { pm.expect(Array.isArray(json)).to.eql(true); });",
+                  "if (Array.isArray(json) && json.length > 0) {",
+                  "  pm.test('status exists for each item', function () {",
+                  "    json.forEach((item) => pm.expect(item).to.have.property('status'));",
+                  "  });",
+                  "  pm.test('cost_status and performance block exist', function () {",
+                  "    json.forEach((item) => {",
+                  "      pm.expect(item).to.have.property('cost_status');",
+                  "      pm.expect(item).to.have.property('performance');",
+                  "      pm.expect(item.performance).to.have.property('cost_efficiency');",
+                  "      pm.expect(item.performance).to.have.property('progress_health');",
+                  "    });",
+                  "  });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Project Progress Curve",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/dashboard/progress-curve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "projects",
+                "{{projectId}}",
+                "dashboard",
+                "progress-curve"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('has summary and curve', function () {",
+                  "  pm.expect(json).to.have.property('project_id');",
+                  "  pm.expect(json).to.have.property('curve');",
+                  "  pm.expect(json).to.have.property('summary');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "email",
+      "value": "test@example.com"
+    },
+    {
+      "key": "password",
+      "value": "password"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "projectId",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "rapHeaderId",
+      "value": ""
+    },
+    {
+      "key": "parentItemId",
+      "value": ""
+    },
+    {
+      "key": "materialId",
+      "value": ""
+    },
+    {
+      "key": "equipmentId",
+      "value": ""
+    },
+    {
+      "key": "laborTypeId",
+      "value": ""
+    }
+  ]
+}

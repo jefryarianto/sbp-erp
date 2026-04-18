@@ -10,6 +10,9 @@ use App\Domain\Master\Models\Vendor;
 use App\Domain\RAP\Models\RAPHeader;
 use App\Models\Sanctum\PersonalAccessToken;
 use App\Observers\AuditObserver;
+use App\Observers\DailyReportObserver;
+use App\Observers\JournalEntryObserver;
+use App\Observers\ProjectObserver;
 use App\Policies\ProjectPolicy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -44,6 +47,11 @@ class AppServiceProvider extends ServiceProvider
         Vendor::observe(AuditObserver::class);
         Material::observe(AuditObserver::class);
         RAPHeader::observe(AuditObserver::class);
+
+        // Register domain event observers for webhook system
+        Project::observe(ProjectObserver::class);
+        DailyReport::observe(DailyReportObserver::class);
+        JournalEntry::observe(JournalEntryObserver::class);
 
         // Configure per-version API rate limiting
         $this->configureRateLimiting();

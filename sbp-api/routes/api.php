@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\ProjectDashboardController;
 use App\Http\Controllers\Api\RAPController;
 use App\Http\Controllers\Api\VersionController;
+use App\Http\Controllers\Api\WebhookController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -93,6 +94,18 @@ Route::prefix('v1')->group(function (): void {
 
         // Deprecation info endpoint
         Route::get('/deprecations', [DeprecationController::class, 'index']);
+
+        // Webhook management
+        Route::apiResource('webhooks', WebhookController::class);
+        Route::post('webhooks/{webhook}/toggle', [WebhookController::class, 'toggle']);
+        
+        // Webhook delivery logs
+        Route::get('webhooks/{webhook}/deliveries', [\App\Http\Controllers\Api\WebhookDeliveryController::class, 'index']);
+        Route::get('webhooks/deliveries/{deliveryLog}', [\App\Http\Controllers\Api\WebhookDeliveryController::class, 'show']);
+        Route::post('webhooks/deliveries/{deliveryLog}/retry', [\App\Http\Controllers\Api\WebhookDeliveryController::class, 'retry']);
+        
+        // Webhook test endpoint
+        Route::post('webhooks/{webhook}/test', [\App\Http\Controllers\Api\WebhookTestController::class, 'ping']);
     });
 });
 

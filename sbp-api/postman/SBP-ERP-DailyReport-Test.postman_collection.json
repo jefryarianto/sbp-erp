@@ -1,0 +1,499 @@
+{
+  "info": {
+    "_postman_id": "dcaa052f-8f1e-42fd-b2f4-2a22f29cf8c3",
+    "name": "SBP ERP - Daily Report End-to-End",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Ready-to-run flow for master data + RAP + Daily Report + Auto Journal. Fill required collection variables first."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const requiredVars = ['baseUrl', 'projectId', 'userId', 'materialCategoryId', 'equipmentCategoryId', 'laborTypeId'];",
+          "const missing = requiredVars.filter((key) => {",
+          "  const val = pm.environment.get(key);",
+          "  return !val || String(val).trim() === '';",
+          "});",
+          "if (missing.length > 0) {",
+          "  throw new Error(`Missing environment variables: ${missing.join(', ')}. Fill SBP ERP Local env (see postman/SEED-DATA.md).`);",
+          "}",
+          "if (!pm.environment.get('reportDate')) {",
+          "  pm.environment.set('reportDate', new Date().toISOString().slice(0, 10));",
+          "}",
+          "if (!pm.environment.get('materialCode')) {",
+          "  pm.environment.set('materialCode', `MT${Date.now().toString().slice(-8)}`);",
+          "}",
+          "if (!pm.environment.get('equipmentCode')) {",
+          "  pm.environment.set('equipmentCode', `EQ${Date.now().toString().slice(-8)}`);",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "projectId", "value": "" },
+    { "key": "userId", "value": "" },
+    { "key": "materialCategoryId", "value": "" },
+    { "key": "equipmentCategoryId", "value": "" },
+    { "key": "laborTypeId", "value": "" },
+    { "key": "reportDate", "value": "" },
+    { "key": "materialCode", "value": "" },
+    { "key": "equipmentCode", "value": "" },
+    { "key": "materialId", "value": "" },
+    { "key": "equipmentId", "value": "" },
+    { "key": "rapHeaderId", "value": "" },
+    { "key": "rapItemId", "value": "" },
+    { "key": "dailyReportId", "value": "" },
+    { "key": "journalEntryId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 - Setup Master & RAP",
+      "item": [
+        {
+          "name": "Create Material",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"{{materialCode}}\",\n  \"name\": \"Material Postman Test\",\n  \"category_id\": \"{{materialCategoryId}}\",\n  \"unit\": \"m3\",\n  \"cost_method\": \"fifo\",\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/materials",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "materials"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('material id exists', function () { pm.expect(json.id).to.be.a('string'); });",
+                  "if (json.id) pm.environment.set('materialId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Equipment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"{{equipmentCode}}\",\n  \"name\": \"Equipment Postman Test\",\n  \"category_id\": \"{{equipmentCategoryId}}\",\n  \"type\": \"excavator\",\n  \"ownership\": \"own\",\n  \"hourly_rate\": 150000,\n  \"fuel_rate\": 12,\n  \"status\": \"available\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/equipment",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "equipment"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('equipment id exists', function () { pm.expect(json.id).to.be.a('string'); });",
+                  "if (json.id) pm.environment.set('equipmentId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create RAP Header",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": \"{{projectId}}\",\n  \"version\": 1,\n  \"revision_number\": 0,\n  \"status\": \"draft\",\n  \"created_by\": \"{{userId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rap",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rap"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('rap header id exists', function () { pm.expect(json.id).to.be.a('string'); });",
+                  "if (json.id) pm.environment.set('rapHeaderId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add RAP Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"A.1\",\n  \"description\": \"Pekerjaan Postman\",\n  \"unit\": \"m3\",\n  \"volume_planned\": 100,\n  \"sort_order\": 1,\n  \"level\": 1,\n  \"materials\": [\n    {\n      \"material_id\": \"{{materialId}}\",\n      \"quantity_per_unit\": 1,\n      \"unit_price\": 100000,\n      \"waste_factor\": 0\n    }\n  ],\n  \"equipment\": [\n    {\n      \"equipment_id\": \"{{equipmentId}}\",\n      \"hours_per_unit\": 0.5,\n      \"hourly_rate\": 150000\n    }\n  ],\n  \"labor\": [\n    {\n      \"labor_type_id\": \"{{laborTypeId}}\",\n      \"rate_per_unit\": 100000\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rap/{{rapHeaderId}}/items",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rap", "{{rapHeaderId}}", "items"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('rap item id exists', function () { pm.expect(json.id).to.be.a('string'); });",
+                  "if (json.id) pm.environment.set('rapItemId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Calculate RAP Total",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/rap/{{rapHeaderId}}/calculate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rap", "{{rapHeaderId}}", "calculate"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 - Daily Report Flow",
+      "item": [
+        {
+          "name": "Create Daily Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"report_date\": \"{{reportDate}}\",\n  \"shift\": \"day\",\n  \"weather\": \"clear\",\n  \"weather_impact\": \"none\",\n  \"created_by\": \"{{userId}}\",\n  \"approval_level\": 0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/daily-reports",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "daily-reports"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('status is draft', function () { pm.expect(json.status).to.eql('draft'); });",
+                  "if (json.id) pm.environment.set('dailyReportId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add Daily Report Work Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rap_item_id\": \"{{rapItemId}}\",\n  \"volume_planned\": 10,\n  \"volume_actual\": 8,\n  \"deviation\": -2,\n  \"cumulative_volume\": 8,\n  \"labor_count\": {\n    \"tukang\": 2,\n    \"kenek\": 1\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/daily-reports/{{dailyReportId}}/work-items",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "daily-reports", "{{dailyReportId}}", "work-items"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add Equipment Usage",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"equipment_id\": \"{{equipmentId}}\",\n  \"hm_start\": 100,\n  \"hm_end\": 108,\n  \"condition\": \"normal\",\n  \"operator_name\": \"Operator Postman\",\n  \"fuel_filled\": 10\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/daily-reports/{{dailyReportId}}/equipment",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "daily-reports", "{{dailyReportId}}", "equipment"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('hm_used is computed', function () { pm.expect(parseFloat(json.hm_used)).to.be.above(0); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add Labor Entry",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"labor_type_id\": \"{{laborTypeId}}\",\n  \"quantity\": 3\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/daily-reports/{{dailyReportId}}/labor",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "daily-reports", "{{dailyReportId}}", "labor"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add Material Usage",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"material_id\": \"{{materialId}}\",\n  \"quantity\": 2\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/daily-reports/{{dailyReportId}}/material-usage",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "daily-reports", "{{dailyReportId}}", "material-usage"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit Daily Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/daily-reports/{{dailyReportId}}/submit",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "daily-reports", "{{dailyReportId}}", "submit"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('status changed to submitted', function () { pm.expect(json.status).to.eql('submitted'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Auto Journal",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/daily-reports/{{dailyReportId}}/auto-journal",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "daily-reports", "{{dailyReportId}}", "auto-journal"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "if (json.id) pm.environment.set('journalEntryId', json.id);",
+                  "pm.test('source is auto', function () { pm.expect(json.source).to.eql('auto'); });",
+                  "pm.test('reference type is daily_report', function () { pm.expect(json.reference_type).to.eql('daily_report'); });",
+                  "pm.test('journal has lines', function () { pm.expect(Array.isArray(json.lines)).to.eql(true); pm.expect(json.lines.length).to.be.above(0); });",
+                  "pm.test('debit equals credit', function () {",
+                  "  const debit = json.lines.reduce((sum, line) => sum + parseFloat(line.dr_amount || 0), 0);",
+                  "  const credit = json.lines.reduce((sum, line) => sum + parseFloat(line.cr_amount || 0), 0);",
+                  "  pm.expect(Number(debit.toFixed(2))).to.eql(Number(credit.toFixed(2)));",
+                  "});",
+                  "pm.test('includes labor and material lines', function () {",
+                  "  const descriptions = json.lines.map((line) => String(line.description || '').toLowerCase());",
+                  "  pm.expect(descriptions.some((d) => d.includes('labor cost'))).to.eql(true);",
+                  "  pm.expect(descriptions.some((d) => d.includes('material cost'))).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Auto Journal (Duplicate Should Fail)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/daily-reports/{{dailyReportId}}/auto-journal",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "daily-reports", "{{dailyReportId}}", "auto-journal"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 422', function () { pm.response.to.have.status(422); });",
+                  "const json = pm.response.json();",
+                  "pm.test('duplicate validation exists', function () { pm.expect(json.errors).to.have.property('daily_report_id'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Daily Reports by Project",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/projects/{{projectId}}/daily-reports",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "projects", "{{projectId}}", "daily-reports"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('response is array', function () { pm.expect(Array.isArray(json)).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
