@@ -2,11 +2,11 @@
 gsd_state_version: 1.0
 milestone: v1.5
 milestone_name: User Management
-status: in_progress
-last_updated: "2026-04-19T23:30:00.000Z"
+status: milestone_archived
+last_updated: "2026-04-19T23:59:00.000Z"
 progress:
   total_phases: 16
-  completed_phases: 12
+  completed_phases: 16
   total_plans: 16
   completed_plans: 16
   percent: 100
@@ -22,11 +22,11 @@ See: .planning/PROJECT.md
 
 **Core Value**: Enable construction companies to manage projects end-to-end with integrated financial tracking, daily reporting, and budget management
 
-**Current Focus**: v1.5 User Management — IN PROGRESS
+**Current Focus**: v1.5 User Management — COMPLETED
 
 ## Milestone Progress
 
-**Current Milestone**: v1.5 User Management — IN PROGRESS
+**Current Milestone**: v1.5 User Management — COMPLETED
 
 ### Phase Status
 
@@ -45,6 +45,9 @@ See: .planning/PROJECT.md
 | 11.1 Export CSV/Excel | completed | v1.4 shipped |
 | 12.1 Import CSV E2E | completed | v1.4 shipped |
 | 13 User Management | completed | v1.5 shipped |
+| 14 Team/Group Management | completed | v1.5 shipped |
+| 15 Permission Matrix UI | completed | v1.5 shipped |
+| 16 User Activity Log | completed | v1.5 shipped |
 | 13-01 User Model Enhancements | completed | v1.5 in progress |
 | 14-01 Team Model | completed | Execute plan |
 | 14-02 Team CRUD Admin UI | completed | Execute plan |

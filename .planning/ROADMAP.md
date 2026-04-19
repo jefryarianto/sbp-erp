@@ -7,7 +7,7 @@
 - ✅ **v1.2 API Versioning** — Phase 7 (shipped 18 April 2026)
 - ✅ **v1.3 Webhook/Events** — Phase 8 (shipped 18 April 2026)
 - ✅ **v1.4 Data Management** — Phases 9.1-12.1 (shipped 19 April 2026)
-- 🔄 **v1.5 User Management** — Phases 13-16 (in progress)
+- ✅ **v1.5 User Management** — Phases 13-16 (shipped 19 April 2026) [[details]](.planning/milestones/v1.5-ROADMAP.md)
 
 ## Phase Summary
 
