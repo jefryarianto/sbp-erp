@@ -115,6 +115,12 @@
 
 **Requirements**: TEAM-01 to TEAM-04
 
+**Plans:**
+- [ ] 14-01-PLAN.md — Team infrastructure (migration, model)
+- [ ] 14-02-PLAN.md — Team CRUD admin UI
+- [ ] 14-03-PLAN.md — Team members management dan dashboard
+- [ ] 14-04-PLAN.md — Team-based permissions middleware
+
 ---
 
 ## Phase 15: Permission Matrix UI
