@@ -7,8 +7,8 @@ last_updated: "2026-04-19T23:30:00.000Z"
 progress:
   total_phases: 16
   completed_phases: 12
-  total_plans: 14
-  completed_plans: 14
+  total_plans: 15
+  completed_plans: 15
   percent: 100
 ---
 
@@ -22,11 +22,11 @@ See: .planning/PROJECT.md
 
 **Core Value**: Enable construction companies to manage projects end-to-end with integrated financial tracking, daily reporting, and budget management
 
-**Current Focus**: v1.4 Data Management — COMPLETED
+**Current Focus**: v1.5 User Management — IN PROGRESS
 
 ## Milestone Progress
 
-**Current Milestone**: v1.4 Data Management — COMPLETED
+**Current Milestone**: v1.5 User Management — IN PROGRESS
 
 ### Phase Status
 
@@ -44,6 +44,7 @@ See: .planning/PROJECT.md
 | 10.1 Notifications E2E | completed | v1.4 shipped |
 | 11.1 Export CSV/Excel | completed | v1.4 shipped |
 | 12.1 Import CSV E2E | completed | v1.4 shipped |
+| 13-01 User Model Enhancements | completed | v1.5 in progress |
 
 ## Key Context
 
