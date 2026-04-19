@@ -49,6 +49,7 @@ See: .planning/PROJECT.md
 | 14-01 Team Model | completed | Execute plan |
 | 14-02 Team CRUD Admin UI | completed | Execute plan |
 | 14-04 Team-Based Permissions | completed | Execute plan |
+| 15-01 Permission Matrix UI | completed | Execute plan |
 
 ## Key Context
 

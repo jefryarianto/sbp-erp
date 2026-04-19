@@ -104,8 +104,8 @@
 **Requirements**: USER-01 to USER-08
 
 **Plans:**
-- [ ] 13-01-PLAN.md — User model enhancements (migration, fields)
-- [ ] 13-02-PLAN.md — User CRUD with admin UI (controller, routes, views)
+- [x] 13-01-PLAN.md — User model enhancements (migration, fields)
+- [x] 13-02-PLAN.md — User CRUD with admin UI (controller, routes, views)
 
 ---
 
@@ -130,7 +130,7 @@
 **Requirements**: PERM-01 to PERM-05
 
 **Plans:**
-- [ ] 15-01-PLAN.md — Permission matrix UI (controller, view, routes)
+- [x] 15-01-PLAN.md — Permission matrix UI (controller, view, routes)
 
 ---
 
