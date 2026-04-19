@@ -44,7 +44,9 @@ See: .planning/PROJECT.md
 | 10.1 Notifications E2E | completed | v1.4 shipped |
 | 11.1 Export CSV/Excel | completed | v1.4 shipped |
 | 12.1 Import CSV E2E | completed | v1.4 shipped |
+| 13 User Management | completed | v1.5 shipped |
 | 13-01 User Model Enhancements | completed | v1.5 in progress |
+| 14-01 Team Model | completed | Execute plan |
 
 ## Key Context
 
