@@ -19,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
             'api.version' => \App\Http\Middleware\ResolveApiVersion::class,
             'api.deprecation' => \App\Http\Middleware\AddDeprecationHeaders::class,
+            'team.access' => \App\Http\Middleware\TeamAccessMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
