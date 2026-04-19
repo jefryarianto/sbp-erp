@@ -16,12 +16,12 @@ class ExcelExportService extends ExportService
 
     public function __construct()
     {
-        $this->spreadsheet = new Spreadsheet();
+        $this->spreadsheet = new Spreadsheet;
     }
 
     /**
-     * @param array<string, mixed> $data
-     * @param array<string, string> $headers
+     * @param  array<string, mixed>  $data
+     * @param  array<string, string>  $headers
      */
     public function export(array $data, array $headers, string $sheetTitle = 'Data'): StreamedResponse
     {
@@ -34,7 +34,7 @@ class ExcelExportService extends ExportService
         $writer = new Xlsx($this->spreadsheet);
 
         return $this->downloadStreamedResponse(
-            $sheetTitle . '_' . date('Ymd_His') . '.xlsx',
+            $sheetTitle.'_'.date('Ymd_His').'.xlsx',
             function () use ($writer) {
                 $writer->save('php://output');
             }
@@ -42,13 +42,13 @@ class ExcelExportService extends ExportService
     }
 
     /**
-     * @param array<string, string> $headers
+     * @param  array<string, string>  $headers
      */
     protected function writeHeaders($sheet, array $headers): void
     {
         $colIndex = 1;
         foreach ($headers as $header) {
-            $cell = Coordinate::stringFromColumnIndex($colIndex) . '1';
+            $cell = Coordinate::stringFromColumnIndex($colIndex).'1';
             $sheet->setCellValue($cell, $header);
             $sheet->getStyle($cell)->applyFromArray([
                 'font' => ['bold' => true],
@@ -68,8 +68,8 @@ class ExcelExportService extends ExportService
     }
 
     /**
-     * @param array<string, mixed> $data
-     * @param array<string, string> $headers
+     * @param  array<string, mixed>  $data
+     * @param  array<string, string>  $headers
      */
     protected function writeData($sheet, array $data, array $headers): void
     {
@@ -79,7 +79,7 @@ class ExcelExportService extends ExportService
         foreach ($mappedData as $row) {
             $colIndex = 1;
             foreach ($row as $value) {
-                $cell = Coordinate::stringFromColumnIndex($colIndex) . $rowNumber;
+                $cell = Coordinate::stringFromColumnIndex($colIndex).$rowNumber;
                 $sheet->setCellValue($cell, $value);
                 $colIndex++;
             }
@@ -94,8 +94,8 @@ class ExcelExportService extends ExportService
     }
 
     /**
-     * @param array<string, mixed> $data
-     * @param array<string, string> $headers
+     * @param  array<string, mixed>  $data
+     * @param  array<string, string>  $headers
      */
     protected function mapData(array $data, array $headers): array
     {

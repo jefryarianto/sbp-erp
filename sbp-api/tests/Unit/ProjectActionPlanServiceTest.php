@@ -9,7 +9,7 @@ class ProjectActionPlanServiceTest extends TestCase
 {
     public function test_it_generates_schedule_cost_and_escalation_actions_based_on_signals(): void
     {
-        $service = new ProjectActionPlanService();
+        $service = new ProjectActionPlanService;
 
         $result = $service->generate([
             'spi' => 0.70,
@@ -60,7 +60,7 @@ class ProjectActionPlanServiceTest extends TestCase
 
     public function test_it_returns_default_action_plan_when_signals_are_healthy(): void
     {
-        $service = new ProjectActionPlanService();
+        $service = new ProjectActionPlanService;
 
         $result = $service->generate([
             'spi' => 1.02,

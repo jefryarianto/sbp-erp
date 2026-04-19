@@ -9,7 +9,7 @@ class ProjectRecommendationServiceTest extends TestCase
 {
     public function test_it_generates_recommendations_for_critical_project(): void
     {
-        $service = new ProjectRecommendationService();
+        $service = new ProjectRecommendationService;
 
         $result = $service->generate([
             'spi' => 0.45,
@@ -31,7 +31,7 @@ class ProjectRecommendationServiceTest extends TestCase
 
     public function test_it_returns_best_practice_recommendation_for_healthy_project(): void
     {
-        $service = new ProjectRecommendationService();
+        $service = new ProjectRecommendationService;
 
         $result = $service->generate([
             'spi' => 1.03,

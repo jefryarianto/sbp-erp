@@ -14,9 +14,13 @@ use Tests\TestCase;
 class ApprovalFlowTest extends TestCase
 {
     private Project $project;
+
     private User $user;
+
     private User $approverUser;
+
     private ApprovalFlow $approvalFlow;
+
     private DailyReport $dailyReport;
 
     protected function setUp(): void
@@ -61,7 +65,7 @@ class ApprovalFlowTest extends TestCase
     {
         ApprovalFlow::query()->delete();
 
-        $service = new DailyReportApprovalService();
+        $service = new DailyReportApprovalService;
         $this->dailyReport->save();
 
         $this->expectException(ValidationException::class);
@@ -70,7 +74,7 @@ class ApprovalFlowTest extends TestCase
 
     public function test_cannot_duplicate_approval(): void
     {
-        $service = new DailyReportApprovalService();
+        $service = new DailyReportApprovalService;
         $this->dailyReport->save();
 
         $service->initializeOnSubmit($this->dailyReport);
@@ -87,7 +91,7 @@ class ApprovalFlowTest extends TestCase
 
     public function test_approval_status_transitions_correctly(): void
     {
-        $service = new DailyReportApprovalService();
+        $service = new DailyReportApprovalService;
         $this->dailyReport->save();
 
         $approval = $service->initializeOnSubmit($this->dailyReport);
@@ -105,7 +109,7 @@ class ApprovalFlowTest extends TestCase
 
     public function test_approval_respects_hierarchy(): void
     {
-        $service = new DailyReportApprovalService();
+        $service = new DailyReportApprovalService;
         $this->dailyReport->save();
 
         $approval = $service->initializeOnSubmit($this->dailyReport);

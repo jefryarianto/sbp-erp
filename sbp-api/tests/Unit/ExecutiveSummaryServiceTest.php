@@ -9,7 +9,7 @@ class ExecutiveSummaryServiceTest extends TestCase
 {
     public function test_it_generates_two_paragraph_executive_summary(): void
     {
-        $service = new ExecutiveSummaryService();
+        $service = new ExecutiveSummaryService;
 
         $summary = $service->generate([
             'progress_percent' => 76.5,
@@ -30,7 +30,7 @@ class ExecutiveSummaryServiceTest extends TestCase
 
     public function test_it_flags_critical_conditions_deterministically(): void
     {
-        $service = new ExecutiveSummaryService();
+        $service = new ExecutiveSummaryService;
 
         $summary = $service->generate([
             'progress_percent' => 32,

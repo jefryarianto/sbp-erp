@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Domain\Inventory\Services\ApplyGoodsReceiptToStockService;
 use App\Domain\Master\Models\Project;
 use App\Domain\Procurement\Models\GoodsReceipt;
 use App\Domain\Procurement\Models\PurchaseOrder;
 use App\Domain\Procurement\Services\RecordGoodsReceiptService;
+use App\Domain\Procurement\Services\UpdateGoodsReceiptService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\CreateGoodsReceiptRequest;
+use App\Http\Requests\Api\UpdateGoodsReceiptRequest;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -72,7 +73,7 @@ class GoodsReceiptController extends Controller
         Request $request,
         Project $project,
         GoodsReceipt $goodsReceipt,
-        ApplyGoodsReceiptToStockService $service,
+        UpdateGoodsReceiptService $service,
     ): JsonResponse {
         $this->ensureReceiptProjectScope($project, $goodsReceipt);
 
@@ -82,9 +83,45 @@ class GoodsReceiptController extends Controller
             abort(403, 'Anda tidak memiliki akses untuk menerima barang.');
         }
 
-        $updatedReceipt = $service->execute($goodsReceipt->getKey(), $user->getKey());
+        $updatedReceipt = $service->applyReceiptWithRollback($goodsReceipt, $user->getKey());
 
         return response()->json($updatedReceipt);
+    }
+
+    public function update(
+        UpdateGoodsReceiptRequest $request,
+        Project $project,
+        GoodsReceipt $goodsReceipt,
+        UpdateGoodsReceiptService $service,
+    ): JsonResponse {
+        $this->ensureReceiptProjectScope($project, $goodsReceipt);
+        $user = $this->resolveActor($request);
+
+        if (! $user->can('procurement.receipts.create') || ! $user->hasOperationalAccessTo($project)) {
+            abort(403, 'Anda tidak memiliki akses untuk mengubah goods receipt.');
+        }
+
+        return response()->json($service->updateReceipt($goodsReceipt, $request->validated()));
+    }
+
+    public function cancel(
+        Request $request,
+        Project $project,
+        GoodsReceipt $goodsReceipt,
+        UpdateGoodsReceiptService $service,
+    ): JsonResponse {
+        $this->ensureReceiptProjectScope($project, $goodsReceipt);
+        $user = $this->resolveActor($request);
+
+        if (! $user->can('procurement.receipts.cancel') || ! $user->hasOperationalAccessTo($project)) {
+            abort(403, 'Anda tidak memiliki akses untuk membatalkan goods receipt.');
+        }
+
+        $reason = $request->validate([
+            'reason' => ['required', 'string', 'max:1000'],
+        ])['reason'];
+
+        return response()->json($service->cancelReceipt($goodsReceipt, $reason));
     }
 
     private function resolveActor(Request $request): User

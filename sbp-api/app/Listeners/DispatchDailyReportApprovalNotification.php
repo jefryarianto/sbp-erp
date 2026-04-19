@@ -16,7 +16,7 @@ class DispatchDailyReportApprovalNotification
         $original = $event->originalAttributes;
 
         // Only trigger notification on status changes (specifically approval)
-        if (!$original || !isset($original['status'])) {
+        if (! $original || ! isset($original['status'])) {
             return;
         }
 
@@ -31,12 +31,12 @@ class DispatchDailyReportApprovalNotification
         $project = $dailyReport->project;
 
         // Get users to notify (project members)
-        $users = $project->assignedUsers()->get();
+        $users = $project->users()->get();
 
         foreach ($users as $user) {
             // Check user preferences - skip if they disabled daily report notifications
             $preferences = $user->preferences ?? [];
-            if (isset($preferences['notifications']['daily_report_approval']) && !$preferences['notifications']['daily_report_approval']) {
+            if (isset($preferences['notifications']['daily_report_approval']) && ! $preferences['notifications']['daily_report_approval']) {
                 continue;
             }
 

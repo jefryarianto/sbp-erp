@@ -37,19 +37,19 @@ class ProjectBenchmarkService
         }
 
         $avg_spi = Arr::average($projects, static fn (array $p): float => (float) ($p['spi'] ?? 0));
-        $avg_cpi = array_sum(array_column($projects, static fn (array $p): float => (float) ($p['cpi'] ?? 0) > 0 ? (float) $p['cpi'] : 0));
+        $avg_cpi = Arr::average($projects, static fn (array $p): float => (float) ($p['cpi'] ?? 0));
         $avg_progress = Arr::average($projects, static fn (array $p): float => (float) ($p['progress_percent'] ?? 0));
 
-        usort($projects, static fn (array $a, array $b): int => (int) ($b['risk_score'] <=> (int) $a['risk_score']);
+        usort($projects, static fn (array $a, array $b): int => (int) ($b['risk_score'] ?? 0) <=> (int) ($a['risk_score'] ?? 0));
         $riskRank = array_search($projectId, array_column($projects, 'project_id'), true) + 1;
 
-        usort($projects, static fn (array $a, array $b): int => (float) $b['spi'] <=> (float) $a['spi']);
+        usort($projects, static fn (array $a, array $b): int => (float) ($b['spi'] ?? 0) <=> (float) ($a['spi'] ?? 0));
         $spiRank = array_search($projectId, array_column($projects, 'project_id'), true) + 1;
 
-        usort($projects, static fn (array $a, array $b): int => (float) ($b['cpi'] ?? 0 <=> (float) ($a['cpi'] ?? 0));
+        usort($projects, static fn (array $a, array $b): int => (float) ($b['cpi'] ?? 0) <=> (float) ($a['cpi'] ?? 0));
         $cpiRank = array_search($projectId, array_column($projects, 'project_id'), true) + 1;
 
-        usort($projects, static fn (array $a, array $b): int => (float) $b['progress_percent'] <=> (float) $a['progress_percent']);
+        usort($projects, static fn (array $a, array $b): int => (float) ($b['progress_percent'] ?? 0) <=> (float) ($a['progress_percent'] ?? 0));
         $progressRank = array_search($projectId, array_column($projects, 'project_id'), true) + 1;
 
         $currentProject = collect($projects)->firstWhere('project_id', $projectId);
@@ -69,7 +69,7 @@ class ProjectBenchmarkService
         $aboveAvgProgress = $vsAvgProgress >= 0;
 
         $overallAboveAvg = ($aboveAvgSpi && $aboveAvgCpi && $aboveAvgProgress);
-        $overallBelowAvg = (!$aboveAvgSpi && !$aboveAvgCpi && !$aboveAvgProgress);
+        $overallBelowAvg = (! $aboveAvgSpi && ! $aboveAvgCpi && ! $aboveAvgProgress);
         $overallWorst = ($isRiskWorst || $isSpiWorst || $isCpiWorst);
 
         if ($overallWorst) {

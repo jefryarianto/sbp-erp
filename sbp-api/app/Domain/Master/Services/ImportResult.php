@@ -9,18 +9,20 @@ namespace App\Domain\Master\Services;
 class ImportResult
 {
     /**
-     * @var array<\mixed>
+     * @var array<mixed>
      */
     public array $validRows = [];
 
     /**
      * Array of row-level errors (row number => message).
+     *
      * @var array<int, string>
      */
     public array $errors = [];
 
     /**
      * Array of row-level warnings (row number => message).
+     *
      * @var array<int, string>
      */
     public array $warnings = [];
@@ -31,7 +33,7 @@ class ImportResult
     public int $totalRows = 0;
 
     /**
-     * @var array<\mixed>
+     * @var array<mixed>
      */
     public array $imported = [];
 
@@ -72,7 +74,7 @@ class ImportResult
      */
     public function hasErrors(): bool
     {
-        return !empty($this->errors);
+        return ! empty($this->errors);
     }
 
     /**
@@ -80,7 +82,7 @@ class ImportResult
      */
     public function hasWarnings(): bool
     {
-        return !empty($this->warnings);
+        return ! empty($this->warnings);
     }
 
     /**
@@ -107,6 +109,7 @@ class ImportResult
         if ($this->totalRows === 0) {
             return 0.0;
         }
+
         return round(($this->validCount() / $this->totalRows) * 100, 2);
     }
 

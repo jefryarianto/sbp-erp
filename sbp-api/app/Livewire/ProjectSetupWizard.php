@@ -11,27 +11,39 @@ use Livewire\Component;
 class ProjectSetupWizard extends Component
 {
     public int $currentStep = 1;
+
     public array $stepStatus = [1 => 'active', 2 => 'pending', 3 => 'pending'];
+
     public string $saveStatus = 'idle';
-    
+
     // Form data
     public string $name = '';
+
     public string $code = '';
+
     public string $location = '';
+
     public string $city = '';
+
     public string $province = '';
+
     public string $owner_name = '';
+
     public string $start_date = '';
+
     public string $end_date = '';
+
     public string $contract_value = '';
+
     public string $description = '';
-    
+
     public bool $isComplete = false;
+
     public ?Project $createdProject = null;
 
     protected function rules()
     {
-        return match($this->currentStep) {
+        return match ($this->currentStep) {
             1 => [
                 'name' => ['required', 'string', 'max:255'],
                 'code' => ['required', 'string', 'max:50', 'unique:projects,code'],
@@ -66,7 +78,7 @@ class ProjectSetupWizard extends Component
     public function mount()
     {
         $draft = ProjectSetupDraft::forUser(auth()->id())->first();
-        
+
         if ($draft) {
             $this->fill($draft->data ?? []);
             $this->currentStep = $draft->current_step;
@@ -83,11 +95,11 @@ class ProjectSetupWizard extends Component
     public function nextStep()
     {
         $this->validate();
-        
+
         $this->stepStatus[$this->currentStep] = 'completed';
         $this->currentStep++;
         $this->stepStatus[$this->currentStep] = 'active';
-        
+
         $this->saveDraft();
     }
 
@@ -108,30 +120,37 @@ class ProjectSetupWizard extends Component
         }
     }
 
-    private function getMaxReachableStep(): int
+    public function getMaxReachableStep(): int
     {
         $max = 1;
         foreach ($this->stepStatus as $step => $status) {
-            if ($status === 'completed') $max = $step + 1;
+            if ($status === 'completed') {
+                $max = $step + 1;
+            }
         }
+
         return min($max, 3);
     }
 
     private function updateStepStatus()
     {
         foreach ($this->stepStatus as $step => &$status) {
-            if ($step < $this->currentStep) $status = 'completed';
-            elseif ($step === $this->currentStep) $status = 'active';
-            else $status = 'pending';
+            if ($step < $this->currentStep) {
+                $status = 'completed';
+            } elseif ($step === $this->currentStep) {
+                $status = 'active';
+            } else {
+                $status = 'pending';
+            }
         }
     }
 
     public function autoSaveDraft()
     {
         $this->saveStatus = 'saving';
-        
+
         $this->saveDraft();
-        
+
         $this->saveStatus = 'saved';
         $this->dispatch('draft-saved');
     }
@@ -194,7 +213,7 @@ class ProjectSetupWizard extends Component
     public function discardDraft()
     {
         ProjectSetupDraft::forUser(auth()->id())->delete();
-        
+
         $this->reset();
         $this->currentStep = 1;
         $this->stepStatus = [1 => 'active', 2 => 'pending', 3 => 'pending'];

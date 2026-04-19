@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Coa extends BaseModel
 {
     use HasFactory;
+
     protected $table = 'coa';
 
     public $timestamps = false;

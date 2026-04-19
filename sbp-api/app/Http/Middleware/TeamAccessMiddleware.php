@@ -2,7 +2,7 @@
 
 namespace App\Http\Middleware;
 
-use App\Domain\Master\Models\Team;
+use App\Models\Team;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -15,18 +15,18 @@ class TeamAccessMiddleware
      * Check if user is a member of the team specified in the route parameter.
      * Supports multiple check types: 'member', 'manager', 'admin'.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next, string $teamParam = 'team_id', string $checkType = 'member'): Response
     {
-        if (!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login')->with('error', 'Silakan login terlebih dahulu.');
         }
 
         // Get team ID from route parameters
         $teamId = $request->route()->parameter($teamParam) ?? $request->input($teamParam);
 
-        if (!$teamId) {
+        if (! $teamId) {
             abort(400, 'Parameter tim tidak ditemukan.');
         }
 
@@ -38,7 +38,7 @@ class TeamAccessMiddleware
         // Find the team
         $team = Team::find($teamId);
 
-        if (!$team) {
+        if (! $team) {
             abort(404, 'Tim tidak ditemukan.');
         }
 
@@ -49,7 +49,7 @@ class TeamAccessMiddleware
             default => $this->isTeamMember($request->user(), $team),
         };
 
-        if (!$hasAccess) {
+        if (! $hasAccess) {
             abort(403, 'Anda bukan anggota tim ini.');
         }
 
@@ -71,7 +71,7 @@ class TeamAccessMiddleware
     {
         return $team->users()
             ->where('users.id', $user->id)
-            ->wherePivotIn('role_in_team', ['manager', 'admin'])
+            ->wherePivotIn('role_in_team', ['leader', 'manager', 'admin'])
             ->exists();
     }
 

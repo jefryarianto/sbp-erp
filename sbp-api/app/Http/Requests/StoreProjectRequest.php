@@ -24,9 +24,18 @@ class StoreProjectRequest extends FormRequest
             'contract_value' => ['nullable', 'numeric', 'min:0'],
             'owner_name' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'status' => ['nullable', 'string', 'max:50', 'in:draft,active,completed,archived'],
+            'status' => ['nullable', 'string', 'max:50', 'in:planning,active,completed,on_hold,cancelled'],
             'risk_level' => ['nullable', 'string', 'max:50', 'in:low,medium,high,critical'],
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if ($this->filled('owner') && ! $this->filled('owner_name')) {
+            $this->merge([
+                'owner_name' => $this->input('owner'),
+            ]);
+        }
     }
 
     public function messages(): array
@@ -45,7 +54,7 @@ class StoreProjectRequest extends FormRequest
             'contract_value.numeric' => 'Nilai kontrak harus berupa angka.',
             'contract_value.min' => 'Nilai kontrak tidak boleh negatif.',
             'status.in' => 'Status proyek tidak valid.',
-            'risk_level.in' => 'Tingkat risko tidak valid.',
+            'risk_level.in' => 'Tingkat risiko tidak valid.',
         ];
     }
 }

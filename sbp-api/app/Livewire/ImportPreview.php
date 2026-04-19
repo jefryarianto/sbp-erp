@@ -3,10 +3,12 @@
 namespace App\Livewire;
 
 use App\Domain\Master\Services\ImportResult;
+use App\Domain\Master\Services\MaterialImportService;
+use App\Domain\Master\Services\ProjectImportService;
+use App\Domain\Master\Services\VendorImportService;
+use Illuminate\Support\Facades\Log;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 /**
  * Livewire component for import preview page.
@@ -15,39 +17,49 @@ use Illuminate\Support\Facades\Log;
 class ImportPreview extends Component
 {
     public string $entity = '';
+
     public array $validRows = [];
+
     public array $errorRows = [];
+
     public array $warnings = [];
+
     public int $errorCount = 0;
+
     public int $warningCount = 0;
+
     public int $totalRows = 0;
+
     public int $validCount = 0;
+
     public string $importMode = 'valid_only'; // valid_only | all
+
     public ?TemporaryUploadedFile $file = null;
+
     public ?ImportResult $result = null;
 
     /**
      * Mount with entity and result data.
      */
-    public function mount(string $entity, ImportResult $result = null)
+    public function mount(string $entity, ?ImportResult $result = null)
     {
         $this->entity = $entity;
-        
+
         if ($result) {
             $this->result = $result;
             $this->totalRows = $result->totalRows;
             $this->validRows = array_map(
-                fn($data, $rowNum) => ['row_number' => $rowNum, 'data' => $data],
+                fn ($data, $rowNum) => ['row_number' => $rowNum, 'data' => $data],
                 $result->validRows,
                 array_keys($result->validRows)
             );
             $this->errorRows = array_map(
-                fn($message, $rowNum) => ['row_number' => $rowNum, 'message' => $message],
+                fn ($message, $rowNum) => ['row_number' => $rowNum, 'message' => $message],
                 $result->errors,
                 array_keys($result->errors)
             );
             $this->warnings = array_map(
-                fn($message, $rowNum) => ['row_number' => $rowNum, 'message' => $message],
+                fn ($message, $rowNum) => ['row_number' => $rowNum, 'message' => $message],
                 $result->warnings,
                 array_keys($result->warnings)
             );
@@ -81,6 +93,7 @@ class ImportPreview extends Component
     public function cancel()
     {
         $entityRoute = $this->getEntityRoute();
+
         return redirect($entityRoute);
     }
 
@@ -89,16 +102,18 @@ class ImportPreview extends Component
      */
     protected function executeImport(): void
     {
-        if (!$this->result) {
+        if (! $this->result) {
             session()->flash('error', 'No import data available');
+
             return;
         }
 
         try {
             $service = $this->getImportService();
-            
-            if (!$service) {
-                session()->flash('error', 'Invalid entity: ' . $this->entity);
+
+            if (! $service) {
+                session()->flash('error', 'Invalid entity: '.$this->entity);
+
                 return;
             }
 
@@ -109,13 +124,14 @@ class ImportPreview extends Component
 
             if (empty($rowsToImport)) {
                 session()->flash('warning', 'No rows to import');
+
                 return;
             }
 
             // Create a filtered result
-            $filteredResult = new ImportResult();
+            $filteredResult = new ImportResult;
             $filteredResult->totalRows = count($rowsToImport);
-            
+
             foreach ($rowsToImport as $rowNumber => $data) {
                 $filteredResult->addValidRow($rowNumber, $data);
             }
@@ -124,7 +140,8 @@ class ImportPreview extends Component
             $result = $service->execute($filteredResult);
 
             if ($result->hasErrors()) {
-                session()->flash('error', 'Import failed: ' . implode('; ', $result->errors));
+                session()->flash('error', 'Import failed: '.implode('; ', $result->errors));
+
                 return;
             }
 
@@ -140,7 +157,7 @@ class ImportPreview extends Component
                 'mode' => $this->importMode,
                 'error' => $e->getMessage(),
             ]);
-            session()->flash('error', 'Import failed: ' . $e->getMessage());
+            session()->flash('error', 'Import failed: '.$e->getMessage());
         }
     }
 
@@ -150,18 +167,18 @@ class ImportPreview extends Component
     protected function getImportService(): ?object
     {
         $services = [
-            'project' => \App\Domain\Master\Services\ProjectImportService::class,
-            'material' => \App\Domain\Master\Services\MaterialImportService::class,
-            'vendor' => \App\Domain\Master\Services\VendorImportService::class,
+            'project' => ProjectImportService::class,
+            'material' => MaterialImportService::class,
+            'vendor' => VendorImportService::class,
         ];
 
         $serviceClass = $services[$this->entity] ?? null;
 
-        if (!$serviceClass || !class_exists($serviceClass)) {
+        if (! $serviceClass || ! class_exists($serviceClass)) {
             return null;
         }
 
-        return new $serviceClass();
+        return new $serviceClass;
     }
 
     /**

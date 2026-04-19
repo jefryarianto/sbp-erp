@@ -8,25 +8,27 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
-  'flow_name',
-  'module',
-  'levels',
+    'flow_name',
+    'module',
+    'levels',
 ])]
 class ApprovalFlow extends BaseModel
 {
     use HasFactory;
-  protected $table = 'approval_flows';
-  public $timestamps = false;
 
-  protected function casts(): array
-  {
-    return [
-      'levels' => 'array',
-    ];
-  }
+    protected $table = 'approval_flows';
 
-  public function approvals(): HasMany
-  {
-    return $this->hasMany(Approval::class, 'flow_id');
-  }
+    public $timestamps = false;
+
+    protected function casts(): array
+    {
+        return [
+            'levels' => 'array',
+        ];
+    }
+
+    public function approvals(): HasMany
+    {
+        return $this->hasMany(Approval::class, 'flow_id');
+    }
 }

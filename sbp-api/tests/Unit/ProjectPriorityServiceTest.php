@@ -9,7 +9,7 @@ class ProjectPriorityServiceTest extends TestCase
 {
     public function test_it_calculates_priority_score_and_top_recommendation(): void
     {
-        $service = new ProjectPriorityService();
+        $service = new ProjectPriorityService;
 
         $result = $service->calculate([
             'risk_score' => 55,
@@ -26,7 +26,7 @@ class ProjectPriorityServiceTest extends TestCase
 
     public function test_it_handles_missing_recommendations(): void
     {
-        $service = new ProjectPriorityService();
+        $service = new ProjectPriorityService;
 
         $result = $service->calculate([
             'risk_score' => 20,

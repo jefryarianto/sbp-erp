@@ -5,6 +5,8 @@ namespace Tests\Feature\RAP;
 use App\Domain\RAP\Models\RAPHeader;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class RAPModuleTest extends TestCase
@@ -19,8 +21,8 @@ class RAPModuleTest extends TestCase
             'password' => 'secret123',
         ]);
 
-        $projectId = (string) \Illuminate\Support\Str::uuid();
-        \Illuminate\Support\Facades\DB::table('projects')->insert([
+        $projectId = (string) Str::uuid();
+        DB::table('projects')->insert([
             'id' => $projectId,
             'name' => 'Project RAP',
             'created_by' => $user->id,
@@ -28,14 +30,14 @@ class RAPModuleTest extends TestCase
             'updated_at' => now(),
         ]);
 
-        $materialCategoryId = (string) \Illuminate\Support\Str::uuid();
-        \Illuminate\Support\Facades\DB::table('material_categories')->insert([
+        $materialCategoryId = (string) Str::uuid();
+        DB::table('material_categories')->insert([
             'id' => $materialCategoryId,
             'name' => 'Aggregate',
         ]);
 
-        $materialId = (string) \Illuminate\Support\Str::uuid();
-        \Illuminate\Support\Facades\DB::table('materials')->insert([
+        $materialId = (string) Str::uuid();
+        DB::table('materials')->insert([
             'id' => $materialId,
             'code' => 'MAT-001',
             'name' => 'Semen',
@@ -45,14 +47,14 @@ class RAPModuleTest extends TestCase
             'is_active' => true,
         ]);
 
-        $equipmentCategoryId = (string) \Illuminate\Support\Str::uuid();
-        \Illuminate\Support\Facades\DB::table('equipment_categories')->insert([
+        $equipmentCategoryId = (string) Str::uuid();
+        DB::table('equipment_categories')->insert([
             'id' => $equipmentCategoryId,
             'name' => 'Mixer',
         ]);
 
-        $equipmentId = (string) \Illuminate\Support\Str::uuid();
-        \Illuminate\Support\Facades\DB::table('equipment')->insert([
+        $equipmentId = (string) Str::uuid();
+        DB::table('equipment')->insert([
             'id' => $equipmentId,
             'code' => 'EQ-001',
             'name' => 'Concrete Mixer',
@@ -64,8 +66,8 @@ class RAPModuleTest extends TestCase
             'status' => 'available',
         ]);
 
-        $laborTypeId = (string) \Illuminate\Support\Str::uuid();
-        \Illuminate\Support\Facades\DB::table('labor_types')->insert([
+        $laborTypeId = (string) Str::uuid();
+        DB::table('labor_types')->insert([
             'id' => $laborTypeId,
             'code' => 'LAB-001',
             'name' => 'Tukang',

@@ -2,22 +2,28 @@
 
 use App\Http\Controllers\Admin\AlertController;
 use App\Http\Controllers\Admin\AuditLogController;
-use App\Http\Controllers\Admin\ProjectDashboardPageController;
-use App\Http\Controllers\Admin\ProjectDashboardController;
-use App\Http\Controllers\Admin\WeeklyPortfolioReportController;
-use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
-use App\Http\Controllers\Admin\MaterialController;
-use App\Http\Controllers\Admin\VendorController;
 use App\Http\Controllers\Admin\ImportController;
+use App\Http\Controllers\Admin\MaterialController;
+use App\Http\Controllers\Admin\PermissionMatrixController;
+use App\Http\Controllers\Admin\ProcurementOrderController;
+use App\Http\Controllers\Admin\ProcurementReceiptController;
+use App\Http\Controllers\Admin\ProcurementRequisitionController;
+use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
+use App\Http\Controllers\Admin\ProjectDashboardController;
+use App\Http\Controllers\Admin\ProjectDashboardPageController;
 use App\Http\Controllers\Admin\TeamController;
 use App\Http\Controllers\Admin\TeamMemberController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\VendorController;
+use App\Http\Controllers\Admin\WebhookController;
+use App\Http\Controllers\Admin\WeeklyPortfolioReportController;
 use App\Http\Controllers\Api\ExportController;
 use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    if (!auth()->check()) {
+    if (! auth()->check()) {
         return redirect()->route('login');
     }
 
@@ -25,7 +31,7 @@ Route::get('/', function () {
     if (auth()->user()->can('dashboard.view')) {
         return redirect()->route('admin.dashboard');
     }
-    
+
     // Fallback untuk user yang tidak punya akses dashboard
     if (auth()->user()->can('projects.view')) {
         return redirect()->route('admin.projects.index');
@@ -37,6 +43,7 @@ Route::get('/', function () {
 
     // Default jika tidak ada permission satupun
     Auth::logout();
+
     return redirect()->route('login')->withErrors(['email' => 'User tidak memiliki akses apapun pada sistem. Silahkan hubungi Administrator.']);
 })->name('welcome');
 
@@ -77,7 +84,7 @@ Route::middleware(['auth'])->group(function () {
 
     // Vendors - CRUD with authorization
     Route::middleware('permission:vendors.view')->group(function () {
-        Route::get('/admin/vendors', [\App\Http\Controllers\Admin\VendorController::class, 'index'])
+        Route::get('/admin/vendors', [VendorController::class, 'index'])
             ->name('admin.vendors.index');
     });
 
@@ -120,10 +127,42 @@ Route::middleware(['auth'])->group(function () {
             ->name('admin.projects.dashboard.pdf');
     });
 
+    // Project Daily Reports - requires projects.view permission
+    Route::middleware('permission:projects.view')->group(function () {
+        Route::get('/admin/projects/{project}/daily-reports', [AdminProjectController::class, 'dailyReports'])
+            ->whereUuid('project')
+            ->name('admin.projects.daily-reports.index');
+    });
+
     // Approvals - requires approvals.view permission
     Route::middleware('permission:approvals.view')->group(function () {
         Route::get('/admin/approvals', [AdminProjectController::class, 'approvals'])
             ->name('admin.approvals.index');
+    });
+
+    // Procurement Web Admin
+    Route::middleware('permission:procurement.requisitions.view')->group(function () {
+        Route::get('/admin/procurement/requisitions', [ProcurementRequisitionController::class, 'index'])
+            ->name('admin.procurement.requisitions.index');
+        Route::get('/admin/procurement/requisitions/{purchaseRequisition}', [ProcurementRequisitionController::class, 'show'])
+            ->whereUuid('purchaseRequisition')
+            ->name('admin.procurement.requisitions.show');
+    });
+
+    Route::middleware('permission:procurement.orders.view')->group(function () {
+        Route::get('/admin/procurement/orders', [ProcurementOrderController::class, 'index'])
+            ->name('admin.procurement.orders.index');
+        Route::get('/admin/procurement/orders/{purchaseOrder}', [ProcurementOrderController::class, 'show'])
+            ->whereUuid('purchaseOrder')
+            ->name('admin.procurement.orders.show');
+    });
+
+    Route::middleware('permission:procurement.receipts.view')->group(function () {
+        Route::get('/admin/procurement/receipts', [ProcurementReceiptController::class, 'index'])
+            ->name('admin.procurement.receipts.index');
+        Route::get('/admin/procurement/receipts/{goodsReceipt}', [ProcurementReceiptController::class, 'show'])
+            ->whereUuid('goodsReceipt')
+            ->name('admin.procurement.receipts.show');
     });
 
     // Alerts - requires alerts.view permission
@@ -139,34 +178,34 @@ Route::middleware(['auth'])->group(function () {
 
     // Users - CRUD with authorization (requires admin role)
     Route::middleware('role:admin')->group(function () {
-        Route::get('/admin/users', [\App\Http\Controllers\Admin\UserController::class, 'index'])
+        Route::get('/admin/users', [UserController::class, 'index'])
             ->name('admin.users.index');
-        Route::get('/admin/users/create', [\App\Http\Controllers\Admin\UserController::class, 'create'])
+        Route::get('/admin/users/create', [UserController::class, 'create'])
             ->name('admin.users.create');
-        Route::post('/admin/users', [\App\Http\Controllers\Admin\UserController::class, 'store'])
+        Route::post('/admin/users', [UserController::class, 'store'])
             ->name('admin.users.store');
-        Route::get('/admin/users/{user}', [\App\Http\Controllers\Admin\UserController::class, 'show'])
+        Route::get('/admin/users/{user}', [UserController::class, 'show'])
             ->whereUuid('user')
             ->name('admin.users.show');
-        Route::get('/admin/users/{user}/edit', [\App\Http\Controllers\Admin\UserController::class, 'edit'])
+        Route::get('/admin/users/{user}/edit', [UserController::class, 'edit'])
             ->whereUuid('user')
             ->name('admin.users.edit');
-        Route::put('/admin/users/{user}', [\App\Http\Controllers\Admin\UserController::class, 'update'])
+        Route::put('/admin/users/{user}', [UserController::class, 'update'])
             ->whereUuid('user')
             ->name('admin.users.update');
-        Route::delete('/admin/users/{user}', [\App\Http\Controllers\Admin\UserController::class, 'destroy'])
+        Route::delete('/admin/users/{user}', [UserController::class, 'destroy'])
             ->whereUuid('user')
             ->name('admin.users.destroy');
-        Route::patch('/admin/users/{user}/toggle-status', [\App\Http\Controllers\Admin\UserController::class, 'toggleStatus'])
+        Route::patch('/admin/users/{user}/toggle-status', [UserController::class, 'toggleStatus'])
             ->whereUuid('user')
             ->name('admin.users.toggle-status');
-        
+
         // Permission Matrix
-        Route::get('/admin/permissions/matrix', [\App\Http\Controllers\Admin\PermissionMatrixController::class, 'index'])
+        Route::get('/admin/permissions/matrix', [PermissionMatrixController::class, 'index'])
             ->name('admin.permissions.matrix');
-        Route::post('/admin/permissions/update', [\App\Http\Controllers\Admin\PermissionMatrixController::class, 'update'])
+        Route::post('/admin/permissions/update', [PermissionMatrixController::class, 'update'])
             ->name('admin.permissions.update');
-        Route::get('/admin/permissions/export', [\App\Http\Controllers\Admin\PermissionMatrixController::class, 'exportCsv'])
+        Route::get('/admin/permissions/export', [PermissionMatrixController::class, 'exportCsv'])
             ->name('admin.permissions.export');
     });
 
@@ -219,7 +258,7 @@ Route::middleware(['auth'])->group(function () {
 
     // Webhooks - requires admin role
     Route::middleware('role:admin')->group(function () {
-        Route::get('/admin/webhooks', [\App\Http\Controllers\Admin\WebhookController::class, 'index'])
+        Route::get('/admin/webhooks', [WebhookController::class, 'index'])
             ->name('admin.webhooks.index');
     });
 

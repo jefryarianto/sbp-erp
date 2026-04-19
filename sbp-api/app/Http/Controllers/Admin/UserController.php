@@ -64,7 +64,7 @@ class UserController extends Controller
 
         $user = User::create($validated);
 
-        if (!empty($validated['roles'])) {
+        if (! empty($validated['roles'])) {
             $user->assignRole($validated['roles']);
         }
 
@@ -91,7 +91,7 @@ class UserController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $user->id,
+            'email' => 'required|email|unique:users,email,'.$user->id,
             'password' => 'nullable|string|min:8|confirmed',
             'is_active' => 'boolean',
             'roles' => 'array',
@@ -104,7 +104,7 @@ class UserController extends Controller
             'is_active' => $validated['is_active'] ?? $user->is_active,
         ]);
 
-        if (!empty($validated['password'])) {
+        if (! empty($validated['password'])) {
             $user->password = Hash::make($validated['password']);
         }
 
@@ -129,7 +129,7 @@ class UserController extends Controller
         $user->delete();
 
         return redirect()->route('admin.users.index')
-            ->with('success', 'Pengguna "' . $userName . '" berhasil dihapus.');
+            ->with('success', 'Pengguna "'.$userName.'" berhasil dihapus.');
     }
 
     public function toggleStatus(User $user)
@@ -140,11 +140,11 @@ class UserController extends Controller
                 ->with('error', 'Anda tidak dapat menonaktifkan akun sendiri.');
         }
 
-        $user->update(['is_active' => !$user->is_active]);
+        $user->update(['is_active' => ! $user->is_active]);
 
         $status = $user->is_active ? 'diaktifkan' : 'dinonaktifkan';
 
         return redirect()->route('admin.users.index')
-            ->with('success', 'Pengguna "' . $user->name . '" berhasil ' . $status . '.');
+            ->with('success', 'Pengguna "'.$user->name.'" berhasil '.$status.'.');
     }
 }

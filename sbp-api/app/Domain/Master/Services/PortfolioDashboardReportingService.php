@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 class PortfolioDashboardReportingService
 {
     /**
-     * @param array<string, mixed> $portfolio
+     * @param  array<string, mixed>  $portfolio
      * @return array{
      *   statusDistribution: array{labels: string[], data: array{active: int, completed: int, on_hold: int}},
      *   resourceUtilization: array{period_days: int, labor_quantity: float, equipment_hm_used: float, material_quantity: float},

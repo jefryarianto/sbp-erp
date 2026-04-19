@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Domain\Master\Models\Alert;
 use App\Domain\Master\Services\PortfolioDashboardReportingService;
 use App\Domain\Master\Services\PortfolioDashboardService;
 use App\Domain\Master\Services\PortfolioSummaryService;
@@ -19,8 +20,7 @@ class ProjectDashboardPageController extends Controller
         PortfolioDashboardService $portfolioDashboardService,
         PortfolioDashboardReportingService $portfolioDashboardReportingService,
         PortfolioSummaryService $portfolioSummaryService,
-    ): View
-    {
+    ): View {
         $viewData = $this->buildPortfolioViewData(
             request: $request,
             portfolioDashboardService: $portfolioDashboardService,
@@ -158,11 +158,11 @@ class ProjectDashboardPageController extends Controller
             'avg_cpi' => $summary['average_cpi'] ?? 0,
         ]);
 
-        $alerts = \App\Domain\Master\Models\Alert::query()
+        $alerts = Alert::query()
             ->orderByDesc('detected_at')
             ->limit(10)
             ->get()
-            ->map(static fn (\App\Domain\Master\Models\Alert $alert) => [
+            ->map(static fn (Alert $alert) => [
                 'id' => (string) $alert->getKey(),
                 'scope' => (string) $alert->scope,
                 'project_id' => $alert->project_id,
@@ -176,7 +176,7 @@ class ProjectDashboardPageController extends Controller
             ])
             ->all();
 
-        $unreadAlertCount = \App\Domain\Master\Models\Alert::query()
+        $unreadAlertCount = Alert::query()
             ->where('is_read', false)
             ->count();
 

@@ -34,17 +34,19 @@ abstract class ImportService
      */
     public function parseCsv(UploadedFile $file): ImportResult
     {
-        $result = new ImportResult();
+        $result = new ImportResult;
         $path = $file->getRealPath();
 
-        if (!file_exists($path)) {
-            $result->addError(0, 'File not found: ' . $file->getClientOriginalName());
+        if (! file_exists($path)) {
+            $result->addError(0, 'File not found: '.$file->getClientOriginalName());
+
             return $result;
         }
 
         $handle = fopen($path, 'r');
         if ($handle === false) {
-            $result->addError(0, 'Cannot open file: ' . $file->getClientOriginalName());
+            $result->addError(0, 'Cannot open file: '.$file->getClientOriginalName());
+
             return $result;
         }
 
@@ -53,20 +55,22 @@ abstract class ImportService
         if ($headers === false) {
             fclose($handle);
             $result->addError(0, 'Empty CSV file');
+
             return $result;
         }
 
         // Normalize headers
         $headers = array_map('trim', $headers);
-        $headers = array_map(fn($h) => strtolower($h), $headers);
+        $headers = array_map(fn ($h) => strtolower($h), $headers);
 
         // Verify required columns
         $requiredColumns = $this->getRequiredColumns();
         $missingColumns = array_diff($requiredColumns, $headers);
 
-        if (!empty($missingColumns)) {
+        if (! empty($missingColumns)) {
             fclose($handle);
-            $result->addError(0, 'Missing required columns: ' . implode(', ', $missingColumns));
+            $result->addError(0, 'Missing required columns: '.implode(', ', $missingColumns));
+
             return $result;
         }
 
@@ -93,6 +97,7 @@ abstract class ImportService
             if ($validation->fails()) {
                 $errors = $validation->errors()->all();
                 $result->addError($rowNumber, implode('; ', $errors));
+
                 continue;
             }
 
@@ -101,16 +106,17 @@ abstract class ImportService
         }
 
         fclose($handle);
+
         return $result;
     }
 
     /**
      * Map CSV row to data array using column mapping.
      *
-     * @param array<\string> $row
-     * @param array<\string> $headers
-     * @param array<\int, int> $columnIndex
-     * @return array<\mixed>
+     * @param  array<string>  $row
+     * @param  array<string>  $headers
+     * @param  array<int, int>  $columnIndex
+     * @return array<mixed>
      */
     protected function mapRowToData(array $row, array $headers, array $columnIndex): array
     {

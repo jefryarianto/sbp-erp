@@ -15,7 +15,7 @@ return new class extends Migration
             $table->json('data')->nullable();
             $table->timestamp('last_saved_at')->nullable();
             $table->timestamps();
-            
+
             $table->unique('user_id');
         });
     }

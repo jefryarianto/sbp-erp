@@ -4,8 +4,8 @@ namespace Tests\Unit;
 
 use App\Domain\Master\Models\PortfolioSnapshot;
 use App\Domain\Master\Services\PortfolioTrendService;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class PortfolioTrendServiceTest extends TestCase

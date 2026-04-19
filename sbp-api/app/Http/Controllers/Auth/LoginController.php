@@ -28,7 +28,7 @@ class LoginController extends Controller
             // Update last login timestamp
             $user = auth()->user();
             $user->forceFill(['last_login' => now()])->save();
-            
+
             // Tentukan halaman default sesuai permission user
             if ($user->hasRole('super_admin') || $user->can('dashboard.view')) {
                 $defaultRoute = 'admin.dashboard';
@@ -41,9 +41,9 @@ class LoginController extends Controller
                 Auth::logout();
                 $request->session()->invalidate();
                 $request->session()->regenerateToken();
-                
+
                 return back()->withErrors([
-                    'email' => 'User tidak memiliki akses apapun pada sistem. Silahkan hubungi Administrator.'
+                    'email' => 'User tidak memiliki akses apapun pada sistem. Silahkan hubungi Administrator.',
                 ])->onlyInput('email');
             }
 

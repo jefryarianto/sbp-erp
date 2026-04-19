@@ -17,7 +17,7 @@ class WebhookTestController extends Controller
      */
     public function ping(Webhook $webhook): JsonResponse
     {
-        if (!$webhook->is_active) {
+        if (! $webhook->is_active) {
             return response()->json([
                 'message' => 'Webhook is inactive. Please activate it first.',
             ], 400);

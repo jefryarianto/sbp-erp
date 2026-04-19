@@ -8,33 +8,34 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
-  'approval_id',
-  'level',
-  'approver_user_id',
-  'action',
-  'action_at',
-  'comments',
+    'approval_id',
+    'level',
+    'approver_user_id',
+    'action',
+    'action_at',
+    'comments',
 ])]
 class ApprovalHistory extends BaseModel
 {
-  protected $table = 'approval_history';
-  public $timestamps = false;
+    protected $table = 'approval_history';
 
-  protected function casts(): array
-  {
-    return [
-      'level' => 'integer',
-      'action_at' => 'datetime',
-    ];
-  }
+    public $timestamps = false;
 
-  public function approval(): BelongsTo
-  {
-    return $this->belongsTo(Approval::class, 'approval_id');
-  }
+    protected function casts(): array
+    {
+        return [
+            'level' => 'integer',
+            'action_at' => 'datetime',
+        ];
+    }
 
-  public function approver(): BelongsTo
-  {
-    return $this->belongsTo(User::class, 'approver_user_id');
-  }
+    public function approval(): BelongsTo
+    {
+        return $this->belongsTo(Approval::class, 'approval_id');
+    }
+
+    public function approver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'approver_user_id');
+    }
 }

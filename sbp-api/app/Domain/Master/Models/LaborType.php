@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class LaborType extends BaseModel
 {
     use HasFactory;
+
     protected $table = 'labor_types';
 
     public $timestamps = false;

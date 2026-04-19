@@ -14,10 +14,15 @@ class PermissionTest extends TestCase
     use RefreshDatabase;
 
     protected User $superAdmin;
+
     protected User $admin;
+
     protected User $projectManager;
+
     protected User $projectMember;
+
     protected User $viewer;
+
     protected Project $project;
 
     protected function setUp(): void
@@ -53,7 +58,7 @@ class PermissionTest extends TestCase
             'projects.update', 'projects.delete', 'reports.view', 'reports.export',
             'project_progress.update', 'project_cost.update', 'project_reports.manage',
             'users.manage', 'roles.manage', 'settings.manage', 'approvals.view',
-            'approvals.approve', 'approvals.reject', 'alerts.view', 'alerts.manage'
+            'approvals.approve', 'approvals.reject', 'alerts.view', 'alerts.manage',
         ];
 
         foreach ($permissions as $permission) {
@@ -71,19 +76,19 @@ class PermissionTest extends TestCase
         $projectManager->givePermissionTo([
             'dashboard.view', 'projects.view', 'projects.create', 'projects.update',
             'reports.view', 'reports.export', 'project_progress.update', 'project_cost.update',
-            'project_reports.manage', 'approvals.view', 'alerts.view'
+            'project_reports.manage', 'approvals.view', 'alerts.view',
         ]);
 
         // Assign permissions to project_member
         $projectMember->givePermissionTo([
             'dashboard.view', 'projects.view', 'reports.view', 'reports.export',
-            'project_reports.manage', 'approvals.view', 'alerts.view'
+            'project_reports.manage', 'approvals.view', 'alerts.view',
         ]);
 
         // Assign permissions to viewer
         $viewer->givePermissionTo([
             'dashboard.view', 'portfolio.view', 'projects.view',
-            'reports.view', 'approvals.view', 'alerts.view'
+            'reports.view', 'approvals.view', 'alerts.view',
         ]);
     }
 
@@ -91,6 +96,7 @@ class PermissionTest extends TestCase
     {
         $user = User::factory()->create();
         $user->assignRole($roleName);
+
         return $user;
     }
 

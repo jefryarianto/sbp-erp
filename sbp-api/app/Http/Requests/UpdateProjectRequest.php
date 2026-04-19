@@ -17,18 +17,27 @@ class UpdateProjectRequest extends FormRequest
         $projectId = $this->route('project')?->getKey();
 
         return [
-            'name' => ['required', 'string', 'max:255'],
-            'code' => ['required', 'string', 'max:50', Rule::unique('projects', 'code')->ignore($projectId)],
+            'name' => ['sometimes', 'required', 'string', 'max:255'],
+            'code' => ['sometimes', 'required', 'string', 'max:50', Rule::unique('projects', 'code')->ignore($projectId)],
             'location' => ['nullable', 'string', 'max:255'],
             'city' => ['nullable', 'string', 'max:100'],
             'province' => ['nullable', 'string', 'max:100'],
-            'start_date' => ['required', 'date'],
-            'end_date' => ['required', 'date', 'after:start_date'],
+            'start_date' => ['sometimes', 'required', 'date'],
+            'end_date' => ['sometimes', 'required', 'date', 'after:start_date'],
             'contract_value' => ['nullable', 'numeric', 'min:0'],
             'owner_name' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'status' => ['required', 'in:planning,active,completed,on_hold,cancelled'],
+            'status' => ['sometimes', 'required', 'in:planning,active,completed,on_hold,cancelled'],
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if ($this->filled('owner') && ! $this->filled('owner_name')) {
+            $this->merge([
+                'owner_name' => $this->input('owner'),
+            ]);
+        }
     }
 
     public function messages(): array

@@ -8,9 +8,9 @@ use App\Domain\Master\Models\Material;
 use App\Domain\Master\Models\Project;
 use App\Domain\Master\Models\Vendor;
 use App\Domain\RAP\Models\RAPHeader;
+use App\Models\Sanctum\PersonalAccessToken;
 use App\Models\Team;
 use App\Models\User;
-use App\Models\Sanctum\PersonalAccessToken;
 use App\Observers\AuditObserver;
 use App\Observers\DailyReportObserver;
 use App\Observers\JournalEntryObserver;
@@ -51,6 +51,7 @@ class AppServiceProvider extends ServiceProvider
             if ($user->hasRole(['super_admin', 'admin'])) {
                 return true;
             }
+
             // Team members can view their team
             return $user->isTeamMember($team);
         });
@@ -60,6 +61,7 @@ class AppServiceProvider extends ServiceProvider
             if ($user->hasRole(['super_admin', 'admin'])) {
                 return true;
             }
+
             // Team leaders/admins can manage their team
             return $user->canManageTeam($team);
         });

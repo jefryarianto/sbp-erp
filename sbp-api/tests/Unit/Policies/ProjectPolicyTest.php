@@ -11,18 +11,24 @@ use Tests\TestCase;
 class ProjectPolicyTest extends TestCase
 {
     private ProjectPolicy $policy;
+
     private Project $project;
+
     private User $superAdmin;
+
     private User $admin;
+
     private User $projectManager;
+
     private User $projectMember;
+
     private User $viewer;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->policy = new ProjectPolicy();
+        $this->policy = new ProjectPolicy;
         $this->superAdmin = User::factory()->create();
         $this->admin = User::factory()->create();
         $this->projectManager = User::factory()->create();

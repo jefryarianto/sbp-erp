@@ -31,7 +31,7 @@ return new class extends Migration
             $table->dropColumn([
                 'code', 'location', 'city', 'province', 'start_date', 'end_date',
                 'contract_value', 'owner_name', 'description', 'status',
-                'extended_end_date', 'progress_planned', 'progress_actual'
+                'extended_end_date', 'progress_planned', 'progress_actual',
             ]);
         });
     }

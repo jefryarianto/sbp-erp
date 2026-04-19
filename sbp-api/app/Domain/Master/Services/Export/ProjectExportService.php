@@ -9,23 +9,25 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class ProjectExportService
 {
     protected ExcelExportService $excelExport;
+
     protected CsvExportService $csvExport;
 
     public function __construct()
     {
-        $this->excelExport = new ExcelExportService();
-        $this->csvExport = new CsvExportService();
+        $this->excelExport = new ExcelExportService;
+        $this->csvExport = new CsvExportService;
     }
 
     /**
-     * @param Collection<int, Project> $projects
+     * @param  Collection<int, Project>  $projects
      */
     public function toExcel(Collection $projects): StreamedResponse
     {
         $data = $this->prepareData($projects);
         $headers = $this->getHeaders();
 
-        $exportService = new class($this->excelExport) extends ExcelExportService {
+        $exportService = new class($this->excelExport) extends ExcelExportService
+        {
             public function __construct(ExcelExportService $excel)
             {
                 $this->spreadsheet = $excel->spreadsheet;
@@ -55,7 +57,7 @@ class ProjectExportService
     }
 
     /**
-     * @param Collection<int, Project> $projects
+     * @param  Collection<int, Project>  $projects
      */
     public function toCsv(Collection $projects): StreamedResponse
     {
@@ -66,7 +68,7 @@ class ProjectExportService
     }
 
     /**
-     * @param Collection<int, Project> $projects
+     * @param  Collection<int, Project>  $projects
      * @return array<int, array<string, mixed>>
      */
     protected function prepareData(Collection $projects): array

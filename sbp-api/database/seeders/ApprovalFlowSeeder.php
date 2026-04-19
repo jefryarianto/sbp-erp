@@ -24,5 +24,16 @@ class ApprovalFlowSeeder extends Seeder
                 ],
             ],
         );
+
+        ApprovalFlow::query()->updateOrCreate(
+            ['module' => 'purchase_requisition'],
+            [
+                'flow_name' => 'Default Purchase Requisition Approval Flow',
+                'levels' => [
+                    ['level' => 1, 'role' => 'project_manager'],
+                    ['level' => 2, 'role' => 'admin'],
+                ],
+            ],
+        );
     }
 }

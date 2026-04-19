@@ -13,7 +13,7 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * Service untuk apply goods receipt ke stock dengan transactional guarantee.
- * 
+ *
  * Menggunakan weighted average cost calculation untuk update unit cost.
  */
 class ApplyGoodsReceiptToStockService
@@ -40,6 +40,11 @@ class ApplyGoodsReceiptToStockService
 
             $purchaseOrder = $this->lockPurchaseOrder($receipt->purchaseOrder);
 
+            $receipt->update([
+                'status' => 'received',
+                'received_at' => now(),
+            ]);
+
             foreach ($receipt->items as $receiptItem) {
                 $this->applyItemToStock($receiptItem, $actorUserId);
 
@@ -47,11 +52,6 @@ class ApplyGoodsReceiptToStockService
             }
 
             $this->updatePurchaseOrderStatus($purchaseOrder);
-
-            $receipt->update([
-                'status' => 'received',
-                'received_at' => now(),
-            ]);
 
             return $this->loadWithRelations($receipt);
         });
@@ -144,7 +144,7 @@ class ApplyGoodsReceiptToStockService
     private function updatePurchaseOrderItemQuantity(PurchaseOrderItem $poItem): void
     {
         $receiptItemTotal = $poItem->goodsReceiptItems()
-            ->whereHas('goodsReceipt', function ($query) use ($poItem): void {
+            ->whereHas('goodsReceipt', function ($query): void {
                 $query->where('status', 'received');
             })
             ->sum('quantity_received');
@@ -159,6 +159,8 @@ class ApplyGoodsReceiptToStockService
      */
     private function updatePurchaseOrderStatus(PurchaseOrder $purchaseOrder): void
     {
+        $purchaseOrder->load('items');
+
         $allItemsReceived = $purchaseOrder->items->every(function (PurchaseOrderItem $item): bool {
             return bccomp((string) $item->quantity_received, (string) $item->quantity_ordered, 4) >= 0;
         });

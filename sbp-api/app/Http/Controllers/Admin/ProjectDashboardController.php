@@ -9,6 +9,8 @@ use App\Domain\Master\Services\ExecutiveSummaryService;
 use App\Domain\Master\Services\ProjectProgressCurveService;
 use App\Domain\Master\Services\ProjectRiskTrendService;
 use App\Http\Controllers\Controller;
+use App\Services\ProjectBenchmarkService;
+use App\Services\ProjectPredictiveRiskService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -22,8 +24,8 @@ class ProjectDashboardController extends Controller
         DashboardRapItemService $dashboardRapItemService,
         ProjectProgressCurveService $projectProgressCurveService,
         ProjectRiskTrendService $projectRiskTrendService,
-        \App\Services\ProjectBenchmarkService $projectBenchmarkService,
-        \App\Services\ProjectPredictiveRiskService $projectPredictiveRiskService,
+        ProjectBenchmarkService $projectBenchmarkService,
+        ProjectPredictiveRiskService $projectPredictiveRiskService,
     ): View {
         $projectId = (string) $project->getKey();
 

@@ -15,7 +15,6 @@ class ProjectPolicy
      * - project_member: limited operational access on assigned projects
      * - viewer: read-only access
      */
-
     public function viewAny(User $user): bool
     {
         return $user->can('projects.view');
@@ -24,7 +23,7 @@ class ProjectPolicy
     public function view(User $user, Project $project): bool
     {
         // Check permission first
-        if (!$user->can('projects.view')) {
+        if (! $user->can('projects.view')) {
             return false;
         }
 
@@ -54,7 +53,7 @@ class ProjectPolicy
     public function update(User $user, Project $project): bool
     {
         // Check permission first
-        if (!$user->can('projects.update')) {
+        if (! $user->can('projects.update')) {
             return false;
         }
 
@@ -74,7 +73,7 @@ class ProjectPolicy
     public function delete(User $user, Project $project): bool
     {
         // Check permission first
-        if (!$user->can('projects.delete')) {
+        if (! $user->can('projects.delete')) {
             return false;
         }
 
@@ -91,7 +90,7 @@ class ProjectPolicy
     public function updateProgress(User $user, Project $project): bool
     {
         // Check permission
-        if (!$user->can('project_progress.update')) {
+        if (! $user->can('project_progress.update')) {
             return false;
         }
 
@@ -111,7 +110,7 @@ class ProjectPolicy
     public function updateCost(User $user, Project $project): bool
     {
         // Check permission
-        if (!$user->can('project_cost.update')) {
+        if (! $user->can('project_cost.update')) {
             return false;
         }
 

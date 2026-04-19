@@ -49,8 +49,8 @@ document.addEventListener('livewire:navigated', () => {
                         'bg-blue-600 text-white' => $stepStatus[$step] === 'active',
                         'bg-green-600 text-white' => $stepStatus[$step] === 'completed',
                         'bg-gray-200 text-gray-500' => $stepStatus[$step] === 'pending',
-                        'cursor-pointer' => $step <= $getMaxReachableStep(),
-                        'cursor-not-allowed opacity-50' => $step > $getMaxReachableStep(),
+                        'cursor-pointer' => $step <= $this->getMaxReachableStep(),
+                        'cursor-not-allowed opacity-50' => $step > $this->getMaxReachableStep(),
                     ])>
                         @if($stepStatus[$step] === 'completed')
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

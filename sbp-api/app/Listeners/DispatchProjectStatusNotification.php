@@ -16,7 +16,7 @@ class DispatchProjectStatusNotification
         $original = $event->originalAttributes;
 
         // Only trigger notification on status changes
-        if (!$original || !isset($original['status'])) {
+        if (! $original || ! isset($original['status'])) {
             return;
         }
 
@@ -34,7 +34,7 @@ class DispatchProjectStatusNotification
         foreach ($users as $user) {
             // Check user preferences - skip if they disabled project status notifications
             $preferences = $user->preferences ?? [];
-            if (isset($preferences['notifications']['project_status']) && !$preferences['notifications']['project_status']) {
+            if (isset($preferences['notifications']['project_status']) && ! $preferences['notifications']['project_status']) {
                 continue;
             }
 

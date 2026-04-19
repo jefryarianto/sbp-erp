@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\Api;
 
 use App\Domain\Master\Services\ImportResult;
-use Illuminate\Http\Request;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Log;
+use App\Domain\Master\Services\MaterialImportService;
+use App\Domain\Master\Services\ProjectImportService;
+use App\Domain\Master\Services\VendorImportService;
 use App\Http\Controllers\Controller;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 /**
  * API controller for CSV import operations.
@@ -26,10 +29,10 @@ class ImportController extends Controller
     public function validate(Request $request, string $entity): JsonResponse
     {
         // Validate entity
-        if (!in_array($entity, $this->allowedEntities)) {
+        if (! in_array($entity, $this->allowedEntities)) {
             return response()->json([
                 'success' => false,
-                'message' => 'Invalid entity. Allowed: ' . implode(', ', $this->allowedEntities),
+                'message' => 'Invalid entity. Allowed: '.implode(', ', $this->allowedEntities),
                 'data' => null,
             ], 422);
         }
@@ -44,10 +47,10 @@ class ImportController extends Controller
         try {
             $service = $this->getImportService($entity);
 
-            if (!$service) {
+            if (! $service) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Import service not found for entity: ' . $entity,
+                    'message' => 'Import service not found for entity: '.$entity,
                     'data' => null,
                 ], 500);
             }
@@ -62,17 +65,17 @@ class ImportController extends Controller
                 'error_count' => count($result->errors),
                 'warning_count' => count($result->warnings),
                 'errors' => array_map(
-                    fn($message, $rowNum) => ['row' => $rowNum, 'message' => $message],
+                    fn ($message, $rowNum) => ['row' => $rowNum, 'message' => $message],
                     $result->errors,
                     array_keys($result->errors)
                 ),
                 'warnings' => array_map(
-                    fn($message, $rowNum) => ['row' => $rowNum, 'message' => $message],
+                    fn ($message, $rowNum) => ['row' => $rowNum, 'message' => $message],
                     $result->warnings,
                     array_keys($result->warnings)
                 ),
                 'preview' => array_map(
-                    fn($data, $rowNum) => [
+                    fn ($data, $rowNum) => [
                         'row' => $rowNum,
                         'data' => $data,
                         'status' => 'valid',
@@ -100,7 +103,7 @@ class ImportController extends Controller
 
             return response()->json([
                 'success' => false,
-                'message' => 'Validation failed: ' . $e->getMessage(),
+                'message' => 'Validation failed: '.$e->getMessage(),
                 'data' => null,
             ], 500);
         }
@@ -113,10 +116,10 @@ class ImportController extends Controller
     public function commit(Request $request, string $entity): JsonResponse
     {
         // Validate entity
-        if (!in_array($entity, $this->allowedEntities)) {
+        if (! in_array($entity, $this->allowedEntities)) {
             return response()->json([
                 'success' => false,
-                'message' => 'Invalid entity. Allowed: ' . implode(', ', $this->allowedEntities),
+                'message' => 'Invalid entity. Allowed: '.implode(', ', $this->allowedEntities),
                 'data' => null,
             ], 422);
         }
@@ -131,7 +134,7 @@ class ImportController extends Controller
         // Retrieve result from session
         $storedResult = session()->get("import_result_{$entity}");
 
-        if (!$storedResult) {
+        if (! $storedResult) {
             return response()->json([
                 'success' => false,
                 'message' => 'No validation result found. Please validate first.',
@@ -144,10 +147,10 @@ class ImportController extends Controller
         try {
             $service = $this->getImportService($entity);
 
-            if (!$service) {
+            if (! $service) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Import service not found for entity: ' . $entity,
+                    'message' => 'Import service not found for entity: '.$entity,
                     'data' => null,
                 ], 500);
             }
@@ -166,9 +169,9 @@ class ImportController extends Controller
             }
 
             // Create filtered result
-            $filteredResult = new ImportResult();
+            $filteredResult = new ImportResult;
             $filteredResult->totalRows = count($rowsToImport);
-            
+
             foreach ($rowsToImport as $rowNumber => $data) {
                 $filteredResult->addValidRow($rowNumber, $data);
             }
@@ -208,7 +211,7 @@ class ImportController extends Controller
 
             return response()->json([
                 'success' => false,
-                'message' => 'Import failed: ' . $e->getMessage(),
+                'message' => 'Import failed: '.$e->getMessage(),
                 'data' => null,
             ], 500);
         }
@@ -220,17 +223,17 @@ class ImportController extends Controller
     protected function getImportService(string $entity): ?object
     {
         $services = [
-            'project' => \App\Domain\Master\Services\ProjectImportService::class,
-            'material' => \App\Domain\Master\Services\MaterialImportService::class,
-            'vendor' => \App\Domain\Master\Services\VendorImportService::class,
+            'project' => ProjectImportService::class,
+            'material' => MaterialImportService::class,
+            'vendor' => VendorImportService::class,
         ];
 
         $serviceClass = $services[$entity] ?? null;
 
-        if (!$serviceClass || !class_exists($serviceClass)) {
+        if (! $serviceClass || ! class_exists($serviceClass)) {
             return null;
         }
 
-        return new $serviceClass();
+        return new $serviceClass;
     }
 }

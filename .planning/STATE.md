@@ -1,15 +1,15 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.7
-milestone_name: Procurement & Purchasing
-status: milestone_complete
-last_updated: "2026-04-20T02:10:00.000Z"
+milestone: v1.8
+milestone_name: Purchasing Invoice & Accounts Payable
+status: phase_planned
+last_updated: "2026-04-20T04:55:00.000Z"
 progress:
-  total_phases: 23
-  completed_phases: 20
-  total_plans: 26
-  completed_plans: 26
-  percent: 100
+  total_phases: 24
+  completed_phases: 21
+  total_plans: 38
+  completed_plans: 29
+  percent: 76
 ---
 
 # State
@@ -22,11 +22,11 @@ See: .planning/PROJECT.md
 
 **Core Value**: Enable construction companies to manage projects end-to-end with integrated financial tracking, daily reporting, and budget management
 
-**Current Focus**: Milestone v1.7 ditutup, menyiapkan definisi milestone berikutnya
+**Current Focus**: Phase 25 Three-Way Matching Workflow planned, siap dieksekusi
 
 ## Milestone Progress
 
-**Current Milestone**: v1.7 Procurement & Purchasing - COMPLETE
+**Current Milestone**: v1.8 Purchasing Invoice & Accounts Payable - PHASE 25 PLANNED
 
 ### Phase Status
 
@@ -52,11 +52,13 @@ See: .planning/PROJECT.md
 | 21 Purchase Order Management | completed | 3 plans dieksekusi, test PO lulus |
 | 22 Goods Receipt and Stock Integration | completed | 3 plans dieksekusi, test lulus |
 | 23 Procurement Admin UI and Auditability | completed | 3 plans dieksekusi |
+| 24 Purchase Invoice Foundation | completed | 3 plans dieksekusi, regression procurement lulus |
+| 25 Three-Way Matching Workflow | planned | 3 plan siap dieksekusi |
 
 ## Key Context
 
-- **Total Requirements**: 89
-- **Phases**: 20 (termasuk gap closure phases)
+- **Total Requirements**: 105
+- **Phases**: 24 (termasuk gap closure phases)
 - **Mode**: YOLO
 - **Auto-advance**: Enabled
 - **Milestone Complete**: v1.7 (20 April 2026)
@@ -67,6 +69,10 @@ See: .planning/PROJECT.md
 - 20 April 2026: Phase 23 Procurement Admin UI and Auditability planned
 - 20 April 2026: Phase 22 Goods Receipt and Stock Integration executed
 - 20 April 2026: v1.7 Procurement & Purchasing completed
+- 20 April 2026: v1.8 Purchasing Invoice & Accounts Payable initialized
+- 20 April 2026: Phase 24 Purchase Invoice Foundation planned
+- 20 April 2026: Phase 24 Purchase Invoice Foundation executed
+- 20 April 2026: Phase 25 Three-Way Matching Workflow planned
 - 19 April 2026: Phase 22 Goods Receipt and Stock Integration planned
 - 19 April 2026: Phase 21 Purchase Order Management executed
 - 19 April 2026: Phase 21 Purchase Order Management planned
@@ -79,4 +85,4 @@ See: .planning/PROJECT.md
 
 ## Next Up
 
-Start next milestone with `/gsd-new-milestone`
+Eksekusi fase dengan `/gsd-execute-phase 25`

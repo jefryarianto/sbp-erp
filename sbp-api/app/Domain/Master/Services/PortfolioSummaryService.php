@@ -51,8 +51,7 @@ class PortfolioSummaryService
         };
 
         $recommendationSentence = match (true) {
-            $dangerProjects > 0 || $avgSpi < 0.9 || ($avgCpi > 0 && $avgCpi < 0.9)
-                => sprintf('Recommendation: prioritize intervention on high-risk projects, protect critical milestones, and replicate execution practices from the %d excellent-performing projects.', $excellentProjects),
+            $dangerProjects > 0 || $avgSpi < 0.9 || ($avgCpi > 0 && $avgCpi < 0.9) => sprintf('Recommendation: prioritize intervention on high-risk projects, protect critical milestones, and replicate execution practices from the %d excellent-performing projects.', $excellentProjects),
             default => sprintf('Recommendation: maintain current governance cadence and scale proven delivery practices from the %d excellent-performing projects to sustain portfolio momentum.', $excellentProjects),
         };
 

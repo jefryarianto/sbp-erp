@@ -3,6 +3,7 @@
 namespace App\Domain\Master\Services;
 
 use App\Domain\Master\Models\Vendor;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 
@@ -57,6 +58,7 @@ class VendorImportService extends ImportService
     public function import(UploadedFile $file): ImportResult
     {
         $result = $this->parseCsv($file);
+
         return $this->execute($result);
     }
 
@@ -73,10 +75,10 @@ class VendorImportService extends ImportService
 
                 $vendor = Vendor::create($data);
                 $result->addImported($vendor);
-            } catch (\Illuminate\Database\QueryException $e) {
-                $result->addError($rowNumber, 'Database error: ' . $e->getMessage());
+            } catch (QueryException $e) {
+                $result->addError($rowNumber, 'Database error: '.$e->getMessage());
             } catch (\Exception $e) {
-                $result->addError($rowNumber, 'Error: ' . $e->getMessage());
+                $result->addError($rowNumber, 'Error: '.$e->getMessage());
             }
         }
 

@@ -2,18 +2,24 @@
 
 namespace App\Observers;
 
+use App\Domain\DailyReport\Models\DailyReport;
+use App\Domain\Finance\Models\JournalEntry;
+use App\Domain\Master\Models\Material;
+use App\Domain\Master\Models\Project;
+use App\Domain\Master\Models\Vendor;
+use App\Domain\RAP\Models\RAPHeader;
 use App\Services\ActivityLogService;
 use Illuminate\Database\Eloquent\Model;
 
 class AuditObserver
 {
     protected array $modelsToObserve = [
-        \App\Domain\Master\Models\Project::class,
-        \App\Domain\DailyReport\Models\DailyReport::class,
-        \App\Domain\Finance\Models\JournalEntry::class,
-        \App\Domain\Master\Models\Vendor::class,
-        \App\Domain\Master\Models\Material::class,
-        \App\Domain\RAP\Models\RAPHeader::class,
+        Project::class,
+        DailyReport::class,
+        JournalEntry::class,
+        Vendor::class,
+        Material::class,
+        RAPHeader::class,
     ];
 
     public function created(Model $model): void
@@ -56,12 +62,12 @@ class AuditObserver
     protected function getEntityName(string $modelClass): string
     {
         return match ($modelClass) {
-            \App\Domain\Master\Models\Project::class => 'Proyek',
-            \App\Domain\DailyReport\Models\DailyReport::class => 'Laporan Harian',
-            \App\Domain\Finance\Models\JournalEntry::class => 'Entri Jurnal',
-            \App\Domain\Master\Models\Vendor::class => 'Vendor',
-            \App\Domain\Master\Models\Material::class => 'Material',
-            \App\Domain\RAP\Models\RAPHeader::class => 'RAP',
+            Project::class => 'Proyek',
+            DailyReport::class => 'Laporan Harian',
+            JournalEntry::class => 'Entri Jurnal',
+            Vendor::class => 'Vendor',
+            Material::class => 'Material',
+            RAPHeader::class => 'RAP',
             default => class_basename($modelClass),
         };
     }

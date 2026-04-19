@@ -19,13 +19,13 @@ class WebhookController extends Controller
     public function index(Request $request): JsonResponse
     {
         $query = Webhook::query()
-            ->when($request->has('is_active'), fn($q) => $q->where('is_active', $request->boolean('is_active')))
+            ->when($request->has('is_active'), fn ($q) => $q->where('is_active', $request->boolean('is_active')))
             ->orderBy('created_at', 'desc');
 
         $webhooks = $query->paginate($request->integer('per_page', 15));
 
         // Exclude secret from response for security
-        $webhooks->getCollection()->transform(fn($webhook) => [
+        $webhooks->getCollection()->transform(fn ($webhook) => [
             'id' => $webhook->id,
             'url' => $webhook->url,
             'events' => $webhook->events,
@@ -120,7 +120,7 @@ class WebhookController extends Controller
      */
     public function toggle(Webhook $webhook): JsonResponse
     {
-        $webhook->update(['is_active' => !$webhook->is_active]);
+        $webhook->update(['is_active' => ! $webhook->is_active]);
 
         return response()->json([
             'message' => 'Webhook status toggled successfully',

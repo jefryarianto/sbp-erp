@@ -67,6 +67,11 @@ class PurchaseOrder extends BaseModel
         return $this->hasMany(GoodsReceipt::class, 'purchase_order_id');
     }
 
+    public function purchaseInvoices(): HasMany
+    {
+        return $this->hasMany(PurchaseInvoice::class, 'purchase_order_id');
+    }
+
     public function isDraft(): bool
     {
         return $this->status === 'draft';

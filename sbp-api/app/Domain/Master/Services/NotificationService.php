@@ -15,7 +15,7 @@ class NotificationService
      */
     public function create(array $data): Notification
     {
-        $notification = new Notification();
+        $notification = new Notification;
         $notification->id = Uuid::uuid4()->toString();
         $notification->user_id = $data['user_id'];
         $notification->type = $data['type'];
@@ -65,8 +65,8 @@ class NotificationService
     public function markAsRead(string $notificationId): bool
     {
         $notification = Notification::find($notificationId);
-        
-        if (!$notification) {
+
+        if (! $notification) {
             return false;
         }
 
@@ -93,8 +93,8 @@ class NotificationService
     public function delete(string $notificationId): bool
     {
         $notification = Notification::find($notificationId);
-        
-        if (!$notification) {
+
+        if (! $notification) {
             return false;
         }
 

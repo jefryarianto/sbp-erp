@@ -33,7 +33,7 @@ class ExportController extends Controller
 
         if (! isset(self::SUPPORTED_ENTITIES[$entity])) {
             return response()->json([
-                'error' => 'Entitas tidak ditemukan. Available: ' . implode(', ', array_keys(self::SUPPORTED_ENTITIES)),
+                'error' => 'Entitas tidak ditemukan. Available: '.implode(', ', array_keys(self::SUPPORTED_ENTITIES)),
             ], 404);
         }
 
@@ -51,7 +51,7 @@ class ExportController extends Controller
 
         $data = $query->get();
 
-        $filename = $entity . '_export_' . now()->format('Y-m-d_His');
+        $filename = $entity.'_export_'.now()->format('Y-m-d_His');
 
         return $this->exportData($data, $entity, $format, $filename);
     }
@@ -88,8 +88,9 @@ class ExportController extends Controller
             $q->where('status', $request->query('status'));
         })->when($request->filled('search'), function ($q) use ($request) {
             $q->where(function ($sub) use ($request) {
-                $sub->where('name', 'ilike', '%' . $request->query('search') . '%')
-                    ->orWhere('code', 'ilike', '%' . $request->query('search') . '%');
+                $search = mb_strtolower((string) $request->query('search'));
+                $sub->whereRaw('LOWER(name) LIKE ?', ['%'.$search.'%'])
+                    ->orWhereRaw('LOWER(code) LIKE ?', ['%'.$search.'%']);
             });
         });
     }
@@ -114,7 +115,7 @@ class ExportController extends Controller
 
     private function exportData($data, string $entity, string $format, string $filename)
     {
-        $spreadsheet = new Spreadsheet();
+        $spreadsheet = new Spreadsheet;
         $sheet = $spreadsheet->getActiveSheet();
         $sheet->setTitle(ucfirst($entity));
 

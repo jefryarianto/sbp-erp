@@ -2,10 +2,11 @@
 
 namespace App\Domain\Procurement\Models;
 
-use App\Domain\Inventory\Models\Material;
+use App\Domain\Master\Models\Material;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
     'goods_receipt_id',
@@ -40,6 +41,11 @@ class GoodsReceiptItem extends BaseModel
     public function material(): BelongsTo
     {
         return $this->belongsTo(Material::class, 'material_id');
+    }
+
+    public function purchaseInvoiceItems(): HasMany
+    {
+        return $this->hasMany(PurchaseInvoiceItem::class, 'goods_receipt_item_id');
     }
 
     public function isGood(): bool

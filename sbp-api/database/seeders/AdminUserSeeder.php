@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Spatie\Permission\Models\Role;
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Role;
 
 class AdminUserSeeder extends Seeder
 {
@@ -13,7 +13,7 @@ class AdminUserSeeder extends Seeder
         // Create Super Admin role if not exists
         $superAdminRole = Role::firstOrCreate([
             'name' => 'super_admin',
-            'guard_name' => 'web'
+            'guard_name' => 'web',
         ]);
 
         // Create Admin user
@@ -28,7 +28,7 @@ class AdminUserSeeder extends Seeder
         );
 
         // Assign role
-        if (!$user->hasRole($superAdminRole)) {
+        if (! $user->hasRole($superAdminRole)) {
             $user->assignRole($superAdminRole);
         }
 

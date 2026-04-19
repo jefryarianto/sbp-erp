@@ -8,11 +8,14 @@ SBP ERP is a construction project management ERP system built with Laravel 13 an
 
 Enable construction companies to manage projects end-to-end with integrated financial tracking, daily reporting, and budget management in a single system.
 
-## Current Milestone Status
+## Current Milestone: v1.8 Purchasing Invoice & Accounts Payable
 
-**Last shipped milestone:** v1.7 Procurement & Purchasing (20 April 2026)
+**Goal:** Membangun integrasi invoice pembelian dan hutang dagang berbasis three-way matching PO, goods receipt, dan invoice dengan pencatatan jurnal yang seimbang.
 
-**Current focus:** Menyiapkan scope milestone berikutnya setelah procurement foundation stabil.
+**Target features:**
+- Invoice pembelian dari referensi PO dan receipt
+- Three-way matching dengan tolerance dan approval mismatch
+- Posting AP, pembayaran parsial/penuh, dan jurnal terintegrasi
 
 ## Requirements
 
@@ -43,12 +46,13 @@ Enable construction companies to manage projects end-to-end with integrated fina
 - [x] Procurement workflow material proyek dari PR -> PO -> goods receipt - v1.7
 - [x] Approval pengadaan berbasis akses proyek dan role - v1.7
 - [x] Integrasi penerimaan barang ke stok secara transaksional dan audit-friendly - v1.7
+- [x] Fondasi invoice pembelian (schema, service, API draft/post) - phase 24 v1.8
 
 ### Active
 
 - Integrasi invoice pembelian dan hutang dagang (three-way matching PO/receipt/invoice)
-- Procurement non-material (jasa/peralatan) setelah alur material stabil
-- Monitoring operasional procurement (aging PR/PO, lead time vendor, alert bottleneck)
+- Posting AP dan pembayaran parsial/penuh dengan status hutang yang jelas
+- Audit linkage invoice -> AP -> pembayaran -> jurnal
 
 ### Out of Scope
 
@@ -84,6 +88,9 @@ Enable construction companies to manage projects end-to-end with integrated fina
 - UI admin procurement berbasis Blade untuk daftar/detail PR, PO, GR
 - Filter operasional (`status`, `project`, `vendor`, `date range`) dan timeline audit linkage
 - Catatan environment: test web procurement masih terdampak issue permission Blade cache rename
+
+**v1.8 Progress:**
+- Phase 24 complete: purchase invoice foundation (migration, model, service, API, test)
 
 **v1.4 Completed:**
 - Reporting dashboard gap closure, notifications, export, dan import end-to-end
@@ -131,6 +138,7 @@ Enable construction companies to manage projects end-to-end with integrated fina
 | Gunakan inventory domain yang sudah ada | Mengurangi duplikasi logika stok dan mutasi | Good |
 | Reuse service/action backend untuk aturan bisnis procurement | Menjaga controller tetap tipis dan rule tetap terpusat | Good |
 | Pengaitan audit linkage PR -> PO -> GR -> stock mutation di UI | Traceability operasional penting untuk pembelian proyek konstruksi | Good |
+| Three-way matching diwajibkan sebelum posting invoice | Menjaga akurasi kuantitas, harga, dan kewajiban hutang dagang | Good |
 
 ## Evolution
 
@@ -151,4 +159,4 @@ This document evolves at phase transitions and milestone boundaries.
 
 ---
 
-*Last updated: 20 April 2026 after v1.7 milestone completed*
+*Last updated: 20 April 2026 after phase 24 completed*

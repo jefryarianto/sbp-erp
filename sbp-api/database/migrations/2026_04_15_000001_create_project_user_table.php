@@ -21,7 +21,7 @@ return new class extends Migration
             $table->primary(['project_id', 'user_id']);
             $table->foreign('project_id')->references('id')->on('projects')->cascadeOnDelete();
             $table->foreign('user_id')->references('id')->on('users')->cascadeOnDelete();
-            
+
             $table->index('user_id');
             $table->index('role');
         });

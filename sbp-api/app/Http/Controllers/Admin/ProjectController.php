@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Domain\Master\Models\Project;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
-use App\Domain\Master\Models\Project;
 use App\Services\ActivityLogService;
 use Illuminate\Http\Request;
 
@@ -87,7 +87,7 @@ class ProjectController extends Controller
             description: "Proyek \"{$project->name}\" berhasil diperbarui."
         );
 
-        return redirect()->route('admin.projects.show', $project)
+        return redirect()->route('admin.projects.index')
             ->with('success', 'Proyek berhasil diperbarui.');
     }
 
@@ -111,5 +111,12 @@ class ProjectController extends Controller
     public function approvals()
     {
         return view('admin.approvals.index');
+    }
+
+    public function dailyReports(Project $project)
+    {
+        $project->load(['dailyReports']);
+
+        return view('admin.projects.daily-reports.index', compact('project'));
     }
 }

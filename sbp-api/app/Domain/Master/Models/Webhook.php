@@ -4,9 +4,10 @@ namespace App\Domain\Master\Models;
 
 use App\Models\BaseModel;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * Webhook configuration model for external event delivery
@@ -19,8 +20,8 @@ use Illuminate\Database\Eloquent\Builder;
  * @property string|null $name
  * @property string|null $description
  * @property string $created_by
- * @property \Carbon\Carbon $created_at
- * @property \Carbon\Carbon $updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @method static Builder active()
  */

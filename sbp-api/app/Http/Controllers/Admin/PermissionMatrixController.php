@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Services\ActivityLogService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
@@ -61,7 +60,7 @@ class PermissionMatrixController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => $request->action === 'give' 
+            'message' => $request->action === 'give'
                 ? "Izin {$permission->name} berhasil diberikan ke peran {$role->name}."
                 : "Izin {$permission->name} berhasil dicabut dari peran {$role->name}.",
         ]);
@@ -74,7 +73,7 @@ class PermissionMatrixController extends Controller
             ->orderBy('name')
             ->get();
 
-        $filename = 'permission_matrix_' . now()->format('Y-m-d_His') . '.csv';
+        $filename = 'permission_matrix_'.now()->format('Y-m-d_His').'.csv';
 
         $headers = ['Role'];
         foreach ($permissions as $permission) {

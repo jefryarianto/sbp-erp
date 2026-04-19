@@ -10,7 +10,7 @@ class EnsureUserRole
 {
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        if (!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login')->with('error', 'Silakan login terlebih dahulu.');
         }
 
@@ -23,7 +23,7 @@ class EnsureUserRole
             }
         }
 
-        if (!$hasRole) {
+        if (! $hasRole) {
             abort(403, 'Anda tidak memiliki akses ke halaman ini.');
         }
 

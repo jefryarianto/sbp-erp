@@ -37,6 +37,7 @@ class SendWeeklyPortfolioReport extends Command
                 $projectData['project_name'] = $projectId !== ''
                     ? (string) ($projectNamesById[$projectId] ?? 'Unnamed Project')
                     : 'Unnamed Project';
+
                 return $projectData;
             },
             is_array($portfolio['top_risk_projects'] ?? null) ? $portfolio['top_risk_projects'] : []
@@ -49,6 +50,7 @@ class SendWeeklyPortfolioReport extends Command
                 $projectData['project_name'] = $projectId !== ''
                     ? (string) ($projectNamesById[$projectId] ?? 'Unnamed Project')
                     : 'Unnamed Project';
+
                 return $projectData;
             },
             is_array($portfolio['priority_actions'] ?? null) ? $portfolio['priority_actions'] : []

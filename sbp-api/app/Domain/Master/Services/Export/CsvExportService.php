@@ -7,15 +7,15 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class CsvExportService extends ExportService
 {
     /**
-     * @param array<string, mixed> $data
-     * @param array<string, string> $headers
+     * @param  array<string, mixed>  $data
+     * @param  array<string, string>  $headers
      */
     public function export(array $data, array $headers, string $filename = 'export'): StreamedResponse
     {
         $mappedData = $this->mapData($data, $headers);
 
         return $this->downloadStreamedResponse(
-            $filename . '_' . date('Ymd_His') . '.csv',
+            $filename.'_'.date('Ymd_His').'.csv',
             function () use ($headers, $mappedData) {
                 $output = fopen('php://output', 'w');
 
@@ -36,8 +36,8 @@ class CsvExportService extends ExportService
     }
 
     /**
-     * @param array<string, mixed> $data
-     * @param array<string, string> $headers
+     * @param  array<string, mixed>  $data
+     * @param  array<string, string>  $headers
      */
     protected function mapData(array $data, array $headers): array
     {
@@ -57,7 +57,7 @@ class CsvExportService extends ExportService
     }
 
     /**
-     * @param mixed $value
+     * @param  mixed  $value
      */
     protected function formatValue($value): string
     {
@@ -81,7 +81,7 @@ class CsvExportService extends ExportService
         $stringValue = (string) $value;
 
         if (preg_match('/[;"\n\r]/', $stringValue)) {
-            return '"' . str_replace('"', '""', $stringValue) . '"';
+            return '"'.str_replace('"', '""', $stringValue).'"';
         }
 
         return $stringValue;

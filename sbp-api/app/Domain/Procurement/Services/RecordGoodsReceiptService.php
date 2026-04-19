@@ -3,7 +3,6 @@
 namespace App\Domain\Procurement\Services;
 
 use App\Domain\Procurement\Models\GoodsReceipt;
-use App\Domain\Procurement\Models\GoodsReceiptItem;
 use App\Domain\Procurement\Models\PurchaseOrder;
 use App\Domain\Procurement\Models\PurchaseOrderItem;
 use App\Models\User;
@@ -14,11 +13,15 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * Service untuk mencatat goods receipt terhadap purchase order.
- * 
+ *
  * Menjalankan proses dalam transaction untuk guarantee konsistensi data.
  */
 class RecordGoodsReceiptService
 {
+    public function __construct(
+        private ValidateGoodsReceiptService $validateGoodsReceiptService
+    ) {}
+
     /**
      * Buat goods receipt baru dari purchase order.
      */
@@ -81,6 +84,8 @@ class RecordGoodsReceiptService
             ]);
         }
 
+        $this->validateGoodsReceiptService->validateNoDuplicatePurchaseOrderItems($items->all());
+
         $poItems = $purchaseOrder->items->keyBy(fn (PurchaseOrderItem $item) => (string) $item->getKey());
 
         return $items->map(function (array $item) use ($poItems): array {
@@ -95,18 +100,18 @@ class RecordGoodsReceiptService
 
             $quantityReceived = (string) Arr::get($item, 'quantity_received', '0');
 
-            if (bccomp($quantityReceived, '0', 4) <= 0) {
-                throw ValidationException::withMessages([
-                    'items' => ['Quantity received must be greater than zero.'],
-                ]);
-            }
-
             $condition = Arr::get($item, 'condition', 'good');
             if (! in_array($condition, ['good', 'damaged', 'partial'], true)) {
                 throw ValidationException::withMessages([
                     'items' => ['Condition must be one of: good, damaged, partial.'],
                 ]);
             }
+
+            $this->validateGoodsReceiptService->checkQuantityAllowed(
+                $poItemId,
+                $quantityReceived,
+                $poItem->material?->name
+            );
 
             return [
                 'purchase_order_item' => $poItem,

@@ -17,18 +17,28 @@ class WebhookManager extends Component
     protected $paginationTheme = 'tailwind';
 
     public string $search = '';
+
     public ?bool $filterActive = null;
+
     public bool $showModal = false;
+
     public bool $showDeleteModal = false;
+
     public ?Webhook $editingWebhook = null;
+
     public ?Webhook $deletingWebhook = null;
 
     // Form fields
     public string $url = '';
+
     public string $secret = '';
+
     public string $name = '';
+
     public string $description = '';
+
     public array $selectedEvents = [];
+
     public bool $isActive = true;
 
     protected function rules(): array
@@ -39,16 +49,16 @@ class WebhookManager extends Component
             'name' => 'nullable|string|max:255',
             'description' => 'nullable|string|max:1000',
             'selectedEvents' => 'required|array|min:1',
-            'selectedEvents.*' => 'string|in:' . implode(',', Webhook::getAllowedEventTypes()),
+            'selectedEvents.*' => 'string|in:'.implode(',', Webhook::getAllowedEventTypes()),
         ];
     }
 
     public function render()
     {
         $query = Webhook::query()
-            ->when($this->search, fn($q) => $q->where('name', 'like', "%{$this->search}%")
+            ->when($this->search, fn ($q) => $q->where('name', 'like', "%{$this->search}%")
                 ->orWhere('url', 'like', "%{$this->search}%"))
-            ->when($this->filterActive !== null, fn($q) => $q->where('is_active', $this->filterActive))
+            ->when($this->filterActive !== null, fn ($q) => $q->where('is_active', $this->filterActive))
             ->orderBy('created_at', 'desc');
 
         $webhooks = $query->paginate(15);
@@ -121,10 +131,10 @@ class WebhookManager extends Component
 
     public function toggleActive(Webhook $webhook): void
     {
-        $webhook->update(['is_active' => !$webhook->is_active]);
+        $webhook->update(['is_active' => ! $webhook->is_active]);
         $this->dispatch('notify', [
             'type' => 'success',
-            'message' => 'Webhook ' . ($webhook->is_active ? 'dinonaktifkan' : 'diaktifkan'),
+            'message' => 'Webhook '.($webhook->is_active ? 'dinonaktifkan' : 'diaktifkan'),
         ]);
     }
 

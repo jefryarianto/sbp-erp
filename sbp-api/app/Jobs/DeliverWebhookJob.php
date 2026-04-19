@@ -51,7 +51,7 @@ class DeliverWebhookJob implements ShouldQueue
      */
     public function uniqueId(): string
     {
-        return $this->webhook->id . '-' . $this->eventType . '-' . md5(json_encode($this->payload));
+        return $this->webhook->id.'-'.$this->eventType.'-'.md5(json_encode($this->payload));
     }
 
     /**
@@ -81,13 +81,13 @@ class DeliverWebhookJob implements ShouldQueue
             $this->updateDeliveryLog($deliveryLog, $response);
 
             if ($response->successful()) {
-                Log::info("Webhook delivered successfully", [
+                Log::info('Webhook delivered successfully', [
                     'webhook_id' => $this->webhook->id,
                     'event_type' => $this->eventType,
                     'status' => $response->status(),
                 ]);
             } else {
-                Log::warning("Webhook delivery failed", [
+                Log::warning('Webhook delivery failed', [
                     'webhook_id' => $this->webhook->id,
                     'event_type' => $this->eventType,
                     'status' => $response->status(),
@@ -108,7 +108,7 @@ class DeliverWebhookJob implements ShouldQueue
      */
     public function failed(?\Throwable $exception): void
     {
-        Log::error("Webhook delivery job failed permanently", [
+        Log::error('Webhook delivery job failed permanently', [
             'webhook_id' => $this->webhook->id,
             'event_type' => $this->eventType,
             'exception' => $exception?->getMessage(),

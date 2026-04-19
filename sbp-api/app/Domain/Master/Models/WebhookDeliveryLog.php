@@ -3,9 +3,10 @@
 namespace App\Domain\Master\Models;
 
 use App\Models\BaseModel;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * Webhook delivery log model for tracking webhook deliveries
@@ -20,9 +21,9 @@ use Illuminate\Database\Eloquent\Builder;
  * @property string $status
  * @property string|null $error_message
  * @property int|null $http_code
- * @property \Carbon\Carbon|null $delivered_at
- * @property \Carbon\Carbon $created_at
- * @property \Carbon\Carbon $updated_at
+ * @property Carbon|null $delivered_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @method static Builder successful()
  * @method static Builder failed()

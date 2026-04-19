@@ -2,20 +2,18 @@
 
 namespace App\Domain\Master\Services\Export;
 
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
-use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 abstract class ExportService
 {
     /**
-     * @param array<string, mixed> $data
-     * @param array<string, string> $headers
+     * @param  array<string, mixed>  $data
+     * @param  array<string, string>  $headers
      */
     abstract protected function mapData(array $data, array $headers): array;
 
     /**
-     * @param array<int, array<string, mixed>> $rows
+     * @param  array<int, array<string, mixed>>  $rows
      */
     protected function convertToArray(array $rows): array
     {
@@ -41,7 +39,7 @@ abstract class ExportService
 
         while ($index > 0) {
             $index--;
-            $letter = chr(65 + ($index % 26)) . $letter;
+            $letter = chr(65 + ($index % 26)).$letter;
             $index = (int) ($index / 26);
         }
 

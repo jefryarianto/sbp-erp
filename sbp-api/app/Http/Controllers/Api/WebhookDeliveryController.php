@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Domain\Master\Models\Webhook;
 use App\Domain\Master\Models\WebhookDeliveryLog;
 use App\Http\Controllers\Controller;
+use App\Jobs\DeliverWebhookJob;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -60,16 +61,16 @@ class WebhookDeliveryController extends Controller
     {
         $webhook = $deliveryLog->webhook;
 
-        if (!$webhook) {
+        if (! $webhook) {
             return response()->json(['message' => 'Webhook not found'], 404);
         }
 
-        if (!$webhook->is_active) {
+        if (! $webhook->is_active) {
             return response()->json(['message' => 'Webhook is inactive'], 400);
         }
 
         // Dispatch new delivery job
-        \App\Jobs\DeliverWebhookJob::dispatch($webhook, $deliveryLog->event_type, $deliveryLog->payload);
+        DeliverWebhookJob::dispatch($webhook, $deliveryLog->event_type, $deliveryLog->payload);
 
         return response()->json(['message' => 'Delivery retry dispatched']);
     }

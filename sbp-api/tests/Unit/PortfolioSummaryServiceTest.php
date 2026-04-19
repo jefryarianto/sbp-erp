@@ -9,7 +9,7 @@ class PortfolioSummaryServiceTest extends TestCase
 {
     public function test_it_generates_executive_summary_with_risk_and_recommendation(): void
     {
-        $service = new PortfolioSummaryService();
+        $service = new PortfolioSummaryService;
 
         $summary = $service->generate([
             'total_projects' => 10,
@@ -28,7 +28,7 @@ class PortfolioSummaryServiceTest extends TestCase
 
     public function test_it_handles_stable_portfolio_conditions(): void
     {
-        $service = new PortfolioSummaryService();
+        $service = new PortfolioSummaryService;
 
         $summary = $service->generate([
             'total_projects' => 6,

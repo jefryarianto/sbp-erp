@@ -3,6 +3,16 @@
 namespace App\Services;
 
 use App\Domain\Master\Models\Webhook;
+use App\Events\DailyReportCreated;
+use App\Events\DailyReportDeleted;
+use App\Events\DailyReportUpdated;
+use App\Events\JournalEntryCreated;
+use App\Events\JournalEntryDeleted;
+use App\Events\JournalEntryUpdated;
+use App\Events\ProjectCreated;
+use App\Events\ProjectDeleted;
+use App\Events\ProjectUpdated;
+use App\Jobs\DeliverWebhookJob;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -17,15 +27,15 @@ class WebhookDispatcherService implements ShouldQueue
      * Event name to webhook event mapping
      */
     protected static array $eventMapping = [
-        \App\Events\ProjectCreated::class => 'project.created',
-        \App\Events\ProjectUpdated::class => 'project.updated',
-        \App\Events\ProjectDeleted::class => 'project.deleted',
-        \App\Events\DailyReportCreated::class => 'daily_report.created',
-        \App\Events\DailyReportUpdated::class => 'daily_report.updated',
-        \App\Events\DailyReportDeleted::class => 'daily_report.deleted',
-        \App\Events\JournalEntryCreated::class => 'journal_entry.created',
-        \App\Events\JournalEntryUpdated::class => 'journal_entry.updated',
-        \App\Events\JournalEntryDeleted::class => 'journal_entry.deleted',
+        ProjectCreated::class => 'project.created',
+        ProjectUpdated::class => 'project.updated',
+        ProjectDeleted::class => 'project.deleted',
+        DailyReportCreated::class => 'daily_report.created',
+        DailyReportUpdated::class => 'daily_report.updated',
+        DailyReportDeleted::class => 'daily_report.deleted',
+        JournalEntryCreated::class => 'journal_entry.created',
+        JournalEntryUpdated::class => 'journal_entry.updated',
+        JournalEntryDeleted::class => 'journal_entry.deleted',
     ];
 
     /**
@@ -34,8 +44,8 @@ class WebhookDispatcherService implements ShouldQueue
     public function dispatchEvent(object $event): void
     {
         $eventType = $this->getEventType($event);
-        
-        if (!$this->isEventTypeSubscribed($eventType)) {
+
+        if (! $this->isEventTypeSubscribed($eventType)) {
             return;
         }
 
@@ -46,7 +56,7 @@ class WebhookDispatcherService implements ShouldQueue
         $payload = $this->getWebhookPayload($event, $eventType);
 
         foreach ($webhooks as $webhook) {
-            \App\Jobs\DeliverWebhookJob::dispatch($webhook, $eventType, $payload);
+            DeliverWebhookJob::dispatch($webhook, $eventType, $payload);
         }
     }
 
@@ -89,35 +99,35 @@ class WebhookDispatcherService implements ShouldQueue
 
         // Extract data based on event type
         match (true) {
-            $event instanceof \App\Events\ProjectCreated || 
-            $event instanceof \App\Events\ProjectUpdated => $payload['data'] = [
+            $event instanceof ProjectCreated ||
+            $event instanceof ProjectUpdated => $payload['data'] = [
                 'id' => $event->project->id,
                 'name' => $event->project->name,
                 'code' => $event->project->code,
                 'status' => $event->project->status,
             ],
-            $event instanceof \App\Events\ProjectDeleted => $payload['data'] = [
+            $event instanceof ProjectDeleted => $payload['data'] = [
                 'id' => $event->projectId,
             ],
-            $event instanceof \App\Events\DailyReportCreated ||
-            $event instanceof \App\Events\DailyReportUpdated => $payload['data'] = [
+            $event instanceof DailyReportCreated ||
+            $event instanceof DailyReportUpdated => $payload['data'] = [
                 'id' => $event->dailyReport->id,
                 'project_id' => $event->dailyReport->project_id,
                 'report_date' => $event->dailyReport->report_date?->toIso8601String(),
                 'status' => $event->dailyReport->status,
             ],
-            $event instanceof \App\Events\DailyReportDeleted => $payload['data'] = [
+            $event instanceof DailyReportDeleted => $payload['data'] = [
                 'id' => $event->dailyReportId,
                 'project_id' => $event->projectId,
             ],
-            $event instanceof \App\Events\JournalEntryCreated ||
-            $event instanceof \App\Events\JournalEntryUpdated => $payload['data'] = [
+            $event instanceof JournalEntryCreated ||
+            $event instanceof JournalEntryUpdated => $payload['data'] = [
                 'id' => $event->journalEntry->id,
                 'journal_code' => $event->journalEntry->journal_code,
                 'journal_date' => $event->journalEntry->journal_date?->toIso8601String(),
                 'posted' => $event->journalEntry->posted,
             ],
-            $event instanceof \App\Events\JournalEntryDeleted => $payload['data'] = [
+            $event instanceof JournalEntryDeleted => $payload['data'] = [
                 'id' => $event->journalEntryId,
                 'project_id' => $event->projectId,
             ],

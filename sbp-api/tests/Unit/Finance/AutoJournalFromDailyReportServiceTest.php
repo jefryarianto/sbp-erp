@@ -17,14 +17,16 @@ use Tests\TestCase;
 class AutoJournalFromDailyReportServiceTest extends TestCase
 {
     private AutoJournalFromDailyReportService $service;
+
     private Project $project;
+
     private User $user;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->service = new AutoJournalFromDailyReportService();
+        $this->service = new AutoJournalFromDailyReportService;
         $this->user = User::factory()->create();
         $this->project = Project::make([
             'id' => (string) Str::uuid(),

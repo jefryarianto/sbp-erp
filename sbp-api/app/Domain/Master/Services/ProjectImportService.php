@@ -3,6 +3,7 @@
 namespace App\Domain\Master\Services;
 
 use App\Domain\Master\Models\Project;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 
@@ -68,6 +69,7 @@ class ProjectImportService extends ImportService
     public function import(UploadedFile $file, ?string $createdBy = null): ImportResult
     {
         $result = $this->parseCsv($file);
+
         return $this->execute($result, $createdBy);
     }
 
@@ -86,10 +88,10 @@ class ProjectImportService extends ImportService
 
                 $project = Project::create($data);
                 $result->addImported($project);
-            } catch (\Illuminate\Database\QueryException $e) {
-                $result->addError($rowNumber, 'Database error: ' . $e->getMessage());
+            } catch (QueryException $e) {
+                $result->addError($rowNumber, 'Database error: '.$e->getMessage());
             } catch (\Exception $e) {
-                $result->addError($rowNumber, 'Error: ' . $e->getMessage());
+                $result->addError($rowNumber, 'Error: '.$e->getMessage());
             }
         }
 

@@ -122,9 +122,9 @@ class ProjectProgressCurveService
     }
 
     /**
-     * @param Collection<int, string> $reportDates
-     * @param Collection<int, object> $actualVolumeByDate
-     * @param Collection<int, object> $actualCostByDateRows
+     * @param  Collection<int, string>  $reportDates
+     * @param  Collection<int, object>  $actualVolumeByDate
+     * @param  Collection<int, object>  $actualCostByDateRows
      * @return array<int, array<string, float|string|null>>
      */
     private function buildCurve(

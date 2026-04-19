@@ -11,11 +11,11 @@ class CheckPermission
     /**
      * Handle an incoming request.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next, string $permission): Response
     {
-        if (!$request->user() || !$request->user()->can($permission)) {
+        if (! $request->user() || ! $request->user()->can($permission)) {
             abort(403, 'Anda tidak memiliki izin untuk mengakses fitur ini.');
         }
 

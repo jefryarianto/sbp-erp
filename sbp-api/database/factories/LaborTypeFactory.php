@@ -13,8 +13,8 @@ class LaborTypeFactory extends Factory
     public function definition(): array
     {
         return [
-            'code' => 'LT-' . strtoupper(Str::random(3)),
-            'name' => 'Labor Type ' . Str::random(8),
+            'code' => 'LT-'.strtoupper(Str::random(3)),
+            'name' => 'Labor Type '.Str::random(8),
             'daily_rate' => 150000,
         ];
     }

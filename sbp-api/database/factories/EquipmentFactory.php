@@ -14,8 +14,8 @@ class EquipmentFactory extends Factory
     public function definition(): array
     {
         return [
-            'code' => 'EQ-' . strtoupper(Str::random(4)),
-            'name' => 'Equipment ' . Str::random(8),
+            'code' => 'EQ-'.strtoupper(Str::random(4)),
+            'name' => 'Equipment '.Str::random(8),
             'category_id' => EquipmentCategory::factory(),
             'type' => 'excavator',
             'ownership' => 'owned',

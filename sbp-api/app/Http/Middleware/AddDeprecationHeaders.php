@@ -2,12 +2,17 @@
 
 namespace App\Http\Middleware;
 
+use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
+use Symfony\Component\HttpFoundation\Response;
 
 class AddDeprecationHeaders
 {
+    private const DEPRECATION_AT = '2026-06-01 00:00:00 UTC';
+
+    private const SUNSET_AT = '2026-12-01 00:00:00 UTC';
+
     /**
      * Handle an incoming request.
      *
@@ -22,14 +27,14 @@ class AddDeprecationHeaders
 
         // Add deprecation headers only for v1 (deprecated version)
         if ($version === 1) {
-            $response->headers->set('Deprecation', 'Sun, 01 Jun 2026 00:00:00 GMT');
-            $response->headers->set('Sunset', 'Mon, 01 Dec 2026 00:00:00 GMT');
+            $response->headers->set('Deprecation', CarbonImmutable::parse(self::DEPRECATION_AT)->toRfc7231String());
+            $response->headers->set('Sunset', CarbonImmutable::parse(self::SUNSET_AT)->toRfc7231String());
             $response->headers->set('X-API-Deprecated', 'true');
             $response->headers->set('X-API-Successor', '/api/v2/');
         }
 
         // Always add version header to indicate which API version handled the request
-        $response->headers->set('X-API-Version', 'v' . $version);
+        $response->headers->set('X-API-Version', 'v'.$version);
 
         return $response;
     }

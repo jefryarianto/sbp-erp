@@ -2,14 +2,11 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
-use App\Domain\Master\Services\ImportService;
-use App\Domain\Master\Services\ImportResult;
-use App\Domain\Master\Services\ProjectImportService;
 use App\Domain\Master\Services\MaterialImportService;
+use App\Domain\Master\Services\ProjectImportService;
 use App\Domain\Master\Services\VendorImportService;
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Log;
 
 class ImportController extends Controller
@@ -20,8 +17,8 @@ class ImportController extends Controller
     public function upload(string $entity)
     {
         $validEntities = ['project', 'material', 'vendor'];
-        
-        if (!in_array($entity, $validEntities)) {
+
+        if (! in_array($entity, $validEntities)) {
             abort(404, 'Entity tidak valid. Gunakan: project, material, atau vendor.');
         }
 
@@ -40,8 +37,8 @@ class ImportController extends Controller
     public function process(Request $request, string $entity)
     {
         $validEntities = ['project', 'material', 'vendor'];
-        
-        if (!in_array($entity, $validEntities)) {
+
+        if (! in_array($entity, $validEntities)) {
             abort(404, 'Entity tidak valid.');
         }
 
@@ -51,13 +48,13 @@ class ImportController extends Controller
 
         try {
             $file = $request->file('file');
-            
+
             // Use entity-specific import service for parseCsv
             $service = $this->getImportService($entity);
             $result = $service->parseCsv($file);
 
             // Store result in session for preview
-            session()->put('import_result_' . $entity, serialize($result));
+            session()->put('import_result_'.$entity, serialize($result));
             session()->put('import_entity', $entity);
 
             // Redirect to preview page
@@ -72,7 +69,8 @@ class ImportController extends Controller
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString(),
             ]);
-            return back()->withErrors(['file' => 'Gagal memproses CSV: ' . $e->getMessage()]);
+
+            return back()->withErrors(['file' => 'Gagal memproses CSV: '.$e->getMessage()]);
         }
     }
 
@@ -82,14 +80,14 @@ class ImportController extends Controller
     public function preview(string $entity, ?string $session = null)
     {
         $validEntities = ['project', 'material', 'vendor'];
-        
-        if (!in_array($entity, $validEntities)) {
+
+        if (! in_array($entity, $validEntities)) {
             abort(404, 'Entity tidak valid.');
         }
 
-        $resultSerialized = session()->get('import_result_' . $entity);
-        
-        if (!$resultSerialized) {
+        $resultSerialized = session()->get('import_result_'.$entity);
+
+        if (! $resultSerialized) {
             return redirect()->route('admin.import.upload', ['entity' => $entity])
                 ->withErrors(['file' => 'Sesi import telah expired. Silakan upload ulang.']);
         }
@@ -113,6 +111,7 @@ class ImportController extends Controller
             'material' => 'Material',
             'vendor' => 'Vendor',
         ];
+
         return $labels[$entity] ?? $entity;
     }
 
@@ -126,6 +125,7 @@ class ImportController extends Controller
             'material' => "code,name,category,unit,cost_method,is_active\nMAT-001,Besi Beton 10mm,Semen, Batang,avg,true",
             'vendor' => "code,name,type,phone,is_active\nVND-001,Supplier Contoh,Toko ,081234567890,true",
         ];
+
         return $templates[$entity] ?? '';
     }
 
@@ -141,11 +141,11 @@ class ImportController extends Controller
         ];
 
         $serviceClass = $services[$entity] ?? null;
-        
-        if (!$serviceClass) {
+
+        if (! $serviceClass) {
             throw new \InvalidArgumentException("Invalid entity: {$entity}");
         }
 
-        return new $serviceClass();
+        return new $serviceClass;
     }
 }

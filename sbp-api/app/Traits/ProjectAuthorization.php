@@ -3,12 +3,9 @@
 namespace App\Traits;
 
 use App\Domain\Master\Models\Project;
-use Spatie\Permission\Traits\HasRoles;
 
 trait ProjectAuthorization
 {
-    use HasRoles;
-
     /**
      * Check if user is assigned to a specific project
      */
@@ -20,7 +17,7 @@ trait ProjectAuthorization
         }
 
         // Check project_user pivot table
-        return $this->projects()->where('projects.id', $project->id)->exists();
+        return $this->assignedProjects()->where('projects.id', $project->id)->exists();
     }
 
     /**
@@ -34,7 +31,7 @@ trait ProjectAuthorization
         }
 
         // Check project_user pivot with manager role
-        return $this->projects()
+        return $this->assignedProjects()
             ->where('projects.id', $project->id)
             ->wherePivot('role', 'manager')
             ->exists();
@@ -105,7 +102,7 @@ trait ProjectAuthorization
     public function canUpdateProject(Project $project): bool
     {
         // Check permission first
-        if (!$this->can('update', $project)) {
+        if (! $this->can('update', $project)) {
             return false;
         }
 
@@ -148,7 +145,7 @@ trait ProjectAuthorization
     public function getRoleDisplayName(): string
     {
         $role = $this->getRoleNames()->first();
-        
+
         return match ($role) {
             'super_admin' => 'Super Admin',
             'admin' => 'Admin',

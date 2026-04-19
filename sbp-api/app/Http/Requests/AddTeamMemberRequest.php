@@ -15,7 +15,7 @@ class AddTeamMemberRequest extends FormRequest
     {
         return [
             'user_id' => ['required', 'uuid', 'exists:users,id'],
-            'role_in_team' => ['nullable', 'string', 'in:leader,member'],
+            'role_in_team' => ['nullable', 'string', 'in:leader,manager,admin,member'],
         ];
     }
 
@@ -25,7 +25,7 @@ class AddTeamMemberRequest extends FormRequest
             'user_id.required' => 'Pilih pengguna yang akan ditambahkan.',
             'user_id.uuid' => 'ID pengguna tidak valid.',
             'user_id.exists' => 'Pengguna tidak ditemukan.',
-            'role_in_team.in' => 'Peran harus leader atau member.',
+            'role_in_team.in' => 'Peran harus leader, manager, admin, atau member.',
         ];
     }
 }

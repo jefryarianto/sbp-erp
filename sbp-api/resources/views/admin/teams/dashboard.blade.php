@@ -141,7 +141,7 @@
                             <div class="p-4 hover:bg-gray-50">
                                 <div class="text-sm font-medium text-gray-900">{{ $project->name }}</div>
                                 <div class="text-sm text-gray-500 mt-1">
-                                    {{ $project->client->name ?? 'Tanpa client' }}
+                                    {{ $project->owner_name ?? 'Tanpa owner' }}
                                 </div>
                                 <div class="mt-2 flex items-center justify-between">
                                     @if($project->status)

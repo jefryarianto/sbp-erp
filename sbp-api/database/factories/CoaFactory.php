@@ -14,7 +14,7 @@ class CoaFactory extends Factory
     {
         return [
             'code' => str_pad((string) (5000 + $this->faker->unique()->numberBetween(0, 299)), 4, '0', STR_PAD_LEFT),
-            'name' => 'COA ' . Str::random(8),
+            'name' => 'COA '.Str::random(8),
             'type' => 'debit',
             'position' => 'debit',
             'is_active' => true,

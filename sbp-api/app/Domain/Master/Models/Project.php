@@ -5,6 +5,7 @@ namespace App\Domain\Master\Models;
 use App\Domain\DailyReport\Models\DailyReport;
 use App\Models\BaseModel;
 use App\Models\User;
+use Database\Factories\ProjectFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,7 +16,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Project extends BaseModel
 {
     use HasFactory;
+
     protected $table = 'projects';
+
+    protected static function newFactory(): ProjectFactory
+    {
+        return ProjectFactory::new();
+    }
 
     protected function casts(): array
     {

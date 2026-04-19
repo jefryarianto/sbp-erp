@@ -8,28 +8,28 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
-  'daily_report_id',
-  'material_id',
-  'quantity',
+    'daily_report_id',
+    'material_id',
+    'quantity',
 ])]
 class DailyReportMaterialUsage extends BaseModel
 {
-  protected $table = 'daily_report_material_usage';
+    protected $table = 'daily_report_material_usage';
 
-  protected function casts(): array
-  {
-    return [
-      'quantity' => 'decimal:4',
-    ];
-  }
+    protected function casts(): array
+    {
+        return [
+            'quantity' => 'decimal:4',
+        ];
+    }
 
-  public function dailyReport(): BelongsTo
-  {
-    return $this->belongsTo(DailyReport::class, 'daily_report_id');
-  }
+    public function dailyReport(): BelongsTo
+    {
+        return $this->belongsTo(DailyReport::class, 'daily_report_id');
+    }
 
-  public function material(): BelongsTo
-  {
-    return $this->belongsTo(Material::class, 'material_id');
-  }
+    public function material(): BelongsTo
+    {
+        return $this->belongsTo(Material::class, 'material_id');
+    }
 }

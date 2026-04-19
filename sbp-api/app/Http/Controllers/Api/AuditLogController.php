@@ -7,7 +7,6 @@ use App\Domain\Master\Models\Project;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\AuditLogResource;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Http\JsonResponse;
 
 class AuditLogController extends Controller
 {

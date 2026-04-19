@@ -26,7 +26,9 @@ class UserRoleSeeder extends Seeder
                 'password' => 'password',
             ]
         );
-        if ($adminRole) $admin->roles()->sync([$adminRole->id]);
+        if ($adminRole) {
+            $admin->roles()->sync([$adminRole->id]);
+        }
 
         $manager = User::firstOrCreate(
             ['email' => 'manager@sbp-erp.com'],
@@ -35,7 +37,9 @@ class UserRoleSeeder extends Seeder
                 'password' => 'password',
             ]
         );
-        if ($managerRole) $manager->roles()->sync([$managerRole->id]);
+        if ($managerRole) {
+            $manager->roles()->sync([$managerRole->id]);
+        }
 
         $pm = User::firstOrCreate(
             ['email' => 'pm@sbp-erp.com'],
@@ -44,7 +48,9 @@ class UserRoleSeeder extends Seeder
                 'password' => 'password',
             ]
         );
-        if ($pmRole) $pm->roles()->sync([$pmRole->id]);
+        if ($pmRole) {
+            $pm->roles()->sync([$pmRole->id]);
+        }
 
         $siteManager = User::firstOrCreate(
             ['email' => 'site-manager@sbp-erp.com'],
@@ -53,7 +59,9 @@ class UserRoleSeeder extends Seeder
                 'password' => 'password',
             ]
         );
-        if ($siteManagerRole) $siteManager->roles()->sync([$siteManagerRole->id]);
+        if ($siteManagerRole) {
+            $siteManager->roles()->sync([$siteManagerRole->id]);
+        }
 
         $mandor = User::firstOrCreate(
             ['email' => 'mandor@sbp-erp.com'],
@@ -62,7 +70,9 @@ class UserRoleSeeder extends Seeder
                 'password' => 'password',
             ]
         );
-        if ($mandorRole) $mandor->roles()->sync([$mandorRole->id]);
+        if ($mandorRole) {
+            $mandor->roles()->sync([$mandorRole->id]);
+        }
 
         $operator = User::firstOrCreate(
             ['email' => 'operator@sbp-erp.com'],
@@ -71,7 +81,9 @@ class UserRoleSeeder extends Seeder
                 'password' => 'password',
             ]
         );
-        if ($operatorRole) $operator->roles()->sync([$operatorRole->id]);
+        if ($operatorRole) {
+            $operator->roles()->sync([$operatorRole->id]);
+        }
 
         $adminQuarry = User::firstOrCreate(
             ['email' => 'admin-quarry@sbp-erp.com'],
@@ -80,7 +92,9 @@ class UserRoleSeeder extends Seeder
                 'password' => 'password',
             ]
         );
-        if ($adminQuarryRole) $adminQuarry->roles()->sync([$adminQuarryRole->id]);
+        if ($adminQuarryRole) {
+            $adminQuarry->roles()->sync([$adminQuarryRole->id]);
+        }
 
         $adminKeuangan = User::firstOrCreate(
             ['email' => 'admin-keuangan@sbp-erp.com'],
@@ -89,6 +103,8 @@ class UserRoleSeeder extends Seeder
                 'password' => 'password',
             ]
         );
-        if ($adminKeuanganRole) $adminKeuangan->roles()->sync([$adminKeuanganRole->id]);
+        if ($adminKeuanganRole) {
+            $adminKeuangan->roles()->sync([$adminKeuanganRole->id]);
+        }
     }
 }

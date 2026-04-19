@@ -3,7 +3,6 @@
 namespace App\Domain\Procurement\Models;
 
 use App\Domain\Master\Models\Material;
-use App\Domain\Procurement\Models\GoodsReceiptItem;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -51,5 +50,10 @@ class PurchaseOrderItem extends BaseModel
     public function goodsReceiptItems(): HasMany
     {
         return $this->hasMany(GoodsReceiptItem::class, 'purchase_order_item_id');
+    }
+
+    public function purchaseInvoiceItems(): HasMany
+    {
+        return $this->hasMany(PurchaseInvoiceItem::class, 'purchase_order_item_id');
     }
 }

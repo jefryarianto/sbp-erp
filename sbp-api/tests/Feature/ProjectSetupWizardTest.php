@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Domain\Master\Models\Project;
 use App\Models\ProjectSetupDraft;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;

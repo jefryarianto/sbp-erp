@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Domain\Master\Models\Alert;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 class AlertController extends Controller
 {

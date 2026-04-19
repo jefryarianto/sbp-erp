@@ -9,7 +9,7 @@ class ProjectRiskScoringServiceTest extends TestCase
 {
     public function test_it_returns_low_risk_score_for_healthy_project(): void
     {
-        $service = new ProjectRiskScoringService();
+        $service = new ProjectRiskScoringService;
 
         $result = $service->score([
             'spi' => 1.02,
@@ -27,7 +27,7 @@ class ProjectRiskScoringServiceTest extends TestCase
 
     public function test_it_returns_high_risk_with_expected_factors(): void
     {
-        $service = new ProjectRiskScoringService();
+        $service = new ProjectRiskScoringService;
 
         $result = $service->score([
             'spi' => 0.70,
@@ -49,7 +49,7 @@ class ProjectRiskScoringServiceTest extends TestCase
 
     public function test_it_caps_critical_score_at_100(): void
     {
-        $service = new ProjectRiskScoringService();
+        $service = new ProjectRiskScoringService;
 
         $result = $service->score([
             'spi' => 0.40,

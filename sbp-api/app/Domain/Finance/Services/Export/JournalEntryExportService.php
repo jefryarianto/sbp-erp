@@ -11,23 +11,25 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class JournalEntryExportService
 {
     protected ExcelExportService $excelExport;
+
     protected CsvExportService $csvExport;
 
     public function __construct()
     {
-        $this->excelExport = new ExcelExportService();
-        $this->csvExport = new CsvExportService();
+        $this->excelExport = new ExcelExportService;
+        $this->csvExport = new CsvExportService;
     }
 
     /**
-     * @param Collection<int, JournalEntry> $entries
+     * @param  Collection<int, JournalEntry>  $entries
      */
     public function toExcel(Collection $entries): StreamedResponse
     {
         $data = $this->prepareData($entries);
         $headers = $this->getHeaders();
 
-        $exportService = new class($this->excelExport) extends ExcelExportService {
+        $exportService = new class($this->excelExport) extends ExcelExportService
+        {
             public function __construct(ExcelExportService $excel)
             {
                 $this->spreadsheet = $excel->spreadsheet;
@@ -57,7 +59,7 @@ class JournalEntryExportService
     }
 
     /**
-     * @param Collection<int, JournalEntry> $entries
+     * @param  Collection<int, JournalEntry>  $entries
      */
     public function toCsv(Collection $entries): StreamedResponse
     {
@@ -68,7 +70,7 @@ class JournalEntryExportService
     }
 
     /**
-     * @param Collection<int, JournalEntry> $entries
+     * @param  Collection<int, JournalEntry>  $entries
      * @return array<int, array<string, mixed>>
      */
     protected function prepareData(Collection $entries): array

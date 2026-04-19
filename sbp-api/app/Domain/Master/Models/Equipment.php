@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Equipment extends BaseModel
 {
     use HasFactory;
+
     protected $table = 'equipment';
 
     public $timestamps = false;

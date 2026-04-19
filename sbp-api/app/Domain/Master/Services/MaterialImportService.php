@@ -4,6 +4,7 @@ namespace App\Domain\Master\Services;
 
 use App\Domain\Master\Models\Material;
 use App\Domain\Master\Models\MaterialCategory;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 
@@ -56,6 +57,7 @@ class MaterialImportService extends ImportService
     public function import(UploadedFile $file): ImportResult
     {
         $result = $this->parseCsv($file);
+
         return $this->execute($result);
     }
 
@@ -68,12 +70,12 @@ class MaterialImportService extends ImportService
             try {
                 // Resolve category_id from category_code
                 $categoryId = null;
-                if (!empty($rowData['category_code'])) {
+                if (! empty($rowData['category_code'])) {
                     $category = MaterialCategory::where('code', $rowData['category_code'])->first();
                     if ($category) {
                         $categoryId = $category->id;
                     } else {
-                        $result->addWarning($rowNumber, 'Category not found: ' . $rowData['category_code']);
+                        $result->addWarning($rowNumber, 'Category not found: '.$rowData['category_code']);
                     }
                 }
 
@@ -85,10 +87,10 @@ class MaterialImportService extends ImportService
 
                 $material = Material::create($data);
                 $result->addImported($material);
-            } catch (\Illuminate\Database\QueryException $e) {
-                $result->addError($rowNumber, 'Database error: ' . $e->getMessage());
+            } catch (QueryException $e) {
+                $result->addError($rowNumber, 'Database error: '.$e->getMessage());
             } catch (\Exception $e) {
-                $result->addError($rowNumber, 'Error: ' . $e->getMessage());
+                $result->addError($rowNumber, 'Error: '.$e->getMessage());
             }
         }
 

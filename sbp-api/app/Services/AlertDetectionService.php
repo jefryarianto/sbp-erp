@@ -232,7 +232,7 @@ class AlertDetectionService
     }
 
     /**
-     * @param array<string, mixed> $payload
+     * @param  array<string, mixed>  $payload
      */
     private function createIfMissing(array $payload, string $eventDate): int
     {

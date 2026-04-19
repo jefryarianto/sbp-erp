@@ -1,8 +1,14 @@
 <?php
 
+use App\Http\Middleware\AddDeprecationHeaders;
+use App\Http\Middleware\EnsureUserRole;
+use App\Http\Middleware\ResolveApiVersion;
+use App\Http\Middleware\TeamAccessMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Spatie\Permission\Middleware\PermissionMiddleware;
+use Spatie\Permission\Middleware\RoleOrPermissionMiddleware;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -14,12 +20,12 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
         $middleware->alias([
-            'role' => \App\Http\Middleware\EnsureUserRole::class,
-            'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
-            'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
-            'api.version' => \App\Http\Middleware\ResolveApiVersion::class,
-            'api.deprecation' => \App\Http\Middleware\AddDeprecationHeaders::class,
-            'team.access' => \App\Http\Middleware\TeamAccessMiddleware::class,
+            'role' => EnsureUserRole::class,
+            'permission' => PermissionMiddleware::class,
+            'role_or_permission' => RoleOrPermissionMiddleware::class,
+            'api.version' => ResolveApiVersion::class,
+            'api.deprecation' => AddDeprecationHeaders::class,
+            'team.access' => TeamAccessMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -14,14 +14,11 @@ class TeamController extends Controller
     {
         $query = Team::query();
 
-        // Search by name
         if ($search = $request->input('search')) {
-            $query->where('name', 'like', "%{$search}%");
-        }
-
-        // Search by description
-        if ($search = $request->input('search')) {
-            $query->orWhere('description', 'like', "%{$search}%");
+            $query->where(function ($q) use ($search): void {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('description', 'like', "%{$search}%");
+            });
         }
 
         $teams = $query->withCount('users')->latest()->paginate(10)->withQueryString();
@@ -31,7 +28,7 @@ class TeamController extends Controller
 
     public function create()
     {
-        return view('admin.teams.form', ['team' => new Team()]);
+        return view('admin.teams.form', ['team' => new Team]);
     }
 
     public function store(CreateTeamRequest $request)
@@ -68,6 +65,6 @@ class TeamController extends Controller
         $team->delete();
 
         return redirect()->route('admin.teams.index')
-            ->with('success', 'Tim "' . $teamName . '" berhasil dihapus.');
+            ->with('success', 'Tim "'.$teamName.'" berhasil dihapus.');
     }
 }
