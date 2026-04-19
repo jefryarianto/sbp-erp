@@ -102,6 +102,26 @@
         </div>
     </div>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const exportDropdown = document.getElementById('exportDropdown');
+            const exportMenu = document.getElementById('exportMenu');
+
+            if (exportDropdown && exportMenu) {
+                exportDropdown.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    exportMenu.classList.toggle('hidden');
+                });
+
+                document.addEventListener('click', function (e) {
+                    if (!exportDropdown.contains(e.target) && !exportMenu.contains(e.target)) {
+                        exportMenu.classList.add('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+
     @livewireScripts
 </body>
 </html>

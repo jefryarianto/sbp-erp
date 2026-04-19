@@ -6,6 +6,10 @@ use App\Http\Controllers\Admin\ProjectDashboardPageController;
 use App\Http\Controllers\Admin\ProjectDashboardController;
 use App\Http\Controllers\Admin\WeeklyPortfolioReportController;
 use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
+use App\Http\Controllers\Admin\MaterialController;
+use App\Http\Controllers\Admin\VendorController;
+use App\Http\Controllers\Admin\ImportController;
+use App\Http\Controllers\Api\ExportController;
 use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
 
@@ -60,6 +64,18 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware('permission:projects.view')->group(function () {
         Route::get('/admin/projects', [AdminProjectController::class, 'index'])
             ->name('admin.projects.index');
+    });
+
+    // Materials - CRUD with authorization
+    Route::middleware('permission:materials.view')->group(function () {
+        Route::get('/admin/materials', [MaterialController::class, 'index'])
+            ->name('admin.materials.index');
+    });
+
+    // Vendors - CRUD with authorization
+    Route::middleware('permission:vendors.view')->group(function () {
+        Route::get('/admin/vendors', [\App\Http\Controllers\Admin\VendorController::class, 'index'])
+            ->name('admin.vendors.index');
     });
 
     Route::middleware('permission:projects.create')->group(function () {
@@ -131,5 +147,21 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware('role:admin')->group(function () {
         Route::get('/admin/webhooks', [\App\Http\Controllers\Admin\WebhookController::class, 'index'])
             ->name('admin.webhooks.index');
+    });
+
+    // Export routes - requires reports.export permission
+    Route::middleware('permission:reports.export')->group(function () {
+        Route::get('/api/exports/{entity}', [ExportController::class, 'export'])
+            ->name('api.exports');
+    });
+
+    // Import routes - requires projects.view (or equivalent entity permission)
+    Route::middleware('permission:projects.view')->group(function () {
+        Route::get('/admin/import/{entity}/upload', [ImportController::class, 'upload'])
+            ->name('admin.import.upload');
+        Route::post('/admin/import/{entity}', [ImportController::class, 'process'])
+            ->name('admin.import.process');
+        Route::get('/admin/import/{entity}/preview/{session?}', [ImportController::class, 'preview'])
+            ->name('admin.import.preview');
     });
 });

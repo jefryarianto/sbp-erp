@@ -6,6 +6,8 @@ use App\Http\Controllers\Api\DailyReportController;
 use App\Http\Controllers\Api\DeprecationController;
 use App\Http\Controllers\Api\EquipmentController;
 use App\Http\Controllers\Api\EquipmentCategoryController;
+use App\Http\Controllers\Api\ExportController;
+use App\Http\Controllers\Api\ImportController;
 use App\Http\Controllers\Api\JournalController;
 use App\Http\Controllers\Api\LaborTypeController;
 use App\Http\Controllers\Api\MaterialController;
@@ -48,6 +50,9 @@ Route::prefix('v1')->group(function (): void {
     Route::get('/projects/{project}/risk-trend', [ProjectDashboardController::class, 'riskTrend']);
     Route::get('/journals', [JournalController::class, 'index']);
     Route::get('/journals/{journalEntry}', [JournalController::class, 'show']);
+
+    // Export endpoints
+    Route::get('/exports/{entity}', [ExportController::class, 'export']);
 
     // Authenticated endpoints
     Route::middleware('auth:sanctum')->group(function (): void {
@@ -106,6 +111,10 @@ Route::prefix('v1')->group(function (): void {
         
         // Webhook test endpoint
         Route::post('webhooks/{webhook}/test', [\App\Http\Controllers\Api\WebhookTestController::class, 'ping']);
+
+        // Import endpoints (CSV upload with validation preview)
+        Route::post('/import/{entity}', [ImportController::class, 'validate']);
+        Route::post('/import/{entity}/commit', [ImportController::class, 'commit']);
     });
 });
 

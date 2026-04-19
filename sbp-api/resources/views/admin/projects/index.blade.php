@@ -8,15 +8,48 @@
             <h1 class="text-2xl font-bold text-gray-900">Daftar Proyek</h1>
             <p class="text-gray-500 mt-1">Kelola semua proyek Anda</p>
         </div>
-        @can('create', \App\Domain\Master\Models\Project::class)
-        <a href="{{ route('admin.projects.create') }}"
-            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-            </svg>
-            Buat Proyek Baru
-        </a>
-        @endcan
+        <div class="flex items-center gap-2">
+            <!-- Import Button -->
+            <a href="{{ route('admin.import.upload', ['entity' => 'project']) }}"
+               class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                Import
+            </a>
+
+            <!-- Export Dropdown -->
+            <div class="relative">
+                <button type="button" id="exportDropdown" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4l12 12"></path>
+                    </svg>
+                    Export
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </button>
+                <div id="exportMenu" class="hidden absolute right-0 mt-2 w-40 bg-white rounded-lg shadow-lg border z-50">
+                    <a href="{{ route('api.exports', ['entity' => 'projects', 'format' => 'csv']) }}?{{ http_build_query(request()->except('page')) }}"
+                       class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-t-lg">
+                        Export CSV
+                    </a>
+                    <a href="{{ route('api.exports', ['entity' => 'projects', 'format' => 'xlsx']) }}?{{ http_build_query(request()->except('page')) }}"
+                       class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-b-lg">
+                        Export Excel
+                    </a>
+                </div>
+            </div>
+            @can('create', \App\Domain\Master\Models\Project::class)
+            <a href="{{ route('admin.projects.create') }}"
+                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                </svg>
+                Buat Proyek Baru
+            </a>
+            @endcan
+        </div>
     </div>
 
 

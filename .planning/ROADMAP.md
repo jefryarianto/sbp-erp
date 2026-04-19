@@ -58,6 +58,12 @@
 
 **Gap Closure**: Closes gaps from `.planning/v1.4-MILESTONE-AUDIT.md`
 
+**Plans:**
+- [ ] 11.1-01-PLAN.md — Export services (base + Excel + CSV)
+- [ ] 11.1-02-PLAN.md — Entity exports (Project, DailyReport, JournalEntry)
+- [ ] 11.1-03-PLAN.md — Export API endpoint
+- [ ] 11.1-04-PLAN.md — Export admin UI
+
 ---
 
 ## Phase 12: Import
@@ -76,7 +82,14 @@
 
 **Gap Closure**: Closes gaps from `.planning/v1.4-MILESTONE-AUDIT.md`
 
+**Plans:**
+- [ ] 12.1-01-PLAN.md — Import service infrastructure (ImportService, ImportResult)
+- [ ] 12.1-02-PLAN.md — Entity import services (Project, Material, Vendor)
+- [ ] 12.1-03-PLAN.md — Import preview page (Livewire component)
+- [ ] 12.1-04-PLAN.md — Import API endpoint
+- [ ] 12.1-05-PLAN.md — Import admin UI (Import buttons on list pages)
+
 ---
 
-*Roadmap updated: 19 April 2026 after v1.4 audit gaps planned*
+*Roadmap updated: 19 April 2026 after Phase 12.1 planning*
 *Total: 16 phases, 89 requirements*
