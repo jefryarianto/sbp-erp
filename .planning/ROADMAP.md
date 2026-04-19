@@ -23,37 +23,7 @@
 | 9 | Reporting Dashboard | Multi-project portfolio overview with charts and KPIs | RPT-01 to RPT-05 | 5 | 🔄 1 plan |
 | 9.1 | Reporting Dashboard Gap Closure (INSERTED) | Close v1.4 dashboard requirement gaps and verify | RPT-01 to RPT-05 | 4 | 📋 Planned |
 | 10 | Notifications | In-app and email notifications system | NOTIF-01 to NOTIF-08 | 8 | 🔄 3 plans |
-| 10.1 | Notifications E2E (INSERTED) | Implement notifications end-to-end (DB, UI, email, triggers) | NOTIF-01 to NOTIF-04, NOTIF-06 to NOTIF-08 | 4 | 📋 Planned |
-| 11 | Export | CSV/Excel export for reports and data | EXP-01 to EXP-07 | 7 | 🔄 In Progress |
-| 11.1 | Export CSV/Excel E2E (INSERTED) | Implement export end-to-end (service, API, admin UI) | EXP-01 to EXP-07 | 4 | 📋 Planned |
-| 12 | Import | CSV import for projects, materials, vendors | IMP-01 to IMP-08 | 8 | 🔄 4 plans |
-| 12.1 | Import CSV E2E (INSERTED) | Implement import end-to-end (preview, commit, rollback) | IMP-01 to IMP-08 | 4 | 📋 Planned |
-
----
-
-## Phase 9: Reporting Dashboard
-
-**Goal**: Multi-project portfolio overview with charts and KPIs
-
-**Requirements**: RPT-01 to RPT-05
-
----
-
-## Phase 9.1: Reporting Dashboard Gap Closure (INSERTED)
-
-**Goal**: Close v1.4 dashboard requirement gaps (charts + financial summary + KPI widgets) and add verification evidence
-
-**Requirements**: RPT-01 to RPT-05
-
-**Gap Closure**: Closes gaps from `.planning/v1.4-MILESTONE-AUDIT.md`
-
----
-
-## Phase 10: Notifications
-
-**Goal**: In-app and email notifications system
-
-**Requirements**: NOTIF-01 to NOTIF-08
+| 10.1 | Notifications E2E (INSERTED) | Implement notifications end-to-end (DB, UI, email, triggers) | NOTIF-01 to NOTIF-04, NOTIF-06 to NOTIF-08 | 4 | 📋 3 plans |
 
 ---
 
@@ -64,6 +34,11 @@
 **Requirements**: NOTIF-01 to NOTIF-04, NOTIF-06 to NOTIF-08
 
 **Gap Closure**: Closes gaps from `.planning/v1.4-MILESTONE-AUDIT.md` (NOTIF-05 remains future)
+
+**Plans:**
+- [ ] 10.1-01-PLAN.md — Notification infrastructure (migration, model, service)
+- [ ] 10.1-02-PLAN.md — Notification UI (bell component, email)
+- [ ] 10.1-03-PLAN.md — Event wiring and user preferences
 
 ---
 
