@@ -97,33 +97,33 @@
             <div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-8">
                 <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
                     <div class="text-sm text-slate-500">Total Projects</div>
-                    <div class="mt-2 text-2xl font-semibold">{{ number_format((float) ($summary['total_projects'] ?? 0), 0, '.', ',') }}</div>
+                    <div class="mt-2 text-2xl font-semibold">{{ number_format((float) ($summary['total_projects'] ?? 0), 0, ',', '.') }}</div>
                 </div>
                 <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
                     <div class="text-sm text-slate-500">Active Projects</div>
-                    <div class="mt-2 text-2xl font-semibold">{{ number_format((float) ($summary['active_projects'] ?? 0), 0, '.', ',') }}</div>
+                    <div class="mt-2 text-2xl font-semibold">{{ number_format((float) ($summary['active_projects'] ?? 0), 0, ',', '.') }}</div>
                 </div>
                 <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
                     <div class="text-sm text-slate-500">Completed Projects</div>
-                    <div class="mt-2 text-2xl font-semibold">{{ number_format((float) ($summary['completed_projects'] ?? 0), 0, '.', ',') }}</div>
+                    <div class="mt-2 text-2xl font-semibold">{{ number_format((float) ($summary['completed_projects'] ?? 0), 0, ',', '.') }}</div>
                 </div>
                 <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
                     <div class="text-sm text-slate-500">Total Budget</div>
-                    <div class="mt-2 text-2xl font-semibold">{{ number_format((float) ($summary['total_budget'] ?? 0), 2, '.', ',') }}</div>
+                    <div class="mt-2 text-2xl font-semibold">{{ number_format((float) ($summary['total_budget'] ?? 0), 2, ',', '.') }}</div>
                 </div>
                 <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
                     <div class="text-sm text-slate-500">Total Cost</div>
-                    <div class="mt-2 text-2xl font-semibold">{{ number_format((float) ($summary['total_actual_cost'] ?? 0), 2, '.', ',') }}</div>
+                    <div class="mt-2 text-2xl font-semibold">{{ number_format((float) ($summary['total_actual_cost'] ?? 0), 2, ',', '.') }}</div>
                 </div>
 
                 <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
                     <div class="text-sm text-slate-500">Average Progress</div>
-                    <div class="mt-2 text-2xl font-semibold">{{ number_format((float) ($summary['average_progress'] ?? 0), 2, '.', ',') }}%</div>
+                    <div class="mt-2 text-2xl font-semibold">{{ number_format((float) ($summary['average_progress'] ?? 0), 2, ',', '.') }}%</div>
                 </div>
 
                 <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
                     <div class="text-sm text-slate-500">Average SPI</div>
-                    <div class="mt-2 text-2xl font-semibold">{{ number_format((float) ($summary['average_spi'] ?? 0), 4, '.', ',') }}</div>
+                    <div class="mt-2 text-2xl font-semibold">{{ number_format((float) ($summary['average_spi'] ?? 0), 4, ',', '.') }}</div>
                     <div class="mt-2 text-xs font-semibold uppercase tracking-wide {{ ($summary['average_spi_label'] ?? 'Healthy') === 'Critical' ? 'text-rose-600' : (($summary['average_spi_label'] ?? 'Healthy') === 'Warning' ? 'text-amber-600' : 'text-emerald-600') }}">
                         {{ $summary['average_spi_label'] ?? 'Healthy' }}
                     </div>
@@ -135,9 +135,45 @@
                         @if (($summary['average_cpi'] ?? null) === null)
                             <span class="text-slate-500">No cost data</span>
                         @else
-                            {{ number_format((float) $summary['average_cpi'], 4, '.', ',') }}
+                            {{ number_format((float) $summary['average_cpi'], 4, ',', '.') }}
                         @endif
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-6 rounded-2xl border border-slate-200 bg-white p-5">
+            <h2 class="text-lg font-semibold">Financial Summary</h2>
+            <div class="mt-4 grid gap-4 sm:grid-cols-3">
+                <div class="rounded-xl bg-slate-50 px-4 py-3">
+                    <div class="text-xs uppercase tracking-wide text-slate-500">Total Revenue</div>
+                    <div class="mt-1 text-xl font-semibold text-slate-700">{{ number_format((float) ($financialSummary['total_revenue'] ?? 0), 2, ',', '.') }}</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 px-4 py-3">
+                    <div class="text-xs uppercase tracking-wide text-slate-500">Total Expenses</div>
+                    <div class="mt-1 text-xl font-semibold text-slate-700">{{ number_format((float) ($financialSummary['total_expenses'] ?? 0), 2, ',', '.') }}</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 px-4 py-3">
+                    <div class="text-xs uppercase tracking-wide text-slate-500">Profit Margin</div>
+                    <div class="mt-1 text-xl font-semibold text-slate-700">{{ number_format((float) ($financialSummary['profit_margin'] ?? 0), 2, ',', '.') }}%</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-6 rounded-2xl border border-slate-200 bg-white p-5">
+            <h2 class="text-lg font-semibold">KPI Widgets</h2>
+            <div class="mt-4 grid gap-4 sm:grid-cols-3">
+                <div class="rounded-xl bg-slate-50 px-4 py-3">
+                    <div class="text-xs uppercase tracking-wide text-slate-500">Projects On Track</div>
+                    <div class="mt-1 text-xl font-semibold text-slate-700">{{ number_format((float) ($kpiWidgets['projects_on_track'] ?? 0), 0, ',', '.') }}</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 px-4 py-3">
+                    <div class="text-xs uppercase tracking-wide text-slate-500">Overdue Daily Reports</div>
+                    <div class="mt-1 text-xl font-semibold text-slate-700">{{ number_format((float) ($kpiWidgets['overdue_daily_reports'] ?? 0), 0, ',', '.') }}</div>
+                </div>
+                <div class="rounded-xl bg-slate-50 px-4 py-3">
+                    <div class="text-xs uppercase tracking-wide text-slate-500">Budget Variance</div>
+                    <div class="mt-1 text-xl font-semibold text-slate-700">{{ number_format((float) ($kpiWidgets['budget_variance'] ?? 0), 2, ',', '.') }}%</div>
                 </div>
             </div>
         </section>
@@ -156,7 +192,7 @@
                     </div>
                     <div>
                         <div class="text-xs uppercase tracking-wide text-slate-500">SPI</div>
-                        <div class="font-semibold">{{ number_format((float) ($mostCriticalProject['spi'] ?? 0), 4, '.', ',') }}</div>
+                        <div class="font-semibold">{{ number_format((float) ($mostCriticalProject['spi'] ?? 0), 4, ',', '.') }}</div>
                     </div>
                     <div>
                         <div class="text-xs uppercase tracking-wide text-slate-500">Status</div>
@@ -183,7 +219,7 @@
                 </div>
                 <div>
                     <div class="text-xs uppercase tracking-wide text-slate-500">Avg SPI</div>
-                    <div class="text-xl font-semibold">{{ number_format((float) ($portfolioHealth['avg_spi'] ?? 0), 4, '.', ',') }}</div>
+                    <div class="text-xl font-semibold">{{ number_format((float) ($portfolioHealth['avg_spi'] ?? 0), 4, ',', '.') }}</div>
                 </div>
             </div>
             <p class="mt-3 text-sm text-slate-600">{{ $portfolioHealth['message'] ?? 'Portfolio health summary is unavailable.' }}</p>
@@ -209,15 +245,15 @@
             <div class="mt-3 grid gap-3 sm:grid-cols-3">
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
                     <div class="text-xs uppercase tracking-wide text-slate-500">Danger Projects</div>
-                    <div class="mt-1 text-xl font-semibold {{ $dangerClass }}>{{ $dangerArrow }} {{ number_format((float) $dangerChange, 0, '.', ',') }}</div>
+                    <div class="mt-1 text-xl font-semibold {{ $dangerClass }}">{{ $dangerArrow }} {{ number_format((float) $dangerChange, 0, ',', '.') }}</div>
                 </div>
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
                     <div class="text-xs uppercase tracking-wide text-slate-500">Average SPI</div>
-                    <div class="mt-1 text-xl font-semibold {{ $spiClass }}>{{ $spiArrow }} {{ number_format($spiChange, 4, '.', ',') }}</div>
+                    <div class="mt-1 text-xl font-semibold {{ $spiClass }}">{{ $spiArrow }} {{ number_format($spiChange, 4, ',', '.') }}</div>
                 </div>
                 <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
                     <div class="text-xs uppercase tracking-wide text-slate-500">Average Progress</div>
-                    <div class="mt-1 text-xl font-semibold {{ $progressClass }}>{{ $progressArrow }} {{ number_format($progressChange, 2, '.', ',') }}%</div>
+                    <div class="mt-1 text-xl font-semibold {{ $progressClass }}">{{ $progressArrow }} {{ number_format($progressChange, 2, ',', '.') }}%</div>
                 </div>
             </div>
 
@@ -232,9 +268,27 @@
                 @foreach (['not_started' => 'Not Started', 'excellent' => 'Excellent', 'warning' => 'Warning', 'danger' => 'Danger'] as $key => $label)
                     <div class="rounded-2xl p-5 ring-1 {{ $healthColors[$key] }}">
                         <div class="text-sm font-medium">{{ $label }}</div>
-                        <div class="mt-2 text-2xl font-semibold">{{ number_format((float) ($health[$key] ?? 0), 0, '.', ',') }}</div>
+                        <div class="mt-2 text-2xl font-semibold">{{ number_format((float) ($health[$key] ?? 0), 0, ',', '.') }}</div>
                     </div>
                 @endforeach
+            </div>
+        </section>
+
+        <section class="mb-6 rounded-2xl border border-slate-200 bg-white p-5">
+            <h2 class="text-lg font-semibold">Project Status</h2>
+            <div class="mt-4 grid gap-4 lg:grid-cols-2">
+                <div class="rounded-xl bg-slate-50 p-4">
+                    <div class="text-sm font-semibold text-slate-700">Status Distribution</div>
+                    <div class="mt-3">
+                        <canvas id="project-status-chart" height="160"></canvas>
+                    </div>
+                </div>
+                <div class="rounded-xl bg-slate-50 p-4">
+                    <div class="text-sm font-semibold text-slate-700">Resource Utilization</div>
+                    <div class="mt-3">
+                        <canvas id="resource-utilization-chart" height="160"></canvas>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -255,7 +309,7 @@
                         <div class="flex items-center justify-between gap-2">
                             <div>
                                 <a class="font-medium text-sky-700 hover:underline" href="{{ route('admin.projects.dashboard', ['project' => $riskProject['project_id']]) }}">{{ $riskProject['project_name'] ?? 'Unnamed Project' }}</a>
-                                <div class="text-xs text-slate-500">SPI {{ number_format((float) ($riskProject['spi'] ?? 0), 4, '.', ',') }} · {{ strtoupper((string) ($riskProject['status'] ?? 'in_progress')) }}</div>
+                                <div class="text-xs text-slate-500">SPI {{ number_format((float) ($riskProject['spi'] ?? 0), 4, ',', '.') }} · {{ strtoupper((string) ($riskProject['status'] ?? 'in_progress')) }}</div>
                                 @if (!empty($riskProject['recommendations'][0] ?? null))
                                     <div class="mt-1 text-xs text-slate-600">Recommendation: {{ $riskProject['recommendations'][0] }}</div>
                                 @endif
@@ -284,7 +338,7 @@
                                 <div class="mt-1 text-xs text-slate-600">{{ (string) ($priorityProject['top_recommendation'] ?? 'No recommendation available.') }}</div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-semibold text-slate-700">Priority {{ number_format((float) ($priorityProject['priority_score'] ?? 0), 2, '.', ',') }}</div>
+                                <div class="text-sm font-semibold text-slate-700">Priority {{ number_format((float) ($priorityProject['priority_score'] ?? 0), 2, ',', '.') }}</div>
                             </div>
                         </div>
                     </div>
@@ -357,13 +411,13 @@
                                         {{ $projectName }}
                                     </a>
                                 </td>
-                                <td class="px-4 py-3 text-slate-700">{{ number_format((float) ($project['progress_percent'] ?? 0), 2, '.', ',') }}%</td>
-                                <td class="px-4 py-3 text-slate-700">{{ number_format((float) ($project['spi'] ?? 0), 4, '.', ',') }}</td>
+                                <td class="px-4 py-3 text-slate-700">{{ number_format((float) ($project['progress_percent'] ?? 0), 2, ',', '.') }}%</td>
+                                <td class="px-4 py-3 text-slate-700">{{ number_format((float) ($project['spi'] ?? 0), 4, ',', '.') }}</td>
                                 <td class="px-4 py-3 text-slate-700">
                                     @if (($project['cpi'] ?? null) === null)
                                         <span class="text-slate-500">{{ $project['cpi_label'] ?? 'No cost data' }}</span>
                                     @else
-                                        {{ number_format((float) $project['cpi'], 4, '.', ',') }}
+                                        {{ number_format((float) $project['cpi'], 4, ',', '.') }}
                                     @endif
                                 </td>
                                 <td class="px-4 py-3 text-slate-700">{{ strtoupper((string) ($project['status'] ?? 'active')) }}</td>
@@ -420,5 +474,85 @@
                 </table>
             </div>
         </section>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const status = @json($statusDistribution);
+                const resources = @json($resourceUtilization);
+
+                const statusCanvas = document.getElementById('project-status-chart');
+                if (statusCanvas && window.Chart) {
+                    const labels = Array.isArray(status?.labels) && status.labels.length > 0
+                        ? status.labels
+                        : ['Aktif', 'Selesai', 'On Hold'];
+
+                    const values = [
+                        Number(status?.data?.active ?? 0),
+                        Number(status?.data?.completed ?? 0),
+                        Number(status?.data?.on_hold ?? 0),
+                    ];
+
+                    new Chart(statusCanvas.getContext('2d'), {
+                        type: 'doughnut',
+                        data: {
+                            labels,
+                            datasets: [
+                                {
+                                    data: values,
+                                    backgroundColor: ['#0ea5e9', '#22c55e', '#f59e0b'],
+                                    borderWidth: 0,
+                                },
+                            ],
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    position: 'bottom',
+                                },
+                            },
+                        },
+                    });
+                }
+
+                const resourceCanvas = document.getElementById('resource-utilization-chart');
+                if (resourceCanvas && window.Chart) {
+                    const resourceLabels = ['Labor', 'Equipment', 'Material'];
+                    const resourceValues = [
+                        Number(resources?.labor_quantity ?? 0),
+                        Number(resources?.equipment_hm_used ?? 0),
+                        Number(resources?.material_quantity ?? 0),
+                    ];
+
+                    new Chart(resourceCanvas.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: resourceLabels,
+                            datasets: [
+                                {
+                                    label: `Last ${Number(resources?.period_days ?? 30)} days`,
+                                    data: resourceValues,
+                                    backgroundColor: ['#38bdf8', '#a78bfa', '#34d399'],
+                                },
+                            ],
+                        },
+                        options: {
+                            responsive: true,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                },
+                            },
+                            plugins: {
+                                legend: {
+                                    display: false,
+                                },
+                            },
+                        },
+                    });
+                }
+            });
+        </script>
     </div>
 @endsection

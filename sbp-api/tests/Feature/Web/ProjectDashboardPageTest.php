@@ -6,6 +6,8 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Spatie\Permission\PermissionRegistrar;
+use Spatie\Permission\Models\Permission;
 use Tests\TestCase;
 
 class ProjectDashboardPageTest extends TestCase
@@ -14,6 +16,7 @@ class ProjectDashboardPageTest extends TestCase
 
     public function test_portfolio_dashboard_page_renders(): void
     {
+        $this->actingAsUserWithPermissions(['dashboard.view']);
         $this->createProject('Portfolio Project Seed');
 
         $response = $this->get('/admin/dashboard');
@@ -23,6 +26,7 @@ class ProjectDashboardPageTest extends TestCase
 
     public function test_portfolio_dashboard_page_contains_expected_sections_and_project_link(): void
     {
+        $this->actingAsUserWithPermissions(['dashboard.view']);
         $projectId = $this->createProject('Portfolio Dashboard Project Alpha');
 
         $response = $this->get('/admin/dashboard');
@@ -65,12 +69,21 @@ class ProjectDashboardPageTest extends TestCase
             ->assertSee('Average Progress', false)
             ->assertSee('Export Portfolio PDF', false)
             ->assertSee(route('admin.dashboard.pdf'), false)
+            ->assertSee('https://cdn.jsdelivr.net/npm/chart.js', false)
+            ->assertSee('project-status-chart', false)
+            ->assertSee('resource-utilization-chart', false)
+            ->assertSee('Financial Summary', false)
+            ->assertSee('KPI Widgets', false)
+            ->assertSee('Projects On Track', false)
+            ->assertSee('Overdue Daily Reports', false)
+            ->assertSee('Budget Variance', false)
             ->assertSee('Portfolio Dashboard Project Alpha', false)
             ->assertSee(route('admin.projects.dashboard', ['project' => $projectId]), false);
     }
 
     public function test_portfolio_dashboard_pdf_export_returns_downloadable_pdf(): void
     {
+        $this->actingAsUserWithPermissions(['reports.export']);
         $this->createProject('Portfolio Dashboard PDF Project');
 
         $response = $this->post('/admin/dashboard/pdf');
@@ -82,6 +95,7 @@ class ProjectDashboardPageTest extends TestCase
 
     public function test_portfolio_dashboard_page_can_filter_danger_projects(): void
     {
+        $this->actingAsUserWithPermissions(['dashboard.view']);
         $response = $this->get('/admin/dashboard?filter=danger');
 
         $response->assertOk()
@@ -91,6 +105,7 @@ class ProjectDashboardPageTest extends TestCase
 
     public function test_weekly_portfolio_report_page_renders_with_expected_sections(): void
     {
+        $this->actingAsUserWithPermissions(['reports.view']);
         $this->createProject('Weekly Portfolio Report Project');
 
         $response = $this->get('/admin/reports/weekly-portfolio?week=current');
@@ -109,6 +124,7 @@ class ProjectDashboardPageTest extends TestCase
 
     public function test_weekly_portfolio_report_pdf_export_returns_downloadable_pdf(): void
     {
+        $this->actingAsUserWithPermissions(['reports.export']);
         $this->createProject('Weekly Portfolio PDF Project');
 
         $response = $this->get('/admin/reports/weekly-portfolio/pdf?week=previous');
@@ -120,6 +136,7 @@ class ProjectDashboardPageTest extends TestCase
 
     public function test_project_dashboard_page_renders(): void
     {
+        $this->actingAsUserWithPermissions(['projects.view']);
         $projectId = $this->createProject();
 
         $response = $this->get("/admin/projects/{$projectId}/dashboard");
@@ -129,6 +146,7 @@ class ProjectDashboardPageTest extends TestCase
 
     public function test_project_dashboard_page_contains_expected_sections_and_api_urls(): void
     {
+        $this->actingAsUserWithPermissions(['projects.view']);
         $projectId = $this->createProject('Dashboard Project Alpha');
 
         $response = $this->get("/admin/projects/{$projectId}/dashboard");
@@ -165,6 +183,7 @@ class ProjectDashboardPageTest extends TestCase
 
     public function test_project_dashboard_pdf_export_returns_downloadable_pdf(): void
     {
+        $this->actingAsUserWithPermissions(['projects.view']);
         $projectId = $this->createProject('Dashboard PDF Export Project');
 
         $response = $this->get("/admin/projects/{$projectId}/dashboard/pdf");
@@ -176,6 +195,7 @@ class ProjectDashboardPageTest extends TestCase
 
     public function test_project_dashboard_pdf_export_accepts_posted_chart_image_and_logo_inputs(): void
     {
+        $this->actingAsUserWithPermissions(['projects.view']);
         $projectId = $this->createProject('Dashboard PDF Export With Charts');
 
         $tinyPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAoMBgR1fJcYAAAAASUVORK5CYII=';
@@ -209,5 +229,29 @@ class ProjectDashboardPageTest extends TestCase
         ]);
 
         return $projectId;
+    }
+
+    /**
+     * @param array<int, string> $permissions
+     */
+    private function actingAsUserWithPermissions(array $permissions): User
+    {
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+
+        foreach ($permissions as $permission) {
+            Permission::findOrCreate($permission, 'web');
+        }
+
+        $user = User::query()->create([
+            'name' => 'Web Permission Tester',
+            'email' => sprintf('web-permissions-%s@example.com', Str::uuid()->toString()),
+            'password' => 'secret123',
+        ]);
+
+        $user->givePermissionTo($permissions);
+
+        $this->actingAs($user);
+
+        return $user;
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Domain\Master\Services\PortfolioDashboardReportingService;
 use App\Domain\Master\Services\PortfolioDashboardService;
 use App\Domain\Master\Services\PortfolioSummaryService;
 use App\Http\Controllers\Controller;
@@ -16,12 +17,14 @@ class ProjectDashboardPageController extends Controller
     public function index(
         Request $request,
         PortfolioDashboardService $portfolioDashboardService,
+        PortfolioDashboardReportingService $portfolioDashboardReportingService,
         PortfolioSummaryService $portfolioSummaryService,
     ): View
     {
         $viewData = $this->buildPortfolioViewData(
             request: $request,
             portfolioDashboardService: $portfolioDashboardService,
+            portfolioDashboardReportingService: $portfolioDashboardReportingService,
             portfolioSummaryService: $portfolioSummaryService,
         );
 
@@ -31,11 +34,13 @@ class ProjectDashboardPageController extends Controller
     public function exportPdf(
         Request $request,
         PortfolioDashboardService $portfolioDashboardService,
+        PortfolioDashboardReportingService $portfolioDashboardReportingService,
         PortfolioSummaryService $portfolioSummaryService,
     ): Response {
         $viewData = $this->buildPortfolioViewData(
             request: $request,
             portfolioDashboardService: $portfolioDashboardService,
+            portfolioDashboardReportingService: $portfolioDashboardReportingService,
             portfolioSummaryService: $portfolioSummaryService,
         );
 
@@ -54,9 +59,11 @@ class ProjectDashboardPageController extends Controller
     private function buildPortfolioViewData(
         Request $request,
         PortfolioDashboardService $portfolioDashboardService,
+        PortfolioDashboardReportingService $portfolioDashboardReportingService,
         PortfolioSummaryService $portfolioSummaryService,
     ): array {
         $portfolio = $portfolioDashboardService->getPortfolioDashboard();
+        $reporting = $portfolioDashboardReportingService->build($portfolio);
         $projects = is_array($portfolio['projects'] ?? null) ? $portfolio['projects'] : [];
         $selectedFilter = (string) $request->query('filter', 'all');
 
@@ -164,7 +171,7 @@ class ProjectDashboardPageController extends Controller
                 'title' => (string) $alert->title,
                 'message' => (string) $alert->message,
                 'metadata' => $alert->metadata,
-                'detected_at' => $alert->detected_at?->format('d mmmm Y H:i'),
+                'detected_at' => $alert->detected_at?->locale('id')->translatedFormat('d F Y H:i'),
                 'is_read' => (bool) $alert->is_read,
             ])
             ->all();
@@ -172,6 +179,13 @@ class ProjectDashboardPageController extends Controller
         $unreadAlertCount = \App\Domain\Master\Models\Alert::query()
             ->where('is_read', false)
             ->count();
+
+        $healthColors = [
+            'not_started' => 'bg-slate-50 text-slate-700 ring-slate-200',
+            'excellent' => 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+            'warning' => 'bg-amber-50 text-amber-700 ring-amber-200',
+            'danger' => 'bg-rose-50 text-rose-700 ring-rose-200',
+        ];
 
         return [
             'summary' => $summary,
@@ -187,6 +201,11 @@ class ProjectDashboardPageController extends Controller
             'portfolioExecutiveSummary' => $portfolioExecutiveSummary,
             'alerts' => $alerts,
             'unreadAlertCount' => $unreadAlertCount,
+            'healthColors' => $healthColors,
+            'statusDistribution' => $reporting['statusDistribution'] ?? ['labels' => [], 'data' => ['active' => 0, 'completed' => 0, 'on_hold' => 0]],
+            'resourceUtilization' => $reporting['resourceUtilization'] ?? ['period_days' => 30, 'labor_quantity' => 0, 'equipment_hm_used' => 0, 'material_quantity' => 0],
+            'financialSummary' => $reporting['financialSummary'] ?? ['total_revenue' => 0, 'total_expenses' => 0, 'profit_margin' => 0],
+            'kpiWidgets' => $reporting['kpiWidgets'] ?? ['projects_on_track' => 0, 'overdue_daily_reports' => 0, 'budget_variance' => 0],
         ];
     }
 }
