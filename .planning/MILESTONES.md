@@ -1,5 +1,20 @@
 # Milestones
 
+## v1.7 Procurement & Purchasing (Shipped: 20 April 2026)
+
+**Phases completed:** 4 phases, 12 plans
+
+**Key accomplishments:**
+
+- Phase 20: Purchase Requisition Foundation implemented dengan workflow draft, submit, approve, reject
+- Phase 21: Purchase Order Management implemented dari PR approved dengan kontrol quantity
+- Phase 22: Goods Receipt + stock integration implemented secara transaksional dengan rollback teruji
+- Phase 23: Procurement admin UI untuk PR/PO/GR dan audit linkage ke stock mutation tersedia
+- Filter operasional (`status`, `project`, `vendor`, `date range`) reusable lintas halaman procurement
+- Regression test procurement untuk PR/PO/GR lulus; web UI test masih terdampak issue permission Blade cache environment
+
+---
+
 ## v1.3 Webhook/Events (Shipped: 18 April 2026)
 
 **Phases completed:** 1 phase, 4 plans

@@ -8,49 +8,53 @@ SBP ERP is a construction project management ERP system built with Laravel 13 an
 
 Enable construction companies to manage projects end-to-end with integrated financial tracking, daily reporting, and budget management in a single system.
 
-## Current Milestone: v1.4 Data Management
+## Current Milestone Status
 
-**Goal:** Multi-project reporting, notifications (in-app + email), CSV/Excel export, CSV import
+**Last shipped milestone:** v1.7 Procurement & Purchasing (20 April 2026)
 
-**Target features:**
-- Reporting Dashboard: Portfolio overview, charts, KPIs across projects
-- Notifications: In-app bell icon notifications + email notifications
-- Export: CSV/Excel export for reports and data
-- Import: CSV import for projects, materials, vendors
+**Current focus:** Menyiapkan scope milestone berikutnya setelah procurement foundation stabil.
 
 ## Requirements
 
 ### Validated
 
-- ✓ User authentication (API + Web) — existing
-- ✓ Project CRUD with setup wizard — existing
-- ✓ Role-based permissions (Spatie) — existing
-- ✓ Daily report management — existing
-- ✓ Financial journal entries with balance validation — existing
-- ✓ RAP (Rencana Anggaran Proyek) management — existing
-- ✓ Dashboard services (portfolio, project risk scoring) — existing
-- ✓ PDF report generation (dompdf) — existing
-- ✓ Approval workflow infrastructure — existing
-- ✓ Authorization fixes (policy on Admin ProjectController, is_active checks) — v1.0
-- ✓ Validation completeness (StoreProjectRequest, dashboard error handling) — v1.0
-- ✓ Performance optimization (database indexes, eager loading) — v1.0
-- ✓ Test coverage for core services — v1.0
-- ✓ Code quality improvements — v1.0
-- ✓ Audit trail for project changes (ActivityLog + AuditObserver) — v1.1
-- ✓ API Versioning — v1.2
-- ✓ Webhook/Event system — v1.3
-- ✓ Multi-project reporting dashboards — v1.4
-- ✓ Notifications (in-app + email) — v1.4
-- ✓ Export (CSV/Excel) — v1.4
-- ✓ Import Data — v1.4
+- [x] User authentication (API + Web) - existing
+- [x] Project CRUD with setup wizard - existing
+- [x] Role-based permissions (Spatie) - existing
+- [x] Daily report management - existing
+- [x] Financial journal entries with balance validation - existing
+- [x] RAP (Rencana Anggaran Proyek) management - existing
+- [x] Dashboard services (portfolio, project risk scoring) - existing
+- [x] PDF report generation (dompdf) - existing
+- [x] Approval workflow infrastructure - existing
+- [x] Authorization fixes (policy on Admin ProjectController, is_active checks) - v1.0
+- [x] Validation completeness (StoreProjectRequest, dashboard error handling) - v1.0
+- [x] Performance optimization (database indexes, eager loading) - v1.0
+- [x] Test coverage for core services - v1.0
+- [x] Code quality improvements - v1.0
+- [x] Audit trail for project changes (ActivityLog + AuditObserver) - v1.1
+- [x] API Versioning - v1.2
+- [x] Webhook/Event system - v1.3
+- [x] Multi-project reporting dashboards - v1.4
+- [x] Notifications (in-app + email) - v1.4
+- [x] Export (CSV/Excel) - v1.4
+- [x] Import Data - v1.4
+- [x] User, team, permission, dan activity management - v1.5
+- [x] Procurement workflow material proyek dari PR -> PO -> goods receipt - v1.7
+- [x] Approval pengadaan berbasis akses proyek dan role - v1.7
+- [x] Integrasi penerimaan barang ke stok secara transaksional dan audit-friendly - v1.7
 
 ### Active
 
+- Integrasi invoice pembelian dan hutang dagang (three-way matching PO/receipt/invoice)
+- Procurement non-material (jasa/peralatan) setelah alur material stabil
+- Monitoring operasional procurement (aging PR/PO, lead time vendor, alert bottleneck)
+
 ### Out of Scope
 
-- Multi-tenant functionality — not in current architecture
-- Real-time collaboration features — not implemented
-- Mobile app — separate sbp-mobile exists but not integrated
+- Multi-tenant functionality - not in current architecture
+- Real-time collaboration features - not implemented
+- Mobile app - separate sbp-mobile exists but not integrated
 
 ## Context
 
@@ -66,40 +70,51 @@ Enable construction companies to manage projects end-to-end with integrated fina
 - 6 bounded contexts: Approval, DailyReport, Finance, Inventory, Master, RAP
 - UUID primary keys on all models
 - Transactional writes with balance validation for journals
-- Test infrastructure in place for AutoJournalService, ApprovalFlow, ProjectPolicy
+- Stock and stock mutation foundations already exist in Inventory domain
+- Test infrastructure in place for critical service and feature coverage
+
+**v1.5 Completed:**
+- User management, team management, permission matrix, dan user activity log
+- Field is_active, last_login, invited_by, dan preferences pada user
+- Team-user dan project-team relationship siap dipakai untuk pembatasan procurement
+
+**v1.7 Completed:**
+- Workflow procurement end-to-end untuk material: PR -> PO -> goods receipt
+- Integrasi goods receipt ke stock + stock mutation secara transaksional
+- UI admin procurement berbasis Blade untuk daftar/detail PR, PO, GR
+- Filter operasional (`status`, `project`, `vendor`, `date range`) dan timeline audit linkage
+- Catatan environment: test web procurement masih terdampak issue permission Blade cache rename
+
+**v1.4 Completed:**
+- Reporting dashboard gap closure, notifications, export, dan import end-to-end
+- Data management workflows untuk operasi admin sudah tersedia
 
 **v1.3 Completed:**
-- Webhook/event system implemented (9 event classes)
+- Webhook/event system implemented
 - WebhookDispatcherService with queue dispatch
-- Webhook configuration via API and admin UI (Livewire)
-- DeliverWebhookJob with retry logic (3 attempts, exponential backoff)
-- HMAC-SHA256 signature verification
 - Delivery logging and status tracking
 
 **v1.2 Completed:**
 - API versioning implemented (/api/v1/, /api/v2/ route groups)
 - ResolveApiVersion middleware for version detection
-- AddDeprecationHeaders middleware (RFC 8594 compliant)
-- Rate limiting per version (v1: 60/min, v2: 120/min)
-- Version documentation endpoints
+- AddDeprecationHeaders middleware
 
 **v1.1 Completed:**
-- Audit trail implemented (ActivityLog extended with old/new values)
-- AuditObserver created for automatic logging on 6 entities
-- API endpoints for audit history (/api/audit-logs)
-- Admin UI for viewing audit logs
+- Audit trail implemented
+- AuditObserver created for automatic logging on key entities
+- API endpoints and admin UI for audit logs
 
 **v1.0 Completed:**
-- Authorization gaps addressed (policy enabled, ownership validation added)
-- Security hardening (is_active checks, Sanctum token config)
-- Validation completeness (request rules, error responses)
-- Performance optimization (indexes, eager loading)
+- Authorization gaps addressed
+- Security hardening
+- Validation completeness
+- Performance optimization
 - Test coverage for critical paths
 - Code quality improvements
 
 ## Constraints
 
-- **Stack**: Laravel 13 + Livewire + Blade — do not change without strong rationale
+- **Stack**: Laravel 13 + Livewire + Blade - do not change without strong rationale
 - **Database**: PostgreSQL required for production, UUID primary keys mandatory
 - **Transactions**: All financial writes must be transactional with balance validation
 - **Authorization**: Must use Spatie permissions + ProjectAuthorization trait
@@ -108,30 +123,32 @@ Enable construction companies to manage projects end-to-end with integrated fina
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| DDD structure | Clear bounded contexts for construction domain | ✓ Good |
-| UUID primary keys | Consistent IDs across distributed systems | ✓ Good |
-| Livewire for admin UI | Fast development, server-rendered | ✓ Good |
-| Journal balance validation | Critical for financial integrity | ✓ Good |
-| Single-phase-per-milestone | Simpler execution, clearer ownership | ✓ Good |
-| gsd-tools for milestone management | Automated archiving and ROADMAP updates | ✓ Good |
+| DDD structure | Clear bounded contexts for construction domain | Good |
+| UUID primary keys | Consistent IDs across distributed systems | Good |
+| Livewire for admin UI | Fast development, server-rendered | Good |
+| Journal balance validation | Critical for financial integrity | Good |
+| Procurement masuk setelah user/team foundation | Approval dan otorisasi proyek sudah siap dipakai ulang | Good |
+| Gunakan inventory domain yang sudah ada | Mengurangi duplikasi logika stok dan mutasi | Good |
+| Reuse service/action backend untuk aturan bisnis procurement | Menjaga controller tetap tipis dan rule tetap terpusat | Good |
+| Pengaitan audit linkage PR -> PO -> GR -> stock mutation di UI | Traceability operasional penting untuk pembelian proyek konstruksi | Good |
 
 ## Evolution
 
 This document evolves at phase transitions and milestone boundaries.
 
 **After each phase transition** (via `/gsd-transition`):
-1. Requirements invalidated? → Move to Out of Scope with reason
-2. Requirements validated? → Move to Validated with phase reference
-3. New requirements emerged? → Add to Active
-4. Decisions to log? → Add to Key Decisions
-5. "What This Is" still accurate? → Update if drifted
+1. Requirements invalidated? -> Move to Out of Scope with reason
+2. Requirements validated? -> Move to Validated with phase reference
+3. New requirements emerged? -> Add to Active
+4. Decisions to log? -> Add to Key Decisions
+5. "What This Is" still accurate? -> Update if drifted
 
 **After each milestone** (via `/gsd-complete-milestone`):
 1. Full review of all sections
-2. Core Value check — still the right priority?
-3. Audit Out of Scope — reasons still valid?
+2. Core Value check - still the right priority?
+3. Audit Out of Scope - reasons still valid?
 4. Update Context with current state
 
 ---
 
-*Last updated: 18 April 2026 after v1.4 milestone started*
+*Last updated: 20 April 2026 after v1.7 milestone completed*
