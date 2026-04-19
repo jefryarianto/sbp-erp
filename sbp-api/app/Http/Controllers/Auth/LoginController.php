@@ -25,10 +25,12 @@ class LoginController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            // Tentukan halaman default sesuai permission user
+            // Update last login timestamp
             $user = auth()->user();
+            $user->forceFill(['last_login' => now()])->save();
             
-            if ($user->can('dashboard.view')) {
+            // Tentukan halaman default sesuai permission user
+            if ($user->hasRole('super_admin') || $user->can('dashboard.view')) {
                 $defaultRoute = 'admin.dashboard';
             } elseif ($user->can('projects.view')) {
                 $defaultRoute = 'admin.projects.index';
