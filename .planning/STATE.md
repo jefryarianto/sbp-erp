@@ -47,6 +47,7 @@ See: .planning/PROJECT.md
 | 13 User Management | completed | v1.5 shipped |
 | 13-01 User Model Enhancements | completed | v1.5 in progress |
 | 14-01 Team Model | completed | Execute plan |
+| 14-02 Team CRUD Admin UI | completed | Execute plan |
 
 ## Key Context
 
