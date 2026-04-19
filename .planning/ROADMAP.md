@@ -103,6 +103,10 @@
 
 **Requirements**: USER-01 to USER-08
 
+**Plans:**
+- [ ] 13-01-PLAN.md — User model enhancements (migration, fields)
+- [ ] 13-02-PLAN.md — User CRUD with admin UI (controller, routes, views)
+
 ---
 
 ## Phase 14: Team/Group Management
