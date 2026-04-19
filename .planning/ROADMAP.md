@@ -7,6 +7,7 @@
 - ✅ **v1.2 API Versioning** — Phase 7 (shipped 18 April 2026)
 - ✅ **v1.3 Webhook/Events** — Phase 8 (shipped 18 April 2026)
 - ✅ **v1.4 Data Management** — Phases 9.1-12.1 (shipped 19 April 2026)
+- 🔄 **v1.5 User Management** — Phases 13-16 (in progress)
 
 ## Phase Summary
 
@@ -93,3 +94,35 @@
 
 *Roadmap updated: 19 April 2026 after Phase 12.1 planning*
 *Total: 16 phases, 89 requirements*
+
+---
+
+## Phase 13: User Management
+
+**Goal**: User CRUD, role assignment, team/group management
+
+**Requirements**: USER-01 to USER-08
+
+---
+
+## Phase 14: Team/Group Management
+
+**Goal**: Group users into teams, team-based permissions
+
+**Requirements**: TEAM-01 to TEAM-04
+
+---
+
+## Phase 15: Permission Matrix UI
+
+**Goal**: Admin UI for managing permissions
+
+**Requirements**: PERM-01 to PERM-05
+
+---
+
+## Phase 16: User Activity Log
+
+**Goal**: Track user login and activity
+
+**Requirements**: ACT-01 to ACT-04

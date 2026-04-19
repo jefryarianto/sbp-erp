@@ -1,9 +1,9 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.4
-milestone_name: Data Management
-status: completed
-last_updated: "2026-04-19T23:00:00.000Z"
+milestone: v1.5
+milestone_name: User Management
+status: in_progress
+last_updated: "2026-04-19T23:30:00.000Z"
 progress:
   total_phases: 16
   completed_phases: 12
