@@ -134,6 +134,28 @@ Route::middleware(['auth'])->group(function () {
             ->name('admin.alerts.unread-count');
     });
 
+    // Users - CRUD with authorization (requires admin role)
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/admin/users', [\App\Http\Controllers\Admin\UserController::class, 'index'])
+            ->name('admin.users.index');
+        Route::get('/admin/users/create', [\App\Http\Controllers\Admin\UserController::class, 'create'])
+            ->name('admin.users.create');
+        Route::post('/admin/users', [\App\Http\Controllers\Admin\UserController::class, 'store'])
+            ->name('admin.users.store');
+        Route::get('/admin/users/{user}', [\App\Http\Controllers\Admin\UserController::class, 'show'])
+            ->whereUuid('user')
+            ->name('admin.users.show');
+        Route::get('/admin/users/{user}/edit', [\App\Http\Controllers\Admin\UserController::class, 'edit'])
+            ->whereUuid('user')
+            ->name('admin.users.edit');
+        Route::put('/admin/users/{user}', [\App\Http\Controllers\Admin\UserController::class, 'update'])
+            ->whereUuid('user')
+            ->name('admin.users.update');
+        Route::delete('/admin/users/{user}', [\App\Http\Controllers\Admin\UserController::class, 'destroy'])
+            ->whereUuid('user')
+            ->name('admin.users.destroy');
+    });
+
     // Audit Logs - requires admin role
     Route::middleware('role:admin')->group(function () {
         Route::get('/admin/audit-logs', [AuditLogController::class, 'index'])
