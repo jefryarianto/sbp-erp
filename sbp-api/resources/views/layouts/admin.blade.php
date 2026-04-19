@@ -87,6 +87,11 @@
                     <div>
                         <h2 class="text-lg font-semibold text-gray-800">@yield('title', 'Dashboard')</h2>
                     </div>
+                    <div class="flex items-center space-x-4">
+                        @auth
+                            @livewire('notification-bell')
+                        @endauth
+                    </div>
                 </div>
             </header>
 
