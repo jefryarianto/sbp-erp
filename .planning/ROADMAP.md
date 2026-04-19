@@ -129,6 +129,9 @@
 
 **Requirements**: PERM-01 to PERM-05
 
+**Plans:**
+- [ ] 15-01-PLAN.md — Permission matrix UI (controller, view, routes)
+
 ---
 
 ## Phase 16: User Activity Log
