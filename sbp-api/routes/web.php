@@ -156,6 +156,14 @@ Route::middleware(['auth'])->group(function () {
         Route::delete('/admin/users/{user}', [\App\Http\Controllers\Admin\UserController::class, 'destroy'])
             ->whereUuid('user')
             ->name('admin.users.destroy');
+        
+        // Permission Matrix
+        Route::get('/admin/permissions/matrix', [\App\Http\Controllers\Admin\PermissionMatrixController::class, 'index'])
+            ->name('admin.permissions.matrix');
+        Route::post('/admin/permissions/update', [\App\Http\Controllers\Admin\PermissionMatrixController::class, 'update'])
+            ->name('admin.permissions.update');
+        Route::get('/admin/permissions/export', [\App\Http\Controllers\Admin\PermissionMatrixController::class, 'exportCsv'])
+            ->name('admin.permissions.export');
     });
 
     // Teams - CRUD with authorization (requires admin role)
