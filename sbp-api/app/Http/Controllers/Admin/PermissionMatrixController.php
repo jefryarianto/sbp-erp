@@ -54,9 +54,9 @@ class PermissionMatrixController extends Controller
             'permission_matrix_update',
             'permissions',
             $role->id,
-            "Update izin {$request->permission_name} untuk peran {$role->name}",
             ['permissions' => $oldPermissions],
-            ['permissions' => $newPermissions]
+            ['permissions' => $newPermissions],
+            "Update izin {$request->permission_name} untuk peran {$role->name}",
         );
 
         return response()->json([
