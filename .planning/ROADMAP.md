@@ -6,7 +6,7 @@
 - ✅ **v1.1 Audit Trail** — Phase 6 (shipped 18 April 2026)
 - ✅ **v1.2 API Versioning** — Phase 7 (shipped 18 April 2026)
 - ✅ **v1.3 Webhook/Events** — Phase 8 (shipped 18 April 2026)
-- 🔄 **v1.4 Data Management** — Phases 9-12 (in progress, includes inserted 9.1-12.1)
+- ✅ **v1.4 Data Management** — Phases 9.1-12.1 (shipped 19 April 2026)
 
 ## Phase Summary
 
@@ -20,10 +20,10 @@
 | 6 | Audit Trail Implementation | Implement audit logging for projects, daily reports, journals | AUDIT-01 to AUDIT-08 | 8 | ✅ Complete |
 | 7 | API Versioning | Add versioned API routes with backward compatibility | APIVER-01 to APIVER-12 | 12 | ✅ Complete |
 | 8 | Webhook/Events | Implement event system and webhook delivery | WH-01 to WH-15 | 15 | ✅ Complete |
-| 9 | Reporting Dashboard | Multi-project portfolio overview with charts and KPIs | RPT-01 to RPT-05 | 5 | 🔄 1 plan |
-| 9.1 | Reporting Dashboard Gap Closure (INSERTED) | Close v1.4 dashboard requirement gaps and verify | RPT-01 to RPT-05 | 4 | 📋 Planned |
-| 10 | Notifications | In-app and email notifications system | NOTIF-01 to NOTIF-08 | 8 | 🔄 3 plans |
-| 10.1 | Notifications E2E (INSERTED) | Implement notifications end-to-end (DB, UI, email, triggers) | NOTIF-01 to NOTIF-04, NOTIF-06 to NOTIF-08 | 4 | 📋 3 plans |
+| 9 | Reporting Dashboard | Multi-project portfolio overview with charts and KPIs | RPT-01 to RPT-05 | 5 | ✅ Complete |
+| 9.1 | Reporting Dashboard Gap Closure (INSERTED) | Close v1.4 dashboard requirement gaps and verify | RPT-01 to RPT-05 | 4 | ✅ Complete |
+| 10 | Notifications | In-app and email notifications system | NOTIF-01 to NOTIF-08 | 8 | ✅ Complete |
+| 10.1 | Notifications E2E (INSERTED) | Implement notifications end-to-end (DB, UI, email, triggers) | NOTIF-01 to NOTIF-04, NOTIF-06 to NOTIF-08 | 4 | ✅ Complete |
 
 ---
 
