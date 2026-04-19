@@ -131,4 +131,20 @@ class UserController extends Controller
         return redirect()->route('admin.users.index')
             ->with('success', 'Pengguna "' . $userName . '" berhasil dihapus.');
     }
+
+    public function toggleStatus(User $user)
+    {
+        // Prevent self-deactivation
+        if ($user->id === auth()->id()) {
+            return redirect()->route('admin.users.index')
+                ->with('error', 'Anda tidak dapat menonaktifkan akun sendiri.');
+        }
+
+        $user->update(['is_active' => !$user->is_active]);
+
+        $status = $user->is_active ? 'diaktifkan' : 'dinonaktifkan';
+
+        return redirect()->route('admin.users.index')
+            ->with('success', 'Pengguna "' . $user->name . '" berhasil ' . $status . '.');
+    }
 }

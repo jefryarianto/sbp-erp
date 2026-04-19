@@ -156,6 +156,9 @@ Route::middleware(['auth'])->group(function () {
         Route::delete('/admin/users/{user}', [\App\Http\Controllers\Admin\UserController::class, 'destroy'])
             ->whereUuid('user')
             ->name('admin.users.destroy');
+        Route::patch('/admin/users/{user}/toggle-status', [\App\Http\Controllers\Admin\UserController::class, 'toggleStatus'])
+            ->whereUuid('user')
+            ->name('admin.users.toggle-status');
         
         // Permission Matrix
         Route::get('/admin/permissions/matrix', [\App\Http\Controllers\Admin\PermissionMatrixController::class, 'index'])
