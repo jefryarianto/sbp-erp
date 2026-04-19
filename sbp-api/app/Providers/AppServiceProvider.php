@@ -8,6 +8,8 @@ use App\Domain\Master\Models\Material;
 use App\Domain\Master\Models\Project;
 use App\Domain\Master\Models\Vendor;
 use App\Domain\RAP\Models\RAPHeader;
+use App\Models\Team;
+use App\Models\User;
 use App\Models\Sanctum\PersonalAccessToken;
 use App\Observers\AuditObserver;
 use App\Observers\DailyReportObserver;
@@ -37,6 +39,30 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Sanctum::usePersonalAccessTokenModel(PersonalAccessToken::class);
+
+        // Super admin always bypasses ability checks, including permission middleware.
+        Gate::before(function (User $user): ?bool {
+            return $user->hasRole('super_admin') ? true : null;
+        });
+
+        // Team-based permission gates
+        Gate::define('team.view', function (User $user, Team $team): bool {
+            // Admins can view all teams
+            if ($user->hasRole(['super_admin', 'admin'])) {
+                return true;
+            }
+            // Team members can view their team
+            return $user->isTeamMember($team);
+        });
+
+        Gate::define('team.manage', function (User $user, Team $team): bool {
+            // Admins can manage all teams
+            if ($user->hasRole(['super_admin', 'admin'])) {
+                return true;
+            }
+            // Team leaders/admins can manage their team
+            return $user->canManageTeam($team);
+        });
 
         Gate::policy(Project::class, ProjectPolicy::class);
 
