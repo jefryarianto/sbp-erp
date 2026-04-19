@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
 use App\Http\Controllers\Admin\MaterialController;
 use App\Http\Controllers\Admin\VendorController;
 use App\Http\Controllers\Admin\ImportController;
+use App\Http\Controllers\Admin\TeamController;
+use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\Api\ExportController;
 use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
@@ -154,6 +156,44 @@ Route::middleware(['auth'])->group(function () {
         Route::delete('/admin/users/{user}', [\App\Http\Controllers\Admin\UserController::class, 'destroy'])
             ->whereUuid('user')
             ->name('admin.users.destroy');
+    });
+
+    // Teams - CRUD with authorization (requires admin role)
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/admin/teams', [TeamController::class, 'index'])
+            ->name('admin.teams.index');
+        Route::get('/admin/teams/create', [TeamController::class, 'create'])
+            ->name('admin.teams.create');
+        Route::post('/admin/teams', [TeamController::class, 'store'])
+            ->name('admin.teams.store');
+        Route::get('/admin/teams/{team}', [TeamController::class, 'show'])
+            ->whereUuid('team')
+            ->name('admin.teams.show');
+        Route::get('/admin/teams/{team}/edit', [TeamController::class, 'edit'])
+            ->whereUuid('team')
+            ->name('admin.teams.edit');
+        Route::put('/admin/teams/{team}', [TeamController::class, 'update'])
+            ->whereUuid('team')
+            ->name('admin.teams.update');
+        Route::delete('/admin/teams/{team}', [TeamController::class, 'destroy'])
+            ->whereUuid('team')
+            ->name('admin.teams.destroy');
+
+        // Team members management
+        Route::get('/admin/teams/{team}/members', [TeamMemberController::class, 'members'])
+            ->whereUuid('team')
+            ->name('admin.teams.members');
+        Route::post('/admin/teams/{team}/members', [TeamMemberController::class, 'addMember'])
+            ->whereUuid('team')
+            ->name('admin.teams.members.add');
+        Route::delete('/admin/teams/{team}/members/{user}', [TeamMemberController::class, 'removeMember'])
+            ->whereUuid(['team', 'user'])
+            ->name('admin.teams.members.remove');
+
+        // Team dashboard
+        Route::get('/admin/teams/{team}/dashboard', [TeamMemberController::class, 'dashboard'])
+            ->whereUuid('team')
+            ->name('admin.teams.dashboard');
     });
 
     // Audit Logs - requires admin role
