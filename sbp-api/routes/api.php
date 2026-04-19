@@ -12,6 +12,9 @@ use App\Http\Controllers\Api\JournalController;
 use App\Http\Controllers\Api\LaborTypeController;
 use App\Http\Controllers\Api\MaterialController;
 use App\Http\Controllers\Api\MaterialCategoryController;
+use App\Http\Controllers\Api\GoodsReceiptController;
+use App\Http\Controllers\Api\PurchaseOrderController;
+use App\Http\Controllers\Api\PurchaseRequisitionController;
 use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\ProjectDashboardController;
 use App\Http\Controllers\Api\RAPController;
@@ -30,8 +33,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+Route::middleware(['api.version', 'api.deprecation'])->group(function (): void {
 // API v1 - Current stable version (deprecated)
-Route::prefix('v1')->group(function (): void {
+Route::prefix('v1')->middleware('throttle:api_v1')->group(function (): void {
     // Auth - public access
     Route::post('/auth/login', [AuthController::class, 'store']);
 
@@ -85,6 +89,26 @@ Route::prefix('v1')->group(function (): void {
         // Project management
         Route::post('/projects', [ProjectController::class, 'store']);
 
+        // Procurement requisitions
+        Route::get('/projects/{project}/purchase-requisitions', [PurchaseRequisitionController::class, 'index']);
+        Route::post('/projects/{project}/purchase-requisitions', [PurchaseRequisitionController::class, 'store']);
+        Route::get('/projects/{project}/purchase-requisitions/{purchaseRequisition}', [PurchaseRequisitionController::class, 'show']);
+        Route::put('/projects/{project}/purchase-requisitions/{purchaseRequisition}', [PurchaseRequisitionController::class, 'update']);
+        Route::post('/projects/{project}/purchase-requisitions/{purchaseRequisition}/submit', [PurchaseRequisitionController::class, 'submit']);
+        Route::post('/projects/{project}/purchase-requisitions/{purchaseRequisition}/approve', [PurchaseRequisitionController::class, 'approve']);
+        Route::post('/projects/{project}/purchase-requisitions/{purchaseRequisition}/reject', [PurchaseRequisitionController::class, 'reject']);
+        Route::get('/projects/{project}/purchase-orders', [PurchaseOrderController::class, 'index']);
+        Route::post('/projects/{project}/purchase-requisitions/{purchaseRequisition}/purchase-orders', [PurchaseOrderController::class, 'store']);
+        Route::get('/projects/{project}/purchase-orders/{purchaseOrder}', [PurchaseOrderController::class, 'show']);
+        Route::post('/projects/{project}/purchase-orders/{purchaseOrder}/issue', [PurchaseOrderController::class, 'issue']);
+        Route::post('/projects/{project}/purchase-orders/{purchaseOrder}/cancel', [PurchaseOrderController::class, 'cancel']);
+
+        // Goods receipts
+        Route::get('/projects/{project}/goods-receipts', [GoodsReceiptController::class, 'index']);
+        Route::post('/projects/{project}/purchase-orders/{purchaseOrder}/goods-receipts', [GoodsReceiptController::class, 'store']);
+        Route::get('/projects/{project}/goods-receipts/{goodsReceipt}', [GoodsReceiptController::class, 'show']);
+        Route::post('/projects/{project}/goods-receipts/{goodsReceipt}/receive', [GoodsReceiptController::class, 'receive']);
+
         // Daily reports
         Route::post('/projects/{project}/daily-reports', [DailyReportController::class, 'store']);
         Route::post('/projects/{project}/daily-reports/{dailyReport}/work-items', [DailyReportController::class, 'storeWorkItem']);
@@ -119,11 +143,81 @@ Route::prefix('v1')->group(function (): void {
 });
 
 // API v2 - Next generation (future endpoints)
-Route::prefix('v2')->group(function (): void {
+Route::prefix('v2')->middleware('throttle:api_v2')->group(function (): void {
     // Reserved for future endpoints
     // TODO: Add v2-specific endpoints here
 
     // Version info endpoints (available in both v1 and v2)
     Route::get('/versions', [VersionController::class, 'index']);
     Route::get('/versions/changelog', [VersionController::class, 'changelog']);
+});
+
+/*
+|--------------------------------------------------------------------------
+| Legacy /api Compatibility Routes (without version prefix)
+|--------------------------------------------------------------------------
+|
+| Keep backward-compatible routes for existing clients/tests that still use
+| /api/* paths instead of /api/v1/*.
+|
+*/
+Route::middleware('throttle:api_v1')->group(function (): void {
+    // Public read-only endpoints
+    Route::get('/materials', [MaterialController::class, 'index']);
+    Route::get('/material-categories', [MaterialCategoryController::class, 'index']);
+    Route::get('/equipment', [EquipmentController::class, 'index']);
+    Route::get('/equipment-categories', [EquipmentCategoryController::class, 'index']);
+    Route::get('/labor-types', [LaborTypeController::class, 'index']);
+    Route::get('/rap/{rapHeader}', [RAPController::class, 'show']);
+    Route::get('/projects/{project}/daily-reports', [DailyReportController::class, 'index']);
+    Route::get('/dashboard/portfolio', [ProjectDashboardController::class, 'portfolio']);
+    Route::get('/projects/{project}/dashboard', [ProjectDashboardController::class, 'show']);
+    Route::get('/projects/{project}/dashboard/rap-items', [ProjectDashboardController::class, 'rapItems']);
+    Route::get('/projects/{project}/dashboard/progress-curve', [ProjectDashboardController::class, 'progressCurve']);
+    Route::get('/projects/{project}/risk-trend', [ProjectDashboardController::class, 'riskTrend']);
+    Route::get('/journals', [JournalController::class, 'index']);
+    Route::get('/journals/{journalEntry}', [JournalController::class, 'show']);
+    Route::get('/exports/{entity}', [ExportController::class, 'export']);
+
+    // Legacy write endpoints (kept for compatibility)
+    Route::post('/materials', [MaterialController::class, 'store']);
+    Route::post('/material-categories', [MaterialCategoryController::class, 'store']);
+    Route::post('/equipment', [EquipmentController::class, 'store']);
+    Route::post('/equipment-categories', [EquipmentCategoryController::class, 'store']);
+    Route::post('/labor-types', [LaborTypeController::class, 'store']);
+    Route::post('/rap', [RAPController::class, 'store']);
+    Route::post('/rap/{rapHeader}/items', [RAPController::class, 'storeItem']);
+    Route::post('/rap/{rapHeader}/calculate', [RAPController::class, 'calculate']);
+    Route::post('/projects', [ProjectController::class, 'store']);
+    Route::middleware('auth:sanctum')->group(function (): void {
+        Route::get('/projects/{project}/purchase-requisitions', [PurchaseRequisitionController::class, 'index']);
+        Route::post('/projects/{project}/purchase-requisitions', [PurchaseRequisitionController::class, 'store']);
+        Route::get('/projects/{project}/purchase-requisitions/{purchaseRequisition}', [PurchaseRequisitionController::class, 'show']);
+        Route::put('/projects/{project}/purchase-requisitions/{purchaseRequisition}', [PurchaseRequisitionController::class, 'update']);
+        Route::post('/projects/{project}/purchase-requisitions/{purchaseRequisition}/submit', [PurchaseRequisitionController::class, 'submit']);
+        Route::post('/projects/{project}/purchase-requisitions/{purchaseRequisition}/approve', [PurchaseRequisitionController::class, 'approve']);
+        Route::post('/projects/{project}/purchase-requisitions/{purchaseRequisition}/reject', [PurchaseRequisitionController::class, 'reject']);
+        Route::get('/projects/{project}/purchase-orders', [PurchaseOrderController::class, 'index']);
+        Route::post('/projects/{project}/purchase-requisitions/{purchaseRequisition}/purchase-orders', [PurchaseOrderController::class, 'store']);
+        Route::get('/projects/{project}/purchase-orders/{purchaseOrder}', [PurchaseOrderController::class, 'show']);
+        Route::post('/projects/{project}/purchase-orders/{purchaseOrder}/issue', [PurchaseOrderController::class, 'issue']);
+        Route::post('/projects/{project}/purchase-orders/{purchaseOrder}/cancel', [PurchaseOrderController::class, 'cancel']);
+
+        // Goods receipts legacy
+        Route::get('/projects/{project}/goods-receipts', [GoodsReceiptController::class, 'index']);
+        Route::post('/projects/{project}/purchase-orders/{purchaseOrder}/goods-receipts', [GoodsReceiptController::class, 'store']);
+        Route::get('/projects/{project}/goods-receipts/{goodsReceipt}', [GoodsReceiptController::class, 'show']);
+        Route::post('/projects/{project}/goods-receipts/{goodsReceipt}/receive', [GoodsReceiptController::class, 'receive']);
+    });
+    Route::post('/projects/{project}/daily-reports', [DailyReportController::class, 'store']);
+    Route::post('/projects/{project}/daily-reports/{dailyReport}/work-items', [DailyReportController::class, 'storeWorkItem']);
+    Route::post('/projects/{project}/daily-reports/{dailyReport}/equipment', [DailyReportController::class, 'storeEquipment']);
+    Route::post('/projects/{project}/daily-reports/{dailyReport}/labor', [DailyReportController::class, 'storeLabor']);
+    Route::post('/projects/{project}/daily-reports/{dailyReport}/material-usage', [DailyReportController::class, 'storeMaterialUsage']);
+    Route::post('/projects/{project}/daily-reports/{dailyReport}/apply-stock', [DailyReportController::class, 'applyStock']);
+    Route::post('/projects/{project}/daily-reports/{dailyReport}/submit', [DailyReportController::class, 'submit']);
+    Route::post('/projects/{project}/daily-reports/{dailyReport}/auto-journal', [DailyReportController::class, 'autoJournal']);
+    Route::post('/projects/{project}/daily-reports/{dailyReport}/approve', [DailyReportController::class, 'approve']);
+    Route::post('/projects/{project}/daily-reports/{dailyReport}/reject', [DailyReportController::class, 'reject']);
+});
 });
