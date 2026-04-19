@@ -7,8 +7,8 @@ last_updated: "2026-04-19T23:30:00.000Z"
 progress:
   total_phases: 16
   completed_phases: 12
-  total_plans: 15
-  completed_plans: 15
+  total_plans: 16
+  completed_plans: 16
   percent: 100
 ---
 
@@ -48,6 +48,7 @@ See: .planning/PROJECT.md
 | 13-01 User Model Enhancements | completed | v1.5 in progress |
 | 14-01 Team Model | completed | Execute plan |
 | 14-02 Team CRUD Admin UI | completed | Execute plan |
+| 14-04 Team-Based Permissions | completed | Execute plan |
 
 ## Key Context
 
