@@ -9,7 +9,7 @@
 - [x] **v1.4 Data Management** - Phases 9.1-12.1 (shipped 19 April 2026)
 - [x] **v1.5 User Management** - Phases 13-16 (shipped 19 April 2026) [[details]](.planning/milestones/v1.5-ROADMAP.md)
 - [x] **v1.7 Procurement & Purchasing** - Phases 20-23 (shipped 20 April 2026) [[details]](.planning/milestones/v1.7-ROADMAP.md)
-- [ ] **v1.8 Purchasing Invoice & Accounts Payable** - Phases 24-27 (in progress)
+- [x] **v1.8 Purchasing Invoice & Accounts Payable** - Phases 24-27 (shipped 20 April 2026)
 
 ## Phase Summary
 
@@ -40,32 +40,17 @@
 | 22 | Goods Receipt and Stock Integration | Mencatat penerimaan barang dan update stok secara transaksional | GR-01 to GR-03, STK-01 to STK-03 | 5 | Complete |
 | 23 | Procurement Admin UI and Auditability | Menyediakan UI operasional procurement dan histori audit | PR-02 to PR-03, PO-03, GR-02, STK-02 | 4 | Complete |
 | 24 | Purchase Invoice Foundation | Menyediakan model data invoice pembelian dan relasi PO/receipt/vendor | PINV-01 to PINV-04 | 4 | Complete |
-| 25 | Three-Way Matching Workflow | Membangun validasi PO, receipt, invoice dengan tolerance dan approval | MTCH-01 to MTCH-04 | 4 | Not Started |
-| 26 | AP Posting and Payment Integration | Membuat dokumen hutang dagang, pembayaran, dan status lifecycle AP | AP-01 to AP-04 | 4 | Planned |
+| 25 | Three-Way Matching Workflow | Membangun validasi PO, receipt, invoice dengan tolerance dan approval mismatch | MTCH-01 to MTCH-04 | 4 | Complete |
+| 26 | AP Posting and Payment Integration | Membuat dokumen hutang dagang, pembayaran, dan status lifecycle AP | AP-01 to AP-04 | 4 | Complete |
+| 27 | Journal and Audit Linkage for AP | Auto-journal untuk invoice dan payment, audit linkage | JAP-01 to JAP-04 | 4 | Complete |
 
 **Plans:**
 - [x] 26-01-PLAN.md - Model AP payable, ledger movement, dan status lifecycle
 - [x] 26-02-PLAN.md - Service posting AP dari invoice dan update saldo outstanding
 - [x] 26-03-PLAN.md - Service pembayaran AP parsial/penuh dengan validasi saldo
+- [x] 27-01-PLAN.md - Integrasi auto-journal untuk posting invoice AP
+- [x] 27-02-PLAN.md - Integrasi auto-journal untuk pembayaran AP
+- [x] 27-03-PLAN.md - Audit linkage dan validasi transaksi end-to-end AP
 
----
-
-## Phase 27: Journal and Audit Linkage for AP
-
-**Goal**: Memastikan seluruh transaksi AP menghasilkan jurnal seimbang dan jejak audit lengkap.
-
-**Requirements**: JAP-01 to JAP-04
-
-**Success Criteria:**
-1. Posting invoice menghasilkan jurnal debit/kredit yang seimbang.
-2. Pembayaran AP menghasilkan jurnal kas/bank dan pengurang hutang yang seimbang.
-3. Kegagalan sebagian proses memicu rollback penuh lintas invoice, AP, pembayaran, dan jurnal.
-4. Audit linkage invoice ke jurnal dan pembayaran dapat ditelusuri di API/UI admin.
-
-**Plans:**
-- [ ] 27-01-PLAN.md - Integrasi auto-journal untuk posting invoice AP
-- [ ] 27-02-PLAN.md - Integrasi auto-journal untuk pembayaran AP
-- [ ] 27-03-PLAN.md - Audit linkage dan validasi transaksi end-to-end AP
-
-*Roadmap updated: 20 April 2026 after v1.8 milestone initialized*
-*Total: 24 phases, 105 requirements*
+*Roadmap updated: 20 April 2026 after v1.8 milestone completed*
+*Total: 27 phases, 105 requirements*

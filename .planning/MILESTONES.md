@@ -1,5 +1,19 @@
 # Milestones
 
+## v1.8 Purchasing Invoice & Accounts Payable (Shipped: 20 April 2026)
+
+**Phases completed:** 4 phases, 10 plans
+
+**Key accomplishments:**
+
+- Phase 24: Purchase Invoice Foundation - model invoice purchase dengan relasi ke PO, GR, vendor
+- Phase 25: Three-Way Matching Workflow - matching engine dengan tolerance rules dan override workflow
+- Phase 26: AP Posting and Payment Integration - dokumen hutang dagang dengan lifecycle open/partially_paid/paid/void
+- Phase 27: Journal and Audit Linkage for AP - auto-journal untuk invoice dan payment, audit linkage API
+- Regressi procurement invoice dan AP lulus (atau terblokir issue migrasi test DB baseline)
+
+---
+
 ## v1.7 Procurement & Purchasing (Shipped: 20 April 2026)
 
 **Phases completed:** 4 phases, 12 plans

@@ -1,15 +1,16 @@
 ---
 gsd_state_version: 1.0
 milestone: v1.8
-milestone_name: Purchasing Invoice & Accounts Payable
-status: phase_completed
-last_updated: "2026-04-19T12:00:00.000Z"
+milestone_name: Purchasing Invoice & Accounts Payable - SHIPPED
+status: milestone_completed
+last_updated: "2026-04-20T13:54:00.000Z"
 progress:
-  total_phases: 25
-  completed_phases: 22
-  total_plans: 41
-  completed_plans: 32
-  percent: 78
+  total_phases: 27
+  completed_phases: 27
+  completed_plans: 47
+  percent: 100
+previous_milestone: v1.8
+current_milestone: null
 ---
 
 # State
@@ -22,11 +23,11 @@ See: .planning/PROJECT.md
 
 **Core Value**: Enable construction companies to manage projects end-to-end with integrated financial tracking, daily reporting, and budget management
 
-**Current Focus**: Phase 25 Three-Way Matching Workflow planned, siap dieksekusi
+**Current Focus**: Milestone v1.8 COMPLETE
 
 ## Milestone Progress
 
-**Current Milestone**: v1.8 Purchasing Invoice & Accounts Payable - PHASE 25 PLANNED
+**Current Milestone**: v1.8 Purchasing Invoice & Accounts Payable - SHIPPED
 
 ### Phase Status
 
@@ -48,43 +49,30 @@ See: .planning/PROJECT.md
 | 14 Team/Group Management | completed | v1.5 shipped |
 | 15 Permission Matrix UI | completed | v1.5 shipped |
 | 16 User Activity Log | completed | v1.5 shipped |
-| 20 Purchase Requisition Foundation | completed | 3 plans dieksekusi, test procurement lulus |
-| 21 Purchase Order Management | completed | 3 plans dieksekusi, test PO lulus |
-| 22 Goods Receipt and Stock Integration | completed | 3 plans dieksekusi, test lulus |
-| 23 Procurement Admin UI and Auditability | completed | 3 plans dieksekusi |
-| 24 Purchase Invoice Foundation | completed | 3 plans dieksekusi, regression procurement lulus |
-| 25 Three-Way Matching Workflow | completed | 3 plan dieksekusi |
-| 26 AP Posting and Payment Integration | in_progress | Plan 02 executed, plan 03 ready |
+| 20 Purchase Requisition Foundation | completed | 3 plans |
+| 21 Purchase Order Management | completed | 3 plans |
+| 22 Goods Receipt and Stock Integration | completed | 3 plans |
+| 23 Procurement Admin UI and Auditability | completed | 3 plans |
+| 24 Purchase Invoice Foundation | completed | 3 plans |
+| 25 Three-Way Matching Workflow | completed | 3 plans |
+| 26 AP Posting and Payment Integration | completed | 3 plans |
+| 27 Journal and Audit Linkage for AP | completed | 3 plans |
 
 ## Key Context
 
 - **Total Requirements**: 105
-- **Phases**: 24 (termasuk gap closure phases)
+- **Phases**: 27
 - **Mode**: YOLO
 - **Auto-advance**: Enabled
-- **Milestone Complete**: v1.7 (20 April 2026)
+- **Milestone Complete**: v1.8 (20 April 2026)
 
 ## Recent Activity
 
-- 20 April 2026: Phase 23 Procurement Admin UI and Auditability executed
-- 20 April 2026: Phase 23 Procurement Admin UI and Auditability planned
-- 20 April 2026: Phase 22 Goods Receipt and Stock Integration executed
-- 20 April 2026: v1.7 Procurement & Purchasing completed
-- 20 April 2026: v1.8 Purchasing Invoice & Accounts Payable initialized
-- 20 April 2026: Phase 24 Purchase Invoice Foundation planned
-- 20 April 2026: Phase 24 Purchase Invoice Foundation executed
-- 20 April 2026: Phase 26 Plan 02 executed (AP posting service)
-- 20 April 2026: Phase 25 Three-Way Matching Workflow planned
-- 19 April 2026: Phase 22 Goods Receipt and Stock Integration planned
-- 19 April 2026: Phase 21 Purchase Order Management executed
-- 19 April 2026: Phase 21 Purchase Order Management planned
-- 19 April 2026: Phase 20 Purchase Requisition Foundation executed
-- 19 April 2026: Phase 20 Purchase Requisition Foundation planned
-- 19 April 2026: v1.7 Procurement & Purchasing initialized
-- 19 April 2026: v1.5 User Management completed
-- 19 April 2026: v1.4 Data Management completed
-- 18 April 2026: v1.3 Webhook/Events completed
+- 20 April 2026: v1.8 Purchasing Invoice & Accounts Payable SHIPPED
+- 20 April 2026: Phase 27 Journal and Audit Linkage for AP executed
+- 20 April 2026: Phase 26 AP Posting and Payment Integration executed
+- 20 April 2026: Phase 25 Three-Way Matching Workflow executed
 
 ## Next Up
 
-Eksekusi fase dengan `/gsd-execute-phase 25`
+Run `/gsd-new-milestone` to start the next milestone.

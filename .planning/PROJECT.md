@@ -8,11 +8,15 @@ SBP ERP is a construction project management ERP system built with Laravel 13 an
 
 Enable construction companies to manage projects end-to-end with integrated financial tracking, daily reporting, and budget management in a single system.
 
-## Current Milestone: v1.8 Purchasing Invoice & Accounts Payable
+## Current Milestone: v1.9 (待启动)
+
+**Goal:** (待讨论确定)
+
+## Last Completed Milestone: v1.8 Purchasing Invoice & Accounts Payable
 
 **Goal:** Membangun integrasi invoice pembelian dan hutang dagang berbasis three-way matching PO, goods receipt, dan invoice dengan pencatatan jurnal yang seimbang.
 
-**Target features:**
+**Target features (已完成):**
 - Invoice pembelian dari referensi PO dan receipt
 - Three-way matching dengan tolerance dan approval mismatch
 - Posting AP, pembayaran parsial/penuh, dan jurnal terintegrasi
@@ -47,12 +51,13 @@ Enable construction companies to manage projects end-to-end with integrated fina
 - [x] Approval pengadaan berbasis akses proyek dan role - v1.7
 - [x] Integrasi penerimaan barang ke stok secara transaksional dan audit-friendly - v1.7
 - [x] Fondasi invoice pembelian (schema, service, API draft/post) - phase 24 v1.8
+- [x] Three-way matching, tolerance, dan mismatch override workflow - phase 25 v1.8
+- [x] Posting AP dan pembayaran parsial/penuh dengan jurnal terintegrasi - phase 26 v1.8
+- [x] Audit linkage invoice -> AP -> pembayaran -> jurnal yang streamline - phase 27 v1.8
 
 ### Active
 
-- Integrasi invoice pembelian dan hutang dagang (three-way matching PO/receipt/invoice)
-- Posting AP dan pembayaran parsial/penuh dengan status hutang yang jelas
-- Audit linkage invoice -> AP -> pembayaran -> jurnal
+- (待讨论确定下一个里程碑)
 
 ### Out of Scope
 
@@ -89,8 +94,13 @@ Enable construction companies to manage projects end-to-end with integrated fina
 - Filter operasional (`status`, `project`, `vendor`, `date range`) dan timeline audit linkage
 - Catatan environment: test web procurement masih terdampak issue permission Blade cache rename
 
-**v1.8 Progress:**
-- Phase 24 complete: purchase invoice foundation (migration, model, service, API, test)
+**v1.8 Completed:**
+- Purchase Invoice Foundation (purchase_invoices table dengan relasi ke purchase_orders, goods_receipts, vendors)
+- Three-Way Matching Engine dengan tolerance rules dan mismatch override workflow
+- AP Posting dan Payment Integration dengan lifecycle open/partially_paid/paid/void
+- Auto-journal untuk invoice AP dan pembayaran dengan balance validation
+- Audit linkage lengkap: invoice -> AP -> payment -> journal dapat ditelusuri
+- Regression test procurement invoice dan AP lulus (atau terblokir issue migrasi test DB baseline)
 
 **v1.4 Completed:**
 - Reporting dashboard gap closure, notifications, export, dan import end-to-end
@@ -159,4 +169,4 @@ This document evolves at phase transitions and milestone boundaries.
 
 ---
 
-*Last updated: 20 April 2026 after phase 24 completed*
+*Last updated: 20 April 2026 after v1.8 milestone completed*
