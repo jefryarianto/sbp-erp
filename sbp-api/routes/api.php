@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AccountPayableController;
 use App\Http\Controllers\Api\AuditLogController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\DailyReportController;
@@ -108,6 +109,11 @@ Route::middleware(['api.version', 'api.deprecation'])->group(function (): void {
 
             // Purchase invoices
             Route::get('/projects/{project}/purchase-invoices', [PurchaseInvoiceController::class, 'index']);
+
+            // Account Payables
+            Route::get('/account-payables', [AccountPayableController::class, 'index']);
+            Route::get('/account-payables/{accountPayable}', [AccountPayableController::class, 'show']);
+            Route::get('/account-payables/{accountPayable}/payments', [AccountPayableController::class, 'payments']);
             Route::post('/projects/{project}/purchase-invoices', [PurchaseInvoiceController::class, 'store']);
             Route::get('/projects/{project}/purchase-invoices/{purchaseInvoice}', [PurchaseInvoiceController::class, 'show']);
             Route::get('/projects/{project}/purchase-invoices/{purchaseInvoice}/matching-history', [PurchaseInvoiceController::class, 'matchingHistory']);
@@ -225,6 +231,11 @@ Route::middleware(['api.version', 'api.deprecation'])->group(function (): void {
             Route::post('/projects/{project}/purchase-invoices/{purchaseInvoice}/approve-mismatch', [PurchaseInvoiceController::class, 'approveMismatch']);
             Route::post('/projects/{project}/purchase-invoices/{purchaseInvoice}/reject-mismatch', [PurchaseInvoiceController::class, 'rejectMismatch']);
             Route::post('/projects/{project}/purchase-invoices/{purchaseInvoice}/post', [PurchaseInvoiceController::class, 'post']);
+
+            // Account Payables legacy
+            Route::get('/account-payables', [AccountPayableController::class, 'index']);
+            Route::get('/account-payables/{accountPayable}', [AccountPayableController::class, 'show']);
+            Route::get('/account-payables/{accountPayable}/payments', [AccountPayableController::class, 'payments']);
 
             // Goods receipts legacy
             Route::get('/projects/{project}/goods-receipts', [GoodsReceiptController::class, 'index']);

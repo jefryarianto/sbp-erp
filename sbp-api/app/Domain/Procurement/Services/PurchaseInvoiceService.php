@@ -16,7 +16,8 @@ use Illuminate\Validation\ValidationException;
 class PurchaseInvoiceService
 {
     public function __construct(
-        private readonly PurchaseInvoiceMatchingService $matchingService
+        private readonly PurchaseInvoiceMatchingService $matchingService,
+        private readonly AccountPayableService $accountPayableService
     ) {}
 
     public function createDraft(Project $project, array $data, User $actor): PurchaseInvoice
@@ -194,6 +195,11 @@ class PurchaseInvoiceService
                 'posted_by' => $actor->getKey(),
                 'posted_at' => now(),
             ]);
+
+            // Create AccountPayable if not already exists
+            if (! $invoice->accountPayable()->exists()) {
+                $this->accountPayableService->postInvoiceToAccountPayable($invoice, $actor);
+            }
 
             return $this->loadInvoice($invoice);
         });
