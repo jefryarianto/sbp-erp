@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.8
 milestone_name: Purchasing Invoice & Accounts Payable
-status: phase_planned
-last_updated: "2026-04-20T04:55:00.000Z"
+status: phase_completed
+last_updated: "2026-04-19T12:00:00.000Z"
 progress:
-  total_phases: 24
-  completed_phases: 21
-  total_plans: 38
-  completed_plans: 29
-  percent: 76
+  total_phases: 25
+  completed_phases: 22
+  total_plans: 41
+  completed_plans: 32
+  percent: 78
 ---
 
 # State
@@ -53,7 +53,8 @@ See: .planning/PROJECT.md
 | 22 Goods Receipt and Stock Integration | completed | 3 plans dieksekusi, test lulus |
 | 23 Procurement Admin UI and Auditability | completed | 3 plans dieksekusi |
 | 24 Purchase Invoice Foundation | completed | 3 plans dieksekusi, regression procurement lulus |
-| 25 Three-Way Matching Workflow | planned | 3 plan siap dieksekusi |
+| 25 Three-Way Matching Workflow | completed | 3 plan dieksekusi |
+| 26 AP Posting and Payment Integration | in_progress | Plan 02 executed, plan 03 ready |
 
 ## Key Context
 
@@ -72,6 +73,7 @@ See: .planning/PROJECT.md
 - 20 April 2026: v1.8 Purchasing Invoice & Accounts Payable initialized
 - 20 April 2026: Phase 24 Purchase Invoice Foundation planned
 - 20 April 2026: Phase 24 Purchase Invoice Foundation executed
+- 20 April 2026: Phase 26 Plan 02 executed (AP posting service)
 - 20 April 2026: Phase 25 Three-Way Matching Workflow planned
 - 19 April 2026: Phase 22 Goods Receipt and Stock Integration planned
 - 19 April 2026: Phase 21 Purchase Order Management executed

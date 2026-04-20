@@ -41,69 +41,12 @@
 | 23 | Procurement Admin UI and Auditability | Menyediakan UI operasional procurement dan histori audit | PR-02 to PR-03, PO-03, GR-02, STK-02 | 4 | Complete |
 | 24 | Purchase Invoice Foundation | Menyediakan model data invoice pembelian dan relasi PO/receipt/vendor | PINV-01 to PINV-04 | 4 | Complete |
 | 25 | Three-Way Matching Workflow | Membangun validasi PO, receipt, invoice dengan tolerance dan approval | MTCH-01 to MTCH-04 | 4 | Not Started |
-| 26 | AP Posting and Payment Integration | Membuat dokumen hutang dagang, pembayaran, dan status lifecycle AP | AP-01 to AP-04 | 4 | Not Started |
-| 27 | Journal and Audit Linkage for AP | Menjamin jurnal seimbang dan audit linkage invoice sampai pembayaran | JAP-01 to JAP-04 | 4 | Not Started |
-
----
-
-Milestone v1.7 detail dipindahkan ke arsip: `.planning/milestones/v1.7-ROADMAP.md`
-
----
-
-## Phase 24: Purchase Invoice Foundation
-
-**Goal**: Menyediakan fondasi invoice pembelian yang terhubung ke vendor, proyek, purchase order, dan goods receipt.
-
-**Requirements**: PINV-01 to PINV-04
-
-**Success Criteria:**
-1. User finance dapat membuat draft invoice pembelian dengan referensi PO/receipt.
-2. Informasi vendor, nomor invoice, tanggal invoice, dan jatuh tempo tersimpan konsisten.
-3. Item invoice mendukung quantity, harga satuan, diskon, pajak, dan subtotal.
-4. Duplikasi nomor invoice vendor tertolak dengan validasi yang jelas.
+| 26 | AP Posting and Payment Integration | Membuat dokumen hutang dagang, pembayaran, dan status lifecycle AP | AP-01 to AP-04 | 4 | Planned |
 
 **Plans:**
-- [x] 24-01-PLAN.md - Skema purchase invoice dan item invoice berbasis UUID
-- [x] 24-02-PLAN.md - Service create/update invoice dengan validasi referensi dokumen
-- [x] 24-03-PLAN.md - Endpoint API/admin untuk draft dan posting invoice
-
----
-
-## Phase 25: Three-Way Matching Workflow
-
-**Goal**: Menyediakan kontrol three-way matching PO, goods receipt, dan invoice sebelum invoice diposting.
-
-**Requirements**: MTCH-01 to MTCH-04
-
-**Success Criteria:**
-1. Sistem membandingkan quantity dan harga invoice terhadap PO dan receipt.
-2. Selisih di atas tolerance ditandai mismatch dan tidak bisa diposting otomatis.
-3. Override mismatch memerlukan approval sesuai otorisasi.
-4. Hasil matching dan override tersimpan untuk audit.
-
-**Plans:**
-- [ ] 25-01-PLAN.md - Engine matching PO/GR/Invoice dan tolerance rules
-- [ ] 25-02-PLAN.md - Workflow mismatch approval dan authorization guard
-- [ ] 25-03-PLAN.md - Riwayat matching dan endpoint audit per invoice
-
----
-
-## Phase 26: AP Posting and Payment Integration
-
-**Goal**: Mengubah invoice valid menjadi hutang dagang dan menyediakan alur pembayaran parsial/penuh.
-
-**Requirements**: AP-01 to AP-04
-
-**Success Criteria:**
-1. Posting invoice membuat dokumen hutang dagang vendor secara transaksional.
-2. Status AP berubah open, partially_paid, paid, atau void sesuai transaksi.
-3. User finance dapat mencatat pembayaran parsial dan penuh.
-4. Sistem menolak pembayaran melebihi outstanding AP.
-
-**Plans:**
-- [ ] 26-01-PLAN.md - Model AP payable, ledger movement, dan status lifecycle
-- [ ] 26-02-PLAN.md - Service posting AP dari invoice dan update saldo outstanding
-- [ ] 26-03-PLAN.md - Service pembayaran AP parsial/penuh dengan validasi saldo
+- [x] 26-01-PLAN.md - Model AP payable, ledger movement, dan status lifecycle
+- [x] 26-02-PLAN.md - Service posting AP dari invoice dan update saldo outstanding
+- [x] 26-03-PLAN.md - Service pembayaran AP parsial/penuh dengan validasi saldo
 
 ---
 

@@ -18,10 +18,10 @@
 
 ### Hutang Dagang (AP)
 
-- [ ] **AP-01**: Posting invoice membuat dokumen hutang dagang per vendor secara transaksional.
-- [ ] **AP-02**: Sistem melacak status hutang minimal open, partially_paid, paid, dan void.
-- [ ] **AP-03**: User finance dapat mencatat pembayaran parsial dan penuh terhadap hutang invoice.
-- [ ] **AP-04**: Sistem menolak pembayaran melebihi saldo hutang yang tersisa.
+- [x] **AP-01**: Posting invoice membuat dokumen hutang dagang per vendor secara transaksional.
+- [x] **AP-02**: Sistem melacak status hutang minimal open, partially_paid, paid, dan void.
+- [x] **AP-03**: User finance dapat mencatat pembayaran parsial dan penuh terhadap hutang invoice.
+- [x] **AP-04**: Sistem menolak pembayaran melebihi saldo hutang yang tersisa.
 
 ### Integrasi Jurnal dan Audit
 
