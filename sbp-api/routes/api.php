@@ -114,6 +114,8 @@ Route::middleware(['api.version', 'api.deprecation'])->group(function (): void {
             Route::get('/account-payables', [AccountPayableController::class, 'index']);
             Route::get('/account-payables/{accountPayable}', [AccountPayableController::class, 'show']);
             Route::get('/account-payables/{accountPayable}/payments', [AccountPayableController::class, 'payments']);
+            Route::post('/account-payables/{accountPayable}/payments', [AccountPayableController::class, 'storePayment']);
+            Route::post('/account-payables/{accountPayable}/void', [AccountPayableController::class, 'void']);
             Route::post('/projects/{project}/purchase-invoices', [PurchaseInvoiceController::class, 'store']);
             Route::get('/projects/{project}/purchase-invoices/{purchaseInvoice}', [PurchaseInvoiceController::class, 'show']);
             Route::get('/projects/{project}/purchase-invoices/{purchaseInvoice}/matching-history', [PurchaseInvoiceController::class, 'matchingHistory']);
@@ -236,6 +238,8 @@ Route::middleware(['api.version', 'api.deprecation'])->group(function (): void {
             Route::get('/account-payables', [AccountPayableController::class, 'index']);
             Route::get('/account-payables/{accountPayable}', [AccountPayableController::class, 'show']);
             Route::get('/account-payables/{accountPayable}/payments', [AccountPayableController::class, 'payments']);
+            Route::post('/account-payables/{accountPayable}/payments', [AccountPayableController::class, 'storePayment']);
+            Route::post('/account-payables/{accountPayable}/void', [AccountPayableController::class, 'void']);
 
             // Goods receipts legacy
             Route::get('/projects/{project}/goods-receipts', [GoodsReceiptController::class, 'index']);

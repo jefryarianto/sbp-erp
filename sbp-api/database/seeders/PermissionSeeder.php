@@ -78,6 +78,11 @@ class PermissionSeeder extends Seeder
             ['name' => 'procurement.invoices.mismatch.approve', 'guard_name' => 'web'],
             ['name' => 'procurement.invoices.mismatch.reject', 'guard_name' => 'web'],
 
+            // Account Payable Payments
+            ['name' => 'procurement.payments.view', 'guard_name' => 'web'],
+            ['name' => 'procurement.payments.create', 'guard_name' => 'web'],
+            ['name' => 'procurement.payments.manage', 'guard_name' => 'web'],
+
             // Alerts
             ['name' => 'alerts.view', 'guard_name' => 'web'],
             ['name' => 'alerts.manage', 'guard_name' => 'web'],
@@ -127,6 +132,9 @@ class PermissionSeeder extends Seeder
                 'procurement.invoices.post',
                 'procurement.invoices.mismatch.approve',
                 'procurement.invoices.mismatch.reject',
+                'procurement.payments.view',
+                'procurement.payments.create',
+                'procurement.payments.manage',
                 'alerts.view',
                 'alerts.manage',
                 'settings.manage',
@@ -158,6 +166,9 @@ class PermissionSeeder extends Seeder
                 'procurement.invoices.post',
                 'procurement.invoices.mismatch.approve',
                 'procurement.invoices.mismatch.reject',
+                'procurement.payments.view',
+                'procurement.payments.create',
+                'procurement.payments.manage',
                 'alerts.view',
             ],
 
