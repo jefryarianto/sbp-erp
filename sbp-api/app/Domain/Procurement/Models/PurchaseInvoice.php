@@ -9,6 +9,8 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[Fillable([
     'document_number',
@@ -92,6 +94,21 @@ class PurchaseInvoice extends BaseModel
     public function matchResults(): HasMany
     {
         return $this->hasMany(PurchaseInvoiceMatchResult::class, 'purchase_invoice_id');
+    }
+
+    public function accountPayable(): HasOne
+    {
+        return $this->hasOne(AccountPayable::class, 'purchase_invoice_id');
+    }
+
+    public function payments(): HasManyThrough
+    {
+        return $this->hasManyThrough(
+            AccountPayablePayment::class,
+            AccountPayable::class,
+            'purchase_invoice_id',
+            'account_payable_id'
+        );
     }
 
     public function isDraft(): bool
