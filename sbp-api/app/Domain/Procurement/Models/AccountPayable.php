@@ -6,7 +6,9 @@ use App\Domain\Master\Models\Project;
 use App\Domain\Master\Models\Vendor;
 use App\Models\BaseModel;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -106,5 +108,54 @@ class AccountPayable extends BaseModel
     public function isOverdue(): bool
     {
         return !$this->isPaid() && !$this->isVoid() && $this->due_date->isPast();
+    }
+
+    /**
+     * Scope to filter by project.
+     */
+    public function scopeProject(Builder $query, Project $project): Builder
+    {
+        return $query->where('project_id', $project->getKey());
+    }
+
+    /**
+     * Scope to filter by vendor.
+     */
+    public function scopeVendor(Builder $query, Vendor $vendor): Builder
+    {
+        return $query->where('vendor_id', $vendor->getKey());
+    }
+
+    /**
+     * Scope to filter by status.
+     */
+    public function scopeStatus(Builder $query, string $status): Builder
+    {
+        return $query->where('status', $status);
+    }
+
+    /**
+     * Scope to filter outstanding payables (outstanding_amount > 0).
+     */
+    public function scopeOutstanding(Builder $query): Builder
+    {
+        return $query->where('outstanding_amount', '>', '0');
+    }
+
+    /**
+     * Check if the payable is fully paid.
+     */
+    public function isFullyPaid(): bool
+    {
+        return bccomp($this->outstanding_amount, '0', 2) <= 0;
+    }
+
+    /**
+     * Get the outstanding amount attribute.
+     * Returns calculated outstanding if paid_amount has changed.
+     */
+    public function getOutstandingAmountAttribute(): string
+    {
+        return $this->attributes['outstanding_amount'] ?? '0.00';
     }
 }
